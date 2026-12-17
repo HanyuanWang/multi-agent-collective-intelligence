@@ -1,6 +1,6 @@
 """Twenty-note material commits. Collection/OCR only; no fact verification gate."""
 import sys,json,hashlib,uuid,time,threading
-sys.path.insert(0,r'D:\YanXu\investment-agent\xiaohongshu-intelligence')
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import pg_store as s
 import ama_profiles
 import ama_quality

@@ -1,6 +1,6 @@
 """Evidence-backed AMA biography fields; source statements, never verified identity."""
 import re,json,hashlib,uuid,time,threading,sys
-sys.path.insert(0,r'D:\YanXu\investment-agent\xiaohongshu-intelligence')
+sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import pg_store as s
 from fastapi import APIRouter
 router=APIRouter(prefix='/api/ama/profiles')
