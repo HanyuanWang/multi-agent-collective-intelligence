@@ -1,0 +1,72 @@
+{
+  "at": "2026-11-12T09:57:18.567205",
+  "acceptance_file": "runtime/deal-sourcing-acceptance-20261112-095618.json",
+  "counts": {
+    "projects": 497,
+    "linked_notes": 461,
+    "event_links": 983,
+    "historical_field_records": 6630,
+    "image_links": 0,
+    "resolution_issues": 32,
+    "stored_images": 8,
+    "raw_notes": 13055,
+    "bodies": 837
+  },
+  "project_identity_statuses": [
+    {
+      "identity_status": "VERIFIED",
+      "n": 20
+    },
+    {
+      "identity_status": "UNVERIFIED",
+      "n": 477
+    }
+  ],
+  "negative_api_tests": [
+    {
+      "path": "/api/investment/xhs/projects/not-a-uuid",
+      "status": 422
+    },
+    {
+      "path": "/api/investment/xhs/projects/00000000-0000-0000-0000-000000000001",
+      "status": 404
+    },
+    {
+      "path": "/api/investment/xhs/discover",
+      "status": 422
+    }
+  ],
+  "corpus_progress": {
+    "total": 837,
+    "first_pass": 178,
+    "final_conclusion": 178,
+    "whole_article_supported": 1,
+    "final_conflicted": 18,
+    "final_with_gaps": 159,
+    "final_no_facts": 0
+  },
+  "last_corpus_attempt": {
+    "stage": "REVIEW",
+    "status": "running",
+    "started_at": "2026-11-12 09:54:49.969290+08:00",
+    "finished_at": null
+  },
+  "project_jobs": [
+    {
+      "status": "COMPLETED",
+      "n": 1
+    }
+  ],
+  "qovia_enabled": false,
+  "new_platform_discoveries": 0,
+  "new_bodies": 0,
+  "new_ocr_operations": 0,
+  "new_merged_legal_entities": 0,
+  "new_independently_verified_facts": 0,
+  "project_module_model_tokens": 0,
+  "cached_supported_projects": {
+    "public_identity": 20,
+    "product_or_technology": 5,
+    "financing_fields": 8
+  }
+}

@@ -1,0 +1,98 @@
+def parse_html(raw, url, *, paper=False):
+    soup = BeautifulSoup(raw, "html.parser")
+    title = _title(soup)
+    if re.search(r"access denied|just a moment|captcha|验证|forbidden", title, re.I):
+        raise AcquisitionError("页面为访问限制/验证页", code="access_restricted")
+    links = _links(soup, url)
+    article = soup.find("article") or soup.find("main")
+    if paper and not (soup.select_one("article.ltx_document") or soup.select_one(".ltx_section")):
+        raise AcquisitionError("没有检测到 arXiv HTML 论文正文", code="html_not_fulltext")
+    target = article or soup.body or soup
+    if paper:
+        # Global arXiv support/navigation links are not paper-to-code evidence.
+        links = _links(target, url)
+    for node in target.select("script,style,nav,footer,header,aside,form,[hidden],[aria-hidden='true']"):
+        node.decompose()
+    sections = []
+    heading_stack = {}
+    heading = "正文"
+    locator = {"type": "html", "source_url": url, "section": heading}
+    blocks = []
+    for node in target.find_all(["h1", "h2", "h3", "h4", "p", "li", "table", "pre", "figcaption"]):
+        # Nested p/li/table cells are included exactly once by the outer block.
+        if node.find_parent(["p", "li", "table", "pre", "figcaption"]) is not None:
+            continue
+        value = node.get_text(" ", strip=True)
+        if not value:
+            continue
+        if node.name.startswith("h"):
+            if blocks:
+                sections.append({"heading": heading, "text": "\n\n".join(blocks), "locator": locator})
+            heading = value
+            level = int(node.name[1])
+            heading_stack = {k: v for k, v in heading_stack.items() if k < level}
+            heading_stack[level] = value
+            identifier = node.get("id") or (node.parent.get("id") if node.parent else None)
+            locator = {"type": "html", "source_url": url, "section": heading, "element_id": identifier,
+                       "heading_path": list(heading_stack.values())}
+            blocks = []
+        elif node.name == "table":
+            if blocks:
+                sections.append({"heading": heading, "text": "\n\n".join(blocks), "locator": locator})
+                blocks = []
+            # Preserve row/column boundaries and a table-specific locator rather
+            # than flattening a numeric result into an unrelated paragraph.
+            caption = node.find("caption")
+            if not caption:
+                figure = node.find_parent("figure")
+                caption = figure.find("figcaption") if figure else None
+            table_label = caption.get_text(" ", strip=True) if caption else node.get("id") or "表格"
+            table_locator = {**locator, "table_id": node.get("id") or (node.parent.get("id") if node.parent else None),
+                             "table_label": table_label}
+            rows = _table_rows(node)
+            table_locator["rows"] = rows
+            table_locator["table_kind"] = "data" if caption or "ltx_tabular" in node.get("class", []) else "layout_or_equation"
+            sections.append({"heading": heading + " · " + table_label, "text": table_label + "\n" + "\n".join(" | ".join(row) for row in rows),
+                             "locator": table_locator})
+        else:
+            blocks.append(value)
+    if blocks:
+        sections.append({"heading": heading, "text": "\n\n".join(blocks), "locator": locator})
+    if not sections:
+        text = target.get_text("\n", strip=True)
+        if text:
+            sections = [{"heading": "正文", "text": text, "locator": {"type": "html", "source_url": url}}]
+    # arXiv/LaTeXML emits code and prompts as div.ltx_listing, not pre.
+    # Append these blocks to preserve all pre-existing section indices/locators.
+    listing_count = 0
+    unreadable_listings = []
+    for index, node in enumerate(target.select('.ltx_listing')):
+        if node.find_parent(class_='ltx_listing') or node.find_parent(['p','li','table','pre','figcaption']):
+            continue
+        lines = node.select('.ltx_listingline')
+        value = "\n".join(line.get_text('', strip=False).rstrip('\r\n') for line in lines)
+        if not lines:
+            clone = BeautifulSoup(str(node), 'html.parser')
+            for control in clone.select('.ltx_listing_data'):control.decompose()
+            value = clone.get_text('\n',strip=True)
+        identifier = node.get('id') or 'unidentified-listing-'+str(index)
+        if not value.strip():
+            unreadable_listings.append(identifier)
+            continue
+        parent_section = node.find_parent('section')
+        label = parent_section.find(['h1','h2','h3','h4']) if parent_section else None
+        listing_heading = (label.get_text(' ',strip=True) if label else 'Code / prompt')+' · Listing '+identifier
+        sections.append({'heading':listing_heading,'text':value,'locator':{
+            'type':'html_code_listing','source_url':url,'element_id':identifier,
+            'section':listing_heading,'source_listing_index':index,'line_count':len(lines),
+            'extraction':'DOM text only; code and prompts are not executed'}})
+        listing_count += 1
+    full_text = "\n".join(section["text"] for section in sections)
+    if len(full_text) < 150:
+        raise AcquisitionError("正文过短或入口仅有导航", code="body_unavailable")
+    return {"title": title, "sections": sections, "links": links,
+            "coverage": {"format": "html", "sections_parsed": len(sections), "characters": len(full_text), "code_listings_parsed": listing_count,
+                         "unreadable_code_listings": unreadable_listings,
+                         "truncated": False, "figures_visually_verified": False, "tables_visually_verified": False,
+                         "supplementary_material_status": "not_verified"}}
+

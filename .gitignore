@@ -1,0 +1,39 @@
+# credentials & local state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# runtime data
+data/
+runtime/
+backups/
+release/
+*.log
+*.zip
+*.sha256
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.local-deps/
+.multimodal-deps/
+.vendor/
+
+# node
+node_modules/
+node_modules.*/
+.next/
+out/
+dist/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

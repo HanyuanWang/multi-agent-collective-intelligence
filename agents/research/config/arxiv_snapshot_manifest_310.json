@@ -1,0 +1,22 @@
+{
+  "dataset": "Cornell-University/arxiv",
+  "dataset_version": 310,
+  "source_url": "https://www.kaggle.com/datasets/Cornell-University/arxiv/versions/310",
+  "download_url": "https://www.kaggle.com/api/v1/datasets/download/Cornell-University/arxiv?datasetVersionNumber=310",
+  "official_distribution_documentation": "https://info.arxiv.org/help/bulk_data.html",
+  "metadata_updated_at": "2026-10-31T23:52:22.713Z",
+  "metadata_file_created_at": "2026-10-31T23:54:28.858Z",
+  "member_name": "arxiv-metadata-oai-snapshot.json",
+  "expected_member_bytes": 5667572509,
+  "expected_archive_bytes": 1878831586,
+  "expected_archive_etag": "915bc237f919dc002b8d9d89985d94eb",
+  "expected_archive_md5": "915bc237f919dc002b8d9d89985d94eb",
+  "license": "CC0: Public Domain",
+  "dataset_metadata_sha256": "0558e300877dba6ad2fc9182fc3c34a20aadaaa164f873f4a9e57c7487e2d000",
+  "file_list_sha256": "a8fb511b99d0b4e2ea288c9cca1f957e3cb026a033cc13feb25a789e159e8c1e",
+  "probe_record": "arxiv-official-snapshot-probe-20261103T110249697525Z.json",
+  "target_categories": ["cs.AI", "cs.LG", "cs.CL", "cs.CV", "cs.RO", "cs.MA", "cs.IR", "stat.ML", "cs.DC", "cs.PF", "cs.CR", "cs.NE", "cs.HC", "cond-mat.mtrl-sci", "cond-mat.soft", "physics.chem-ph", "physics.bio-ph", "physics.comp-ph", "physics.data-an", "q-bio.BM", "q-bio.QM", "q-bio.NC"],
+  "target_start": "2024-11-03",
+  "target_end": "2026-11-02",
+  "boundary": "Officially linked weekly metadata distribution, not proof of all changes after the snapshot. Preserve v1 history and reconcile a conservative OAI tail plus independent source census. Dataset metadata license does not relicense linked paper full texts."
+}

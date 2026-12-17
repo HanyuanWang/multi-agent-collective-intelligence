@@ -1,0 +1,22 @@
+.env
+runtime/
+backups/
+__pycache__/
+.vendor/
+
+# 通用忽略
+.env.*
+!.env.example
+.local-deps/
+.multimodal-deps/
+node_modules/
+node_modules.*/
+.next/
+out/
+dist/
+release/
+backups/
+*.log
+.pytest_cache/
+*.zip
+*.sha256

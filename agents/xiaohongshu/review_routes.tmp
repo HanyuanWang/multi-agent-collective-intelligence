@@ -1,0 +1,22 @@
+from identity import verify_identity,reconcile_event
+class IdentityReview(BaseModel):
+ kind:str
+ value:str
+ evidence_id:str
+@app.post('/api/companies/{company_id}/identity')
+def identity_review(company_id:str,p:IdentityReview):
+ try:
+  with store.db() as c:return {'canonical_company_id':verify_identity(c,company_id,p.kind,p.value,p.evidence_id)}
+ except ValueError as e:raise HTTPException(400,str(e))
+class EventReview(BaseModel):
+ round_name:str
+ event_date:str
+ amount_text:str
+ currency:str
+ investors:list[str]
+ evidence_id:str
+@app.post('/api/events/{event_id}/reconcile')
+def event_review(event_id:str,p:EventReview):
+ try:
+  with store.db() as c:return {'canonical_event_id':reconcile_event(c,event_id,**p.model_dump())}
+ except ValueError as e:raise HTTPException(400,str(e))

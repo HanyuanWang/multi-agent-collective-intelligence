@@ -1,0 +1,852 @@
+[
+  {
+    "id": "b3d62d1db70b4c12b11f83da6291db57",
+    "title": "Introducing Quine: An AI research system designed for the complexity of biology",
+    "version": 1,
+    "content_hash": "5c606f86e563636b1f41925430b2c3de5c9e975a38851a08fb73037460b7ea97",
+    "paragraphs": [
+      {
+        "id": "p1",
+        "kind": "h2",
+        "text": "At a glance"
+      },
+      {
+        "id": "p2",
+        "kind": "li",
+        "text": "Quine (opens in new tab) is a research effort to create a multimodal world model of biology and an interactive harness connecting models, scientific tools, literature, and researchers."
+      },
+      {
+        "id": "p3",
+        "kind": "li",
+        "text": "In collaboration with researchers at the Broad Institute of Harvard and MIT, we have used this system to prioritize compounds predicted to drive therapeutic tumor-state shifts and validated several top-ranked candidates across multiple wet-lab assays."
+      },
+      {
+        "id": "p4",
+        "kind": "li",
+        "text": "The Quine Fellows program (opens in new tab) will give a cohort of scientists access to the system and an opportunity to accelerate their own research and provide scientific feedback."
+      },
+      {
+        "id": "p5",
+        "kind": "li",
+        "text": "Quine is experimental research technology intended only for research, not clinical or medical use, and its outputs may be incomplete or inaccurate and require review by qualified researchers and appropriate scientific and experimental validation. As the technology matures, we expect to expand access through products like Microsoft Discovery (opens in new tab) ."
+      },
+      {
+        "id": "p6",
+        "kind": "p",
+        "text": "For more than two decades, Microsoft Research has worked at the intersection of computation and biology. Our research has spanned immunology, virology, genomics, biomedical imaging, cell biology, and protein engineering. That work has produced foundational methods, new science, and technology that reached the clinic, from rare and infectious disease diagnosis to cancer biomarker detection."
+      },
+      {
+        "id": "p7",
+        "kind": "p",
+        "text": "Across that work, one lesson has become increasingly clear: biology does not divide itself into the neat boundaries our models and tools often do. Genes influence proteins; proteins interact within cells; cells organize into tissues; and experiments continually reshape what scientists know and what they choose to ask next. Making progress on the hardest biological questions therefore requires more than increasingly capable models of individual datasets or tasks. It requires systems that can connect knowledge across scale and modalities, reason about experiments and evidence, and participate in the iterative process through which science advances."
+      },
+      {
+        "id": "p8",
+        "kind": "p",
+        "text": "Today, Microsoft Research is introducing Quine (opens in new tab) , a research effort designed to work across those boundaries, reflecting our long-term vision for a discovery system that evolves through scientific use. Quine brings together a world model of biology with a harness that connects scientific tools, literature, the wet lab, and the researchers using them."
+      },
+      {
+        "id": "p9",
+        "kind": "h2",
+        "text": "The limits of experimentation"
+      },
+      {
+        "id": "p10",
+        "kind": "p",
+        "text": "Even as experimental techniques have improved and wet-lab throughput has increased, biology remains fundamentally constrained by time and complexity. Nature cannot be rushed, nor can it be derived from first principles. Experiments are slow, iteration cycles are long, and many of the most important questions involve interactions, combinatorial design spaces, and downstream effects that are simply too large to explore experimentally alone."
+      },
+      {
+        "id": "p11",
+        "kind": "p",
+        "text": "At the same time, advances in large-scale machine learning, particularly the emergence of general-purpose foundation models and reasoning models that can iteratively work through problems, suggest a new possibility. These systems are beginning to demonstrate capabilities beyond pattern recognition: integrating information across domains, reasoning over abstractions, and supporting iterative problem-solving. Just as importantly, many of the techniques developed for human language have proven remarkably adaptable to aspects of biology, enabling models to learn representations of biological systems across diverse data types and scales."
+      },
+      {
+        "id": "p12",
+        "kind": "p",
+        "text": "This raised a provocative question for us: what would it take to build a world model for biology? By world model , we mean a system that can represent the state of a biological system, predict how that state will evolve in response to interventions, and reason over the consequences of those interventions multiple steps into the future. Such a system would not replace experimentation. Rather, it would allow us to use computation to explore, propose, rank, and prioritize potential paths forward before committing scarce laboratory resources. Our north star is a future in which scientists, models, and experiments operate in a continuously accelerating loop."
+      },
+      {
+        "id": "p13",
+        "kind": "h2",
+        "text": "What we’ve built"
+      },
+      {
+        "id": "p14",
+        "kind": "p",
+        "text": "Quine is our first step toward that vision. It includes both a world model of biology and a harness that connects the model to orchestration and reasoning models, scientific tools, the literature, and the teams of scientists using them."
+      },
+      {
+        "id": "p15",
+        "kind": "p",
+        "text": "Figure 1: Quine’s two frontier components — a world model of biology and an interactive harness — sit inside a loop that begins and ends with the scientist. A question becomes a set of proposals, proposals become designs worth testing, and the experiment returns measurements that sharpen both the scientist’s next question and the model itself."
+      },
+      {
+        "id": "p16",
+        "kind": "p",
+        "text": "Core to this effort is the world model, which learns shared representations across biological modalities and scales, including sequence, structure, function, cellular state, and imaging data. By training across these modalities jointly, Quine can use evidence from one modality to inform predictions in another, capturing relationships that would otherwise remain siloed or lost when separate single-domain specialist models are orchestrated by the system. This multimodal design reflects the reality of biology: understanding any one level requires context from the others. Rather than diluting performance, we find that learning across these connected representations strengthens it, enabling the model to generalize more effectively and to support a broader range of biological reasoning tasks."
+      },
+      {
+        "id": "p17",
+        "kind": "p",
+        "text": "Figure 2: Biology is multiscale and multimodal. (A) Biological evidence stacks from molecules to cells to tissues to patients, with scientific language running underneath all of it. (B) The modalities Project Quine trains on — genomics, proteins, chemistry, RNA and cell state, bioimaging — each observe a different span of that range, and they overlap. Reading down is the causal path from genotype to phenotype; reading across is physical scale. Because the model learns these representations jointly rather than orchestrating separate specialists, evidence at one level can inform predictions at another."
+      },
+      {
+        "id": "p18",
+        "kind": "p",
+        "text": "By integrating this model in a unified system that facilitates computational experimentation and learns from iteration, researchers can generate predictions across modalities and reason about the consequences of biological interventions before they are tested in the lab. Critically, the world model doesn’t need to be perfect—indeed, it will never perfectly model biology—it simply needs to usefully inform experimental design."
+      },
+      {
+        "id": "p19",
+        "kind": "h2",
+        "text": "What this looks like in cancer biology"
+      },
+      {
+        "id": "p20",
+        "kind": "p",
+        "text": "A concrete example comes from our work on pancreatic ductal adenocarcinoma (PDAC), the most common form of pancreatic cancer and one of the most challenging to treat. In collaboration with researchers at the Broad Institute of MIT and Harvard , we have spent years developing and applying patient-derived ex vivo models to investigate a longstanding hypothesis: that tumor behavior and drug response depend not only on genetics, but also on transcriptional cell state. In PDAC, tumor cells can occupy different cellular states associated with how they respond to treatment."
+      },
+      {
+        "id": "p21",
+        "kind": "p",
+        "text": "With Quine, we have now put that hypothesis into practice, exploring whether non-genetic features of cancer, particularly cellular state, can serve as actionable therapeutic targets. We used Quine to predict and prioritize thousands of compounds based on their potential to shift tumor cells between therapeutically relevant states. In wet-lab studies focused on the transition from classical to basal cell states, Quine’s highest-ranked compounds produced the largest intended shifts across experimental assays. The entire process—from rapidly narrowing the compound search space to prioritizing a handful of promising candidates to be validated in the lab—took just one weekend, potentially saving months of experimental work and significant research costs. Notably, some of the strongest effects came from compounds with unexpected mechanisms of action, offering early evidence that AI can uncover new opportunities for drug repurposing and discovery."
+      },
+      {
+        "id": "p22",
+        "kind": "p",
+        "text": "While the reverse state transition proved more difficult (from basal to classical cell states), Quine predicted that available compounds would have this weaker effect. More notably, the experiments revealed something we did not fully anticipate: Quine predicted that several compounds would consistently move cells toward a distinct third phenotype—an observation borne out in the lab—suggesting that the pancreatic cancer cell-state landscape is richer than a simple classical-basal axis. The experiments not only tested the model’s hypotheses but also generated new ones."
+      },
+      {
+        "id": "p23",
+        "kind": "p",
+        "text": "Figure 3: Quine-guided exploration of pancreatic cancer cell states. In pancreatic ductaladenocarcinoma (PDAC) cell lines, top-ranked compounds produced the largest classical-to-basal transcriptional shifts as validated by wet lab experiments. Weaker reverse shifts and unexpected movement toward an additional phenotype were also consistent with Quine’s predictions."
+      },
+      {
+        "id": "p24",
+        "kind": "p",
+        "text": "Our continued work here will use newly integrated RNA datasets and tasks to represent this richer landscape, strengthen state-transition predictions, and provide calibrated confidence estimates that help scientists prioritize the most promising hypotheses for wet-lab testing. And this is exactly the feedback loop Quine was built to support. Each round of experimentation improves our understanding of biology, and each new insight can become training signal for the next generation of the system."
+      },
+      {
+        "id": "p25",
+        "kind": "h2",
+        "text": "Learning through discovery – an invitation"
+      },
+      {
+        "id": "p26",
+        "kind": "p",
+        "text": "We created Quine to improve how we do science ourselves. As the system evolved, we embedded it in our ongoing scientific programs. Every research question, experimental result, and unexpected finding became an opportunity to refine the models, improve the workflows, and better understand where AI could meaningfully accelerate our research. Over time, the system became central to how we approached discovery across multiple domains, including in cancer biology, protein engineering, genomics, and bioimaging."
+      },
+      {
+        "id": "p27",
+        "kind": "p",
+        "text": "We’d like to continue building on that foundation by introducing Quine at this early stage. Quine grew out of our own research, but we don’t want its continued development to happen in isolation. Many of the questions that will determine where it goes next are not ones we can answer alone; they require the expertise, creativity, and perspectives of the broader scientific community. For this reason, we’re opening the Quine Fellows program to put the system directly into the hands of scientists working at the frontier of biology and medicine."
+      },
+      {
+        "id": "p28",
+        "kind": "p",
+        "text": "Applications for the first Quine Fellows cohort open now"
+      },
+      {
+        "id": "p29",
+        "kind": "p",
+        "text": "Building responsibly will always come first. We believe progress in AI and biology must go hand in hand with safety, security, and responsible stewardship. We are taking a deliberate, phased approach to Quine’s development and access, with initial availability limited to the Quine Fellows program and select research collaborations. Ongoing internal review and built-in safeguards will help us maintain appropriate oversight as the system evolves. As the technology matures, we expect to expand access through products like Microsoft Discovery (opens in new tab) ."
+      },
+      {
+        "id": "p30",
+        "kind": "p",
+        "text": "It’s tempting to frame progress in AI for biology around benchmarks and leaderboards. Those matter, but the real test of Quine is what happens when it encounters science as it’s actually practiced. Can it be useful when evidence is incomplete? When facing questions genuinely never asked before? Can it help make the path from questions to discovery shorter?"
+      },
+      {
+        "id": "p31",
+        "kind": "p",
+        "text": "Ultimately that’s the standard we care about. The ambition is for Quine to recede into the background of scientific practice, while the science moves faster in the foreground. The protagonists are not the model or the platform. They are the scientists, the experiments, and the discoveries that follow."
+      },
+      {
+        "id": "p32",
+        "kind": "p",
+        "text": "Opens in a new tab"
+      }
+    ]
+  },
+  {
+    "id": "0ad50f449650405091b37c451577710a",
+    "title": "Applying RSI to the Organization, Not Just the Model - Radical Ventures",
+    "version": 1,
+    "content_hash": "921fa7db85f60fc4d90b548b5f69a7f8675276cfeee6d0fe7867c673cb6e2e2b",
+    "paragraphs": [
+      {
+        "id": "p1",
+        "kind": "p",
+        "text": "Li sten to this podcast on Spotify"
+      },
+      {
+        "id": "p2",
+        "kind": "p",
+        "text": "From our latest Radical Talks episode with Tantum Collins (“Teddy”), Co-Founder and CEO of Inherent"
+      },
+      {
+        "id": "p3",
+        "kind": "p",
+        "text": "Recursive self-improvement (RSI) is usually framed as a model problem: an AI system using AI to build better AI. Tantum Collins, (“Teddy”) Co-Founder and CEO of Inherent, thinks that framing misses something important: the organization."
+      },
+      {
+        "id": "p4",
+        "kind": "p",
+        "text": "Inherent is an AI lab building general-purpose inventive AI to accelerate scientific discovery. Prior to starting the company and raising a $50M seed round, Teddy led the meta-research team at DeepMind and later worked on AI policy inside the Biden White House."
+      },
+      {
+        "id": "p5",
+        "kind": "p",
+        "text": "His perspective is clear: the real bottleneck to safe, effective AI-driven science isn’t the model. It’s the organization wrapped around it. At Inherent, Teddy and his team are betting that redesigning the company for innovation is equally as important as using AI to build better AI."
+      },
+      {
+        "id": "p6",
+        "kind": "p",
+        "text": "Collins doesn’t disagree with the conventional definition of RSI, but in his view, scientific discovery isn’t produced by a model in isolation. That’s why he and his co-founders are building Inherent to structure itself as a live experiment in human-AI collaboration."
+      },
+      {
+        "id": "p7",
+        "kind": "p",
+        "text": "Faraday, Inherent’s AI agent, has been designed to operate both in the research and in the organization itself. It doesn’t just help generate hypotheses or design experiments, it sources papers, allocates compute, and acts on ideas raised in a meeting, without waiting to be prompted."
+      },
+      {
+        "id": "p8",
+        "kind": "h2",
+        "text": "Living Inside the Experiment"
+      },
+      {
+        "id": "p9",
+        "kind": "p",
+        "text": "The company’s internal culture is treated as part of the research agenda. Collins calls it “living within the experiment”: every employee, including the founders, has to be willing to show up on a Monday and find that reporting lines, decision-making systems, or internal forecasting tools have changed completely. They do this so that they can continue to uncover what actually works."
+      },
+      {
+        "id": "p10",
+        "kind": "p",
+        "text": "This deliberately reflects a pattern seen in past general-purpose technologies which delivered only marginal gains until someone was willing to tear down the factory and rebuild it around the new tool instead of bolting it onto the old one. Collins doesn’t think any one individual or organization, including Inherent, yet knows what the “factory” should look like for AI-driven science. He’s confident only that it will look strange relative to any company operating today."
+      },
+      {
+        "id": "p11",
+        "kind": "h2",
+        "text": "Betting Wide, Not Deep"
+      },
+      {
+        "id": "p12",
+        "kind": "p",
+        "text": "The same experimental approach shapes Inherent’s scientific strategy. Where the major labs have made large, specific bets on particular scientific domains, Inherent is deliberately staying horizontal for now, applying Faraday first to its own technical development before expanding into external domains through design partnerships. Their logic is to expose the system to a wide range of scientific problems, not just one, and that is what will teach it how to discover things it hasn’t seen before."
+      },
+      {
+        "id": "p13",
+        "kind": "p",
+        "text": "Collins is candid about the fact that some of what emerges from this process may not look intelligible to humans at first: new model architectures, new organizational structures, results shaped more like the alien-looking, ultra-efficient joints produced by generative design tools than anything a person would have sketched by hand. Part of Inherent’s bet is that better interfaces between humans and AI systems will eventually make that alien-looking work legible, rather than simply accepting that it can’t be understood."
+      },
+      {
+        "id": "p14",
+        "kind": "h2",
+        "text": "Why Structure First"
+      },
+      {
+        "id": "p15",
+        "kind": "p",
+        "text": "That same innovative approach extends to how Inherent has structured itself as a company. Inherent is structured as a Public Benefit Corporation, which gives the company legal room to prioritize, for example, fairness in internal decision-making and the day-to-day experience of the people doing the work, even when that isn’t the most shareholder-friendly path. Collins points to the Industrial Revolution and the gig economy as cautionary tales: efficiency gains that came at the cost of making work worse for the people inside it. Avoiding that outcome, he argues, has to be a design constraint from day one."
+      },
+      {
+        "id": "p16",
+        "kind": "p",
+        "text": "That same instinct shows up in how Inherent thinks about compute and infrastructure. Instead of forcing AI systems to operate under permissions built for human users, the company is endeavoring to build infrastructure where AI systems are “first-class citizens” with their own, adjustable set of responsibilities, reassessed on a regular basis as trust is earned."
+      },
+      {
+        "id": "p17",
+        "kind": "p",
+        "text": "For Collins, that’s the real test of RSI, not just building a model that gets smarter, but building an organization committed to keep rebuilding itself around what the model teaches it."
+      },
+      {
+        "id": "p18",
+        "kind": "p",
+        "text": "This post is based on insights from Radical Talks, a podcast from Radical Ventures exploring innovation at the frontier of AI. For more conversations with leaders in AI, subscribe wherever you get your podcasts."
+      },
+      {
+        "id": "p19",
+        "kind": "h3",
+        "text": "Related Companies"
+      },
+      {
+        "id": "p20",
+        "kind": "li",
+        "text": "Inherent"
+      }
+    ]
+  },
+  {
+    "id": "8d707a36674e4a429ec0372bc86bece5",
+    "title": "AI System Automates Coding for Scientific Research",
+    "version": 2,
+    "content_hash": "c9423c6fba268e986832e099d1418f63870a3f7084e8bd5b7184f6a57de79fac",
+    "paragraphs": [
+      {
+        "id": "p1",
+        "kind": "h3",
+        "text": "News"
+      },
+      {
+        "id": "p2",
+        "kind": "h1",
+        "text": "AI System Automates Coding for Scientific Research"
+      },
+      {
+        "id": "p3",
+        "kind": "p",
+        "text": "Empirical Research Assistance out-performs software written by experts"
+      },
+      {
+        "id": "p4",
+        "kind": "p",
+        "text": "By Anne J. Manning | Press contact"
+      },
+      {
+        "id": "p5",
+        "kind": "p",
+        "text": "May 19, 2026"
+      },
+      {
+        "id": "p6",
+        "kind": "p",
+        "text": "Facebook Twitter Email LinkedIn"
+      },
+      {
+        "id": "p7",
+        "kind": "h2",
+        "text": "Key Takeaways"
+      },
+      {
+        "id": "p8",
+        "kind": "li",
+        "text": "A new AI tool called Empirical Research Assistance (ERA) can automatically write high-performance scientific software."
+      },
+      {
+        "id": "p9",
+        "kind": "li",
+        "text": "ERA could significantly accelerate scientific discovery across many domains."
+      },
+      {
+        "id": "p10",
+        "kind": "p",
+        "text": "A research team at Google co-led by Michael Brenner , Catalyst Professor of Applied Mathematics and Physics at the Harvard John A. Paulson School of Engineering and Applied Sciences (SEAS) and Google research scientist, has produced a new artificial intelligence system that can automatically write scientific software programs that surpass the performance of human-written programs."
+      },
+      {
+        "id": "p11",
+        "kind": "p",
+        "text": "Published in Nature , the system is called Empirical Research Assistance (ERA) , and the project was co-led by Brenner and Shibl Mourad from Google DeepMind. Harvard Ph.D. students Qian-Ze Zhu, Ryan Krueger, and Sarah Martinson contributed as Google student researchers while working in Brenner’s group. The research was done in Brenner's capacity as a Catalyst Professor, a position established by the University to enhance relationships between academia and the private sector by supporting senior faculty in research roles at external companies."
+      },
+      {
+        "id": "p12",
+        "kind": "p",
+        "text": "Across modern science, customized software is constantly used to test specific hypotheses or interpret complex data. The authors refer to this type of computer program as “empirical software” – a program whose sole purpose is to maximize how well it does on a scientific task, like making weather predictions or forecasting hospitalizations during a disease outbreak. Any problem that can be expressed as a numerical value – its “score” — is called a scorable task."
+      },
+      {
+        "id": "p13",
+        "kind": "p",
+        "text": "Empirical software for solving such scorable tasks underpins major advances across many fields, including three recent chemistry Nobel prizes. But the specialized, custom-built software to tackle these experiments is labor-intensive, requiring a human to test and sharpen code many times over."
+      },
+      {
+        "id": "p14",
+        "kind": "p",
+        "text": "The new ERA system removes this bottleneck by essentially automating the full cycle of scientific software design and refinement – a process that can normally take months or even years by human experts."
+      },
+      {
+        "id": "p15",
+        "kind": "p",
+        "text": "The system combined the Google Gemini large language model with a search strategy to explore and refine thousands of pieces of code – far faster and with greater breadth than a human could."
+      },
+      {
+        "id": "p16",
+        "kind": "p",
+        "text": "Starting with a baseline piece of code aimed at a specific problem, the new AI system proposes modifications by adding new components or switching out algorithms, toward the goal of improving a predefined quality score – for example, how accurately can this model predict the spread of a disease, based on past hospitalization numbers? How well does this model predict the shape of proteins based on these amino acid sequences?"
+      },
+      {
+        "id": "p17",
+        "kind": "p",
+        "text": "The system uses a method called tree search — also used in game-playing systems like AlphaGo — to decide which promising ideas to pursue and which to discard in order to get better at the task of predicting hospitalization numbers, predicting protein shapes, etc."
+      },
+      {
+        "id": "p18",
+        "kind": "p",
+        "text": "Schematic of the algorithm that feeds a scorable task and research ideas to an LLM, which generates evaluation code in a sandbox. This code is then used in a tree search, where new nodes are created and iteratively improved using the LLM. Credit: Google"
+      },
+      {
+        "id": "p19",
+        "kind": "p",
+        "text": "The AI does not work in isolation. In the process, it can be guided by research ideas in papers or textbooks. These ideas can be provided directly by a user or retrieved automatically and incorporated into later versions of the code."
+      },
+      {
+        "id": "p20",
+        "kind": "p",
+        "text": "“This ability to integrate and recombine research ideas enables the system to find “needle-in-a-haystack” solutions that human research might never get to test,” Brenner said."
+      },
+      {
+        "id": "p21",
+        "kind": "p",
+        "text": "To prove it, the Harvard and Google team applied the ERA system to a diverse set of scientific problems. Zhu’s role in the project was to use ERA to predict the activity of more than 70,000 neurons in the brain of a zebrafish and compare it against actual neural data."
+      },
+      {
+        "id": "p22",
+        "kind": "p",
+        "text": "In one experiment, the team prompted ERA to use an existing neuron-modeling library to build more physically accurate simulations of neural activity. This task would have taken weeks or months for Zhu of learning a new software package, but ERA could assemble and tune the models automatically."
+      },
+      {
+        "id": "p23",
+        "kind": "p",
+        "text": "“This new system is going to accelerate scientific discovery by allowing you to explore a lot of ideas at the same time,” Zhu said. “Previously it might take you a week to implement some specific methods, but now you can just run them in parallel in a few hours.”"
+      },
+      {
+        "id": "p24",
+        "kind": "p",
+        "text": "On one test, the ERA system generated 14 models for predicting COVID-19 hospitalizations that outperformed the best U.S. Centers for Disease Control models used during the pandemic."
+      },
+      {
+        "id": "p25",
+        "kind": "p",
+        "text": "In another experiment, ERA discovered four new methods for integrating single-cell RNA sequencing datasets, beating top human-designed approaches."
+      },
+      {
+        "id": "p26",
+        "kind": "p",
+        "text": "By reducing the time required for exploration of a set of ideas from months to hours or days, the new system could save significant time for scientists to focus on “truly creative and critical challenges, and to continue to define and prioritize the fundamental research questions and societal challenges that scientific research can help address,” according to a Google blog post about the breakthrough."
+      },
+      {
+        "id": "p27",
+        "kind": "p",
+        "text": "Topics: AI / Machine Learning , Applied Computation , Applied Mathematics , Data Sciences , Computer Science , Industry , Research"
+      },
+      {
+        "id": "p28",
+        "kind": "h3",
+        "text": "Cutting-edge science delivered direct to your inbox."
+      },
+      {
+        "id": "p29",
+        "kind": "p",
+        "text": "Join the Harvard SEAS mailing list."
+      },
+      {
+        "id": "p30",
+        "kind": "h3",
+        "text": "Scientist Profiles"
+      },
+      {
+        "id": "p31",
+        "kind": "h3",
+        "text": "Michael P. Brenner"
+      },
+      {
+        "id": "p32",
+        "kind": "p",
+        "text": "Catalyst Professor of Applied Mathematics and Applied Physics and of Physics"
+      },
+      {
+        "id": "p33",
+        "kind": "h3",
+        "text": "Press Contact"
+      },
+      {
+        "id": "p34",
+        "kind": "p",
+        "text": "Anne J. Manning | amanning@seas.harvard.edu"
+      },
+      {
+        "id": "p35",
+        "kind": "h3",
+        "text": "Related News"
+      },
+      {
+        "id": "p36",
+        "kind": "p",
+        "text": "Oct 28, 2026"
+      },
+      {
+        "id": "p37",
+        "kind": "h3",
+        "text": "Powering Solar-Powered Flight"
+      },
+      {
+        "id": "p38",
+        "kind": "p",
+        "text": "Study reveals battery performance targets for solar stratospheric aircraft"
+      },
+      {
+        "id": "p39",
+        "kind": "p",
+        "text": "Climate , Environmental Science & Engineering , Industry , Research , Technology"
+      },
+      {
+        "id": "p40",
+        "kind": "p",
+        "text": "Oct 21, 2026"
+      },
+      {
+        "id": "p41",
+        "kind": "h3",
+        "text": "Boston Children’s Hospital, SEAS, Brigham and Women’s Hospital, and NTT Research Announce THUMPIN’ Initiative to Develop Living, Bioengineered Heart Tissues for Children"
+      },
+      {
+        "id": "p42",
+        "kind": "p",
+        "text": "Up to five-year and up to $29.6 million project aims to create living cardiac components, and ultimately a complete heart, for infants and young children with congenital heart disease"
+      },
+      {
+        "id": "p43",
+        "kind": "p",
+        "text": "Bioengineering , Health / Medicine , Research"
+      },
+      {
+        "id": "p44",
+        "kind": "p",
+        "text": "Oct 20, 2026"
+      },
+      {
+        "id": "p45",
+        "kind": "h3",
+        "text": "Using AI in the Global Fight Against HIV"
+      },
+      {
+        "id": "p46",
+        "kind": "p",
+        "text": "Researchers are testing whether artificial intelligence could incentivize HIV testing, treatment"
+      },
+      {
+        "id": "p47",
+        "kind": "p",
+        "text": "AI / Machine Learning , Computer Science , Health / Medicine , Meet Our Faculty , Research"
+      }
+    ]
+  },
+  {
+    "id": "4007fbe151ad44af812c43e734ed881f",
+    "title": "Hugging Face's chief science officer worries AI is becoming 'yes-men on servers' | TechCrunch",
+    "version": 2,
+    "content_hash": "d1348778b184bb0e1e4c5789e79d18170e6ec92f58b050d116a4197bb32363c1",
+    "paragraphs": [
+      {
+        "id": "p1",
+        "kind": "p",
+        "text": "AI company founders have a reputation for making bold claims about the technology’s potential to reshape fields, particularly the sciences. But Thomas Wolf, Hugging Face’s co-founder and chief science officer, has a more measured take."
+      },
+      {
+        "id": "p2",
+        "kind": "p",
+        "text": "In an essay published to X on Thursday, Wolf said that he feared AI becoming “yes-men on servers” absent a breakthrough in AI research. He elaborated that current AI development paradigms won’t yield AI capable of outside-the-box, creative problem-solving — the kind of problem-solving that wins Nobel Prizes."
+      },
+      {
+        "id": "p3",
+        "kind": "p",
+        "text": "“The main mistake people usually make is thinking [people like] Newton or Einstein were just scaled-up good students, that a genius comes to life when you linearly extrapolate a top-10% student,” Wolf wrote. “To create an Einstein in a data center, we don’t just need a system that knows all the answers, but rather one that can ask questions nobody else has thought of or dared to ask.”"
+      },
+      {
+        "id": "p4",
+        "kind": "p",
+        "text": "Wolf’s assertions stand in contrast to those from OpenAI CEO Sam Altman, who in an essay earlier this year said that “superintelligent” AI could “massively accelerate scientific discovery.” Similarly, Anthropic CEO Dario Amodei has predicted AI could help formulate cures for most types of cancer ."
+      },
+      {
+        "id": "p5",
+        "kind": "p",
+        "text": "Wolf’s problem with AI today — and where he thinks the technology is heading — is that it doesn’t generate any new knowledge by connecting previously unrelated facts. Even with most of the internet at its disposal, AI as we currently understand it mostly fills in the gaps between what humans already know, Wolf said."
+      },
+      {
+        "id": "p6",
+        "kind": "p",
+        "text": "Some AI experts, including ex-Google engineer François Chollet , have expressed similar views, arguing that while AI might be capable of memorizing reasoning patterns, it’s unlikely it can generate “new reasoning” based on novel situations."
+      },
+      {
+        "id": "p7",
+        "kind": "p",
+        "text": "Wolf thinks that AI labs are building what are essentially “very obedient students” — not scientific revolutionaries in any sense of the phrase. AI today isn’t incentivized to question and propose ideas that potentially go against its training data, he said, limiting it to answering known questions."
+      },
+      {
+        "id": "p8",
+        "kind": "p",
+        "text": "“To create an Einstein in a data center, we don’t just need a system that knows all the answers, but rather one that can ask questions nobody else has thought of or dared to ask,” Wolf said. “One that writes ‘What if everyone is wrong about this?’ when all textbooks, experts, and common knowledge suggest otherwise.”"
+      },
+      {
+        "id": "p9",
+        "kind": "p",
+        "text": "Wolf thinks that the “ evaluation crisis ” in AI is partly to blame for this disenchanting state of affairs. He points to benchmarks commonly used to measure AI system improvements, most of which consist of questions that have clear, obvious, and “closed-ended” answers."
+      },
+      {
+        "id": "p10",
+        "kind": "p",
+        "text": "As a solution, Wolf proposes that the AI industry “move to a measure of knowledge and reasoning” that’s able to elucidate whether AI can take “bold counterfactual approaches,” make general proposals based on “tiny hints,” and ask “non-obvious questions” that lead to “new research paths.”"
+      },
+      {
+        "id": "p11",
+        "kind": "p",
+        "text": "The trick will be figuring out what this measure looks like, Wolf admits. But he thinks that it could be well worth the effort."
+      },
+      {
+        "id": "p12",
+        "kind": "p",
+        "text": "“[T]he most crucial aspect of science [is] the skill to ask the right questions and to challenge even what one has learned,” Wolf said. “We don’t need an A+ [AI] student who can answer every question with general knowledge. We need a B student who sees and questions what everyone else missed.”"
+      }
+    ]
+  },
+  {
+    "id": "1857493e9b5e4f55abe41ffe9a248620",
+    "title": "Breaking Into AI for Science",
+    "version": 2,
+    "content_hash": "a089c2a990dc03f8c2735220afbef24a11fb2ed6e2f910ebc8754c2714b5f842",
+    "paragraphs": [
+      {
+        "id": "p1",
+        "kind": "h1",
+        "text": "Breaking Into AI for Science"
+      },
+      {
+        "id": "p2",
+        "kind": "h3",
+        "text": "A conversation with Alishba Imran of UC Berkeley BAIR, Arc Institute, CZ Biohub, Voltx"
+      },
+      {
+        "id": "p3",
+        "kind": "p",
+        "text": "Nabil Laoudji"
+      },
+      {
+        "id": "p4",
+        "kind": "p",
+        "text": "May 28, 2025"
+      },
+      {
+        "id": "p5",
+        "kind": "p",
+        "text": "Generative art: a woodland stream."
+      },
+      {
+        "id": "p6",
+        "kind": "p",
+        "text": "The biotech, chemicals, and materials industries offer so much potential to improve lives – whether through life-saving therapies, or breakthrough materials for a more sustainable planet."
+      },
+      {
+        "id": "p7",
+        "kind": "p",
+        "text": "But for many, entering these fields feels intimidating. Students face intense coursework and long hours in the lab. For professionals, pivoting into these domains can feel even harder."
+      },
+      {
+        "id": "p8",
+        "kind": "p",
+        "text": "That’s why I found Alishba Imran’s story so inspiring: an undergrad at University of California, Berkeley, she carved her own path through study groups, shadowing researchers, and cold outreach."
+      },
+      {
+        "id": "p9",
+        "kind": "p",
+        "text": "A deep learning researcher with Berkeley Artificial Intelligence Research (BAIR) , Alishba now splits her time between completing her undergrad studies, and advancing AI for biology as a Research Fellow at the Arc Institute . She's also the author of a new book : \"AI for Robotics: Toward Embodied and General Intelligence in the Physical World.\""
+      },
+      {
+        "id": "p10",
+        "kind": "p",
+        "text": "In my hour-long chat with Alishba, we explored:"
+      },
+      {
+        "id": "p11",
+        "kind": "p",
+        "text": "How she bootstrapped her learning across biology and chemistry"
+      },
+      {
+        "id": "p12",
+        "kind": "p",
+        "text": "What it takes to launch a deep-tech startup like Voltx"
+      },
+      {
+        "id": "p13",
+        "kind": "p",
+        "text": "Alishba's work advancing cell biology with self-supervised learning"
+      },
+      {
+        "id": "p14",
+        "kind": "p",
+        "text": "The promise – and hype – of robotics research today"
+      },
+      {
+        "id": "p15",
+        "kind": "p",
+        "text": "And how nonprofits like the Arc Institute are reshaping the landscape for researchers."
+      },
+      {
+        "id": "p16",
+        "kind": "h3",
+        "text": "Watch or Listen Now"
+      },
+      {
+        "id": "p17",
+        "kind": "p",
+        "text": "If you’re curious about the future of AI, biology, and robotics, this episode’s for you."
+      },
+      {
+        "id": "p18",
+        "kind": "h4",
+        "text": "Also available on:"
+      },
+      {
+        "id": "p19",
+        "kind": "p",
+        "text": "Spotify: https://spoti.fi/3BzMqiy Apple Podcasts: https://apple.co/40sQCu9"
+      },
+      {
+        "id": "p20",
+        "kind": "h3",
+        "text": "Additional Show Notes"
+      },
+      {
+        "id": "p21",
+        "kind": "p",
+        "text": "Episode Links:"
+      },
+      {
+        "id": "p22",
+        "kind": "p",
+        "text": "Alishba's LinkedIn https://www.linkedin.com/in/alishba-imran-/"
+      },
+      {
+        "id": "p23",
+        "kind": "p",
+        "text": "Alishba's Twitter https://x.com/alishbaimran_/"
+      },
+      {
+        "id": "p24",
+        "kind": "p",
+        "text": "\"AI for Robotics\" book https://link.springer.com/book/10.1007/979-8-8688-0989-7"
+      },
+      {
+        "id": "p25",
+        "kind": "p",
+        "text": "Arc Institute https://arcinstitute.org/"
+      },
+      {
+        "id": "p26",
+        "kind": "p",
+        "text": "UC Berkeley BAIR AI Lab https://bair.berkeley.edu/"
+      },
+      {
+        "id": "p27",
+        "kind": "p",
+        "text": "Chan Zuckerberg Biohub https://www.czbiohub.org/"
+      },
+      {
+        "id": "p28",
+        "kind": "p",
+        "text": "DynaCLR Paper https://arxiv.org/html/2410.11281v1"
+      },
+      {
+        "id": "p29",
+        "kind": "p",
+        "text": "Biopunk Lab https://biopunklab.com/"
+      },
+      {
+        "id": "p30",
+        "kind": "p",
+        "text": "Episode Chapters:"
+      },
+      {
+        "id": "p31",
+        "kind": "p",
+        "text": "00:00 - Preview & Introduction"
+      },
+      {
+        "id": "p32",
+        "kind": "p",
+        "text": "05:02 – Why AI for Science?"
+      },
+      {
+        "id": "p33",
+        "kind": "p",
+        "text": "10:34 – Bootstrapping Your Own Learning"
+      },
+      {
+        "id": "p34",
+        "kind": "p",
+        "text": "16:02 – Why Battery Testing Matters: Launching Voltx"
+      },
+      {
+        "id": "p35",
+        "kind": "p",
+        "text": "20:19 – Batteries, Raw Earth Minerals: Incremental vs Transformative Chemistries"
+      },
+      {
+        "id": "p36",
+        "kind": "p",
+        "text": "23:54 – The Business Side of Deep Tech Entrepreneurship"
+      },
+      {
+        "id": "p37",
+        "kind": "p",
+        "text": "29:14 – The State of Battery Tech Today"
+      },
+      {
+        "id": "p38",
+        "kind": "p",
+        "text": "30:50 – Working with Chan Zuckerberg Biohub"
+      },
+      {
+        "id": "p39",
+        "kind": "p",
+        "text": "33:37 – DynaCLR For Contrastive Learning of Cell State Dynamics"
+      },
+      {
+        "id": "p40",
+        "kind": "p",
+        "text": "36:21 – Why Self-Supervised + Contrastive Learning"
+      },
+      {
+        "id": "p41",
+        "kind": "p",
+        "text": "41:06 – Generalizing to Different Cells Contexts With Embeddings"
+      },
+      {
+        "id": "p42",
+        "kind": "p",
+        "text": "42:06 – Microscopy or ML Advancements for Unlocking Progress"
+      },
+      {
+        "id": "p43",
+        "kind": "p",
+        "text": "43:54 – Managing Terabytes of Data"
+      },
+      {
+        "id": "p44",
+        "kind": "p",
+        "text": "46:51 – Arc Institute: Collecting Largest Single Cell Dataset"
+      },
+      {
+        "id": "p45",
+        "kind": "p",
+        "text": "48:40 – Role of Tech-Founder Funded Institute To Advance Foundational Work"
+      },
+      {
+        "id": "p46",
+        "kind": "p",
+        "text": "50:41 – Book Launch! Merging Classical Robotics Methods With Cutting-Edge Deep Learning"
+      },
+      {
+        "id": "p47",
+        "kind": "p",
+        "text": "53:42 – Robotics Progress: Hype vs Reality"
+      },
+      {
+        "id": "p48",
+        "kind": "p",
+        "text": "57:09 – Robotics for Science"
+      },
+      {
+        "id": "p49",
+        "kind": "p",
+        "text": "58:54 – Future Trends: Automation, Foundational Single Cell Models, Protein and Genome Language Models, Transcriptomics"
+      },
+      {
+        "id": "p50",
+        "kind": "p",
+        "text": "01:00:41 – Pivoting into AI for Science Early, Mid, or Late Career"
+      },
+      {
+        "id": "p51",
+        "kind": "p",
+        "text": "01:02:49 – Exchanging Ideas; DynaCLR Paper; AI for Robotics Book"
+      }
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+x-worker: &research-worker
+  build: .
+  environment:
+    RT_DATABASE_URL: postgresql://research_technology:${RT_POSTGRES_PASSWORD}@database:5432/research_technology
+    RT_GITHUB_TOKEN: ${RT_GITHUB_TOKEN:-}
+  volumes:
+    - research_assets:/app/data
+  depends_on:
+    database:
+      condition: service_healthy
+  restart: unless-stopped
+services:
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: research_technology
+      POSTGRES_PASSWORD: ${RT_POSTGRES_PASSWORD:?Set an independent database password}
+      POSTGRES_DB: research_technology
+    volumes:
+      - research_database:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U research_technology -d research_technology]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+  agent:
+    build: .
+    environment:
+      RT_DATABASE_URL: postgresql://research_technology:${RT_POSTGRES_PASSWORD}@database:5432/research_technology
+      RT_BIND_HOST: 0.0.0.0
+      RT_PORT: 18790
+      RT_WORKER: 0
+      RT_GITHUB_TOKEN: ${RT_GITHUB_TOKEN:-}
+      RT_WEEKLY_RUNTIME: /app/data/weekly
+      RT_WEEKLY_MODEL_PROVIDER: ${RT_WEEKLY_MODEL_PROVIDER:-codex_chatgpt}
+      RT_WEEKLY_MODEL: ${RT_WEEKLY_MODEL:-}
+      RT_WEEKLY_MODEL_CALLS_ENABLED: ${RT_WEEKLY_MODEL_CALLS_ENABLED:-false}
+      RT_WEEKLY_EXTERNAL_SEARCH_ENABLED: ${RT_WEEKLY_EXTERNAL_SEARCH_ENABLED:-false}
+      RT_WEEKLY_MODEL_API_URL: ${RT_WEEKLY_MODEL_API_URL:-}
+      RT_WEEKLY_MODEL_API_KEY: ${RT_WEEKLY_MODEL_API_KEY:-}
+      RT_SEARCH_API_URL: ${RT_SEARCH_API_URL:-}
+      RT_SEARCH_API_KEY: ${RT_SEARCH_API_KEY:-}
+    ports:
+      - 127.0.0.1:18790:18790
+    volumes:
+      - research_assets:/app/data
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+  historical:
+    <<: *research-worker
+    command: [python, stage_worker.py, --role, historical]
+  normalization:
+    <<: *research-worker
+    command: [python, stage_worker.py, --role, normalization]
+  fulltext:
+    <<: *research-worker
+    command: [python, stage_worker.py, --role, fulltext]
+  github:
+    <<: *research-worker
+    command: [python, stage_worker.py, --role, github]
+  linking:
+    <<: *research-worker
+    command: [python, stage_worker.py, --role, linking]
+  incremental:
+    <<: *research-worker
+    command: [python, stage_worker.py, --role, incremental]
+volumes:
+  research_database:
+  research_assets:

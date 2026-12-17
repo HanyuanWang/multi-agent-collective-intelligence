@@ -1,0 +1,33 @@
+// 白名单创投机构（29 家）。alts 为在天眼查机构库中可能命中的名称变体，按顺序试探。
+// 红杉中国已移除：天眼查机构库查不到对应主体，每次采集都空跑且拿不到有效投资事件。
+module.exports = [
+  { idx: 1, name: 'IDG资本', group: 'A', alts: ['IDG资本'] },
+  { idx: 2, name: '启明创投', group: 'A', alts: ['启明创投'] },
+  { idx: 3, name: '经纬创投', group: 'A', alts: ['经纬创投'] },
+  { idx: 4, name: '源码资本', group: 'A', alts: ['源码资本'] },
+  { idx: 5, name: '真格基金', group: 'A', alts: ['真格基金'] },
+  { idx: 6, name: '五源资本', group: 'A', alts: ['五源资本'] },
+  { idx: 7, name: '顺为资本', group: 'A', alts: ['顺为资本'] },
+  { idx: 8, name: '高瓴创投', group: 'A', alts: ['高瓴创投', '高瓴资本'] },
+  { idx: 9, name: '君联资本', group: 'A', alts: ['君联资本'] },
+  { idx: 10, name: '高榕创投', group: 'A', alts: ['高榕创投', '高榕资本'] },
+  { idx: 11, name: '祥峰投资', group: 'A', alts: ['祥峰投资中国基金', '祥峰投资'] },
+  { idx: 12, name: '蓝驰创投', group: 'A', alts: ['蓝驰创投'] },
+  { idx: 13, name: '光速光合', group: 'A', alts: ['光合创投', '光速光合', '光速中国'] },
+  { idx: 14, name: '金沙江创投', group: 'A', alts: ['金沙江创投'] },
+  { idx: 15, name: '创新工场', group: 'A', alts: ['创新工场'] },
+  { idx: 16, name: '中科创星', group: 'B', alts: ['中科创星'] },
+  { idx: 17, name: '明势创投', group: 'B', alts: ['明势创投', '明势资本'] },
+  { idx: 18, name: '峰瑞资本', group: 'B', alts: ['峰瑞资本'] },
+  { idx: 19, name: '英诺天使基金', group: 'B', alts: ['英诺天使基金', '英诺天使'] },
+  { idx: 20, name: '联想之星', group: 'B', alts: ['联想之星'] },
+  { idx: 21, name: '元禾原点', group: 'B', alts: ['元禾原点'] },
+  { idx: 22, name: '险峰长青', group: 'B', alts: ['险峰长青', '险峰旗云'] },
+  { idx: 23, name: '梅花创投', group: 'B', alts: ['梅花创投'] },
+  { idx: 24, name: '线性资本', group: 'B', alts: ['线性资本'] },
+  { idx: 25, name: '绿洲资本', group: 'B', alts: ['绿洲资本'] },
+  { idx: 26, name: '锦秋基金', group: 'B', alts: ['锦秋基金'] },
+  { idx: 27, name: '百度风投', group: 'B', alts: ['百度风投', 'BV百度风投'] },
+  { idx: 28, name: '奇绩创坛', group: 'B', alts: ['奇绩创坛'] },
+  { idx: 29, name: '北极光创投', group: 'B', alts: ['北极光创投'] }
+];

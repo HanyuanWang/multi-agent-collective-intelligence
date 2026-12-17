@@ -1,0 +1,16 @@
+BEGIN;
+SET LOCAL search_path=xhs_venture;
+ALTER TABLE collection_jobs ADD COLUMN IF NOT EXISTS started_at timestamptz;
+ALTER TABLE collection_jobs ADD COLUMN IF NOT EXISTS finished_at timestamptz;
+ALTER TABLE collection_jobs ADD COLUMN IF NOT EXISTS returned_count int NOT NULL DEFAULT 0;
+ALTER TABLE collection_jobs ADD COLUMN IF NOT EXISTS unique_count int NOT NULL DEFAULT 0;
+ALTER TABLE collection_jobs ADD COLUMN IF NOT EXISTS relevant_count int NOT NULL DEFAULT 0;
+ALTER TABLE collection_jobs ADD COLUMN IF NOT EXISTS structured_count int NOT NULL DEFAULT 0;
+ALTER TABLE collection_jobs ADD COLUMN IF NOT EXISTS task_key text UNIQUE;
+CREATE TABLE IF NOT EXISTS discovery_records(id bigserial PRIMARY KEY,job_id uuid NOT NULL REFERENCES collection_jobs,note_id text NOT NULL,url text NOT NULL,title text,author_id text,observed_at timestamptz NOT NULL DEFAULT now(),UNIQUE(job_id,note_id));
+CREATE TABLE IF NOT EXISTS note_analysis(note_id text PRIMARY KEY REFERENCES raw_notes,sector_tags jsonb NOT NULL DEFAULT '[]',relevance text NOT NULL DEFAULT 'pending_model_review',method text NOT NULL,model_status text NOT NULL DEFAULT 'not_configured',extracted_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS source_observations(id bigserial PRIMARY KEY,account_id text NOT NULL REFERENCES source_accounts,job_id uuid REFERENCES collection_jobs,profile_url text NOT NULL,nickname text,bio text,observed_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS browser_state(id int PRIMARY KEY CHECK(id=1),status text NOT NULL,reason text,updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS agent_alerts(id bigserial PRIMARY KEY,kind text NOT NULL,reason text NOT NULL,created_at timestamptz NOT NULL DEFAULT now(),resolved_at timestamptz);
+INSERT INTO schema_migrations(name) VALUES('003_browser_coverage') ON CONFLICT DO NOTHING;
+COMMIT;

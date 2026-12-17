@@ -1,0 +1,813 @@
+{
+  "version": "research-topics-20261108.1",
+  "source_taxonomy_version": "technology-taxonomy-20261103.1",
+  "base_family_count": 8,
+  "base_subtopic_count": 61,
+  "topics": [
+    {
+      "id": "models",
+      "label": "基础模型与模型架构",
+      "aliases": [
+        "基础模型",
+        "foundation models"
+      ],
+      "children": [
+        {
+          "id": "models.language",
+          "label": "语言模型",
+          "aliases": [
+            "language model",
+            "language models",
+            "LLM",
+            "LLMs",
+            "语言模型",
+            "大语言模型"
+          ]
+        },
+        {
+          "id": "models.multimodal",
+          "label": "多模态模型",
+          "aliases": [
+            "multimodal model",
+            "multimodal models",
+            "vision-language model",
+            "多模态模型",
+            "视觉语言模型",
+            "multimodal",
+            "多模态"
+          ]
+        },
+        {
+          "id": "models.vision",
+          "label": "视觉模型",
+          "aliases": [
+            "vision transformer",
+            "vision model",
+            "视觉模型",
+            "视觉Transformer",
+            "image classification",
+            "object detection",
+            "semantic segmentation",
+            "computer vision",
+            "图像分类",
+            "目标检测"
+          ]
+        },
+        {
+          "id": "models.video",
+          "label": "视频生成",
+          "aliases": [
+            "video generation",
+            "text-to-video",
+            "video diffusion",
+            "视频生成",
+            "文生视频"
+          ]
+        },
+        {
+          "id": "models.audio",
+          "label": "音频模型",
+          "aliases": [
+            "audio model",
+            "speech model",
+            "audio generation",
+            "speech generation",
+            "音频模型",
+            "语音模型",
+            "speech recognition",
+            "语音识别"
+          ]
+        },
+        {
+          "id": "models.diffusion",
+          "label": "扩散模型",
+          "aliases": [
+            "diffusion model",
+            "diffusion models",
+            "score-based generative",
+            "扩散模型"
+          ]
+        },
+        {
+          "id": "models.world",
+          "label": "世界模型",
+          "aliases": [
+            "world model",
+            "world models",
+            "世界模型"
+          ]
+        },
+        {
+          "id": "models.compression",
+          "label": "模型压缩",
+          "aliases": [
+            "model compression",
+            "network pruning",
+            "模型压缩",
+            "quantization",
+            "pruning",
+            "量化",
+            "剪枝"
+          ]
+        },
+        {
+          "id": "models.inference_acceleration",
+          "label": "推理加速",
+          "aliases": [
+            "inference acceleration",
+            "speculative decoding",
+            "KV cache",
+            "KV-cache",
+            "推理加速",
+            "投机解码"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "label": "模型训练与优化",
+      "aliases": [
+        "模型训练",
+        "model training"
+      ],
+      "children": [
+        {
+          "id": "training.pretraining",
+          "label": "预训练",
+          "aliases": [
+            "pre-training",
+            "pretraining",
+            "预训练"
+          ]
+        },
+        {
+          "id": "training.posttraining",
+          "label": "后训练",
+          "aliases": [
+            "post-training",
+            "posttraining",
+            "post training",
+            "后训练"
+          ]
+        },
+        {
+          "id": "training.reinforcement",
+          "label": "强化学习",
+          "aliases": [
+            "reinforcement learning",
+            "RLHF",
+            "RLVR",
+            "强化学习"
+          ]
+        },
+        {
+          "id": "training.preference",
+          "label": "偏好优化",
+          "aliases": [
+            "preference optimization",
+            "direct preference optimization",
+            "DPO",
+            "偏好优化"
+          ]
+        },
+        {
+          "id": "training.synthetic_data",
+          "label": "合成数据",
+          "aliases": [
+            "synthetic training data",
+            "合成训练数据",
+            "synthetic data",
+            "合成数据"
+          ]
+        },
+        {
+          "id": "training.curriculum",
+          "label": "课程学习",
+          "aliases": [
+            "curriculum learning",
+            "课程学习"
+          ]
+        },
+        {
+          "id": "training.distillation",
+          "label": "蒸馏",
+          "aliases": [
+            "knowledge distillation",
+            "model distillation",
+            "知识蒸馏",
+            "模型蒸馏",
+            "distillation",
+            "蒸馏"
+          ]
+        },
+        {
+          "id": "training.continual",
+          "label": "持续学习",
+          "aliases": [
+            "continual learning",
+            "lifelong learning",
+            "持续学习",
+            "终身学习"
+          ]
+        },
+        {
+          "id": "training.self_improvement",
+          "label": "模型自进化",
+          "aliases": [
+            "training-time self-improvement",
+            "self-training",
+            "模型自进化",
+            "自训练"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "label": "推理与智能体",
+      "aliases": [
+        "推理与智能体",
+        "reasoning and agents"
+      ],
+      "children": [
+        {
+          "id": "agents.reasoning",
+          "label": "复杂推理",
+          "aliases": [
+            "complex reasoning",
+            "chain-of-thought",
+            "test-time compute",
+            "复杂推理",
+            "思维链"
+          ]
+        },
+        {
+          "id": "agents.planning",
+          "label": "规划",
+          "aliases": [
+            "LLM planning",
+            "neural planning",
+            "智能体规划",
+            "planning",
+            "规划"
+          ]
+        },
+        {
+          "id": "agents.tools",
+          "label": "工具调用",
+          "aliases": [
+            "tool calling",
+            "tool use",
+            "function calling",
+            "工具调用"
+          ]
+        },
+        {
+          "id": "agents.general",
+          "label": "Agent",
+          "aliases": [
+            "AI agent",
+            "LLM agent",
+            "agentic",
+            "智能体",
+            "agent",
+            "agents"
+          ]
+        },
+        {
+          "id": "agents.multiagent",
+          "label": "多智能体",
+          "aliases": [
+            "multi-agent reinforcement learning",
+            "多智能体",
+            "multi-agent",
+            "multiagent",
+            "multi agent"
+          ]
+        },
+        {
+          "id": "agents.memory",
+          "label": "长期记忆",
+          "aliases": [
+            "agent memory",
+            "long-term memory for",
+            "智能体记忆",
+            "long-term memory",
+            "长期记忆"
+          ]
+        },
+        {
+          "id": "agents.coding",
+          "label": "代码智能体",
+          "aliases": [
+            "coding agent",
+            "code agent",
+            "software engineering agent",
+            "代码智能体",
+            "编程智能体"
+          ]
+        },
+        {
+          "id": "agents.computer_use",
+          "label": "计算机使用",
+          "aliases": [
+            "computer-use agent",
+            "computer use agent",
+            "GUI agent",
+            "计算机使用智能体",
+            "computer use",
+            "computer-use",
+            "计算机使用"
+          ]
+        },
+        {
+          "id": "agents.science",
+          "label": "自动化科研",
+          "aliases": [
+            "AI scientist",
+            "automated scientific discovery",
+            "AI科研",
+            "人工智能科学家",
+            "automated science",
+            "automated research",
+            "自动化科研"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "self_evolution",
+      "label": "AI 自进化与自动化科研",
+      "aliases": [
+        "AI自进化",
+        "self evolution"
+      ],
+      "children": [
+        {
+          "id": "self_evolution.recursive",
+          "label": "Recursive Self-Improvement",
+          "aliases": [
+            "recursive self-improvement",
+            "recursive self improvement",
+            "递归自我改进",
+            "RSI"
+          ]
+        },
+        {
+          "id": "self_evolution.training_time",
+          "label": "训练时自改进",
+          "aliases": [
+            "training-time self-improvement",
+            "training time self improvement",
+            "训练时自改进"
+          ]
+        },
+        {
+          "id": "self_evolution.deployment_time",
+          "label": "部署时自进化",
+          "aliases": [
+            "deployment-time self-improvement",
+            "test-time self-improvement",
+            "self-evolving agent",
+            "部署时自进化",
+            "测试时自改进"
+          ]
+        },
+        {
+          "id": "self_evolution.evaluation",
+          "label": "评估器与验证器",
+          "aliases": [
+            "LLM evaluator",
+            "neural verifier",
+            "process reward model",
+            "evaluator",
+            "verifier",
+            "评估器",
+            "验证器"
+          ]
+        },
+        {
+          "id": "self_evolution.harness",
+          "label": "Harness 优化",
+          "aliases": [
+            "agent harness",
+            "harness optimization",
+            "Harness优化",
+            "harness"
+          ]
+        },
+        {
+          "id": "self_evolution.meta_evolution",
+          "label": "元进化",
+          "aliases": [
+            "meta-evolution",
+            "meta evolution",
+            "meta-evolutionary",
+            "元进化"
+          ]
+        },
+        {
+          "id": "self_evolution.experiment_design",
+          "label": "自主实验设计",
+          "aliases": [
+            "autonomous experiment design",
+            "自主实验设计",
+            "automated experiment design",
+            "自动化实验设计"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "infrastructure",
+      "label": "AI 基础设施",
+      "aliases": [
+        "AI基础设施",
+        "AI infrastructure"
+      ],
+      "children": [
+        {
+          "id": "infrastructure.distributed_training",
+          "label": "分布式训练",
+          "aliases": [
+            "distributed training",
+            "distributed deep learning",
+            "分布式训练"
+          ]
+        },
+        {
+          "id": "infrastructure.inference_systems",
+          "label": "推理系统",
+          "aliases": [
+            "LLM inference",
+            "inference system",
+            "推理系统"
+          ]
+        },
+        {
+          "id": "infrastructure.operators",
+          "label": "算子优化",
+          "aliases": [
+            "tensor kernel",
+            "attention kernel",
+            "算子优化",
+            "kernel optimization",
+            "operator optimization"
+          ]
+        },
+        {
+          "id": "infrastructure.serving",
+          "label": "模型服务",
+          "aliases": [
+            "model serving",
+            "LLM serving",
+            "模型服务"
+          ]
+        },
+        {
+          "id": "infrastructure.compiler",
+          "label": "编译器",
+          "aliases": [
+            "deep learning compiler",
+            "ML compiler",
+            "tensor compiler",
+            "机器学习编译器",
+            "compiler",
+            "编译器"
+          ]
+        },
+        {
+          "id": "infrastructure.chip_software",
+          "label": "AI 芯片软件生态",
+          "aliases": [
+            "AI accelerator software",
+            "AI chip software",
+            "AI芯片软件",
+            "AI 芯片软件",
+            "CUDA",
+            "Triton",
+            "NPU",
+            "accelerator runtime"
+          ]
+        },
+        {
+          "id": "infrastructure.data",
+          "label": "数据基础设施",
+          "aliases": [
+            "AI data infrastructure",
+            "ML data pipeline",
+            "机器学习数据管道",
+            "data infrastructure",
+            "数据基础设施",
+            "data pipeline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "label": "AI for Science",
+      "aliases": [
+        "AI for Science",
+        "AIforScience",
+        "科学智能",
+        "人工智能科学"
+      ],
+      "children": [
+        {
+          "id": "science.drugs",
+          "label": "AI 制药",
+          "aliases": [
+            "AI drug discovery",
+            "AI for drug discovery",
+            "AI制药",
+            "drug discovery",
+            "药物发现",
+            "药物设计"
+          ]
+        },
+        {
+          "id": "science.proteins",
+          "label": "蛋白质",
+          "aliases": [
+            "protein language model",
+            "蛋白质语言模型",
+            "protein",
+            "proteins",
+            "蛋白质"
+          ]
+        },
+        {
+          "id": "science.molecules",
+          "label": "分子设计",
+          "aliases": [
+            "molecular generative model",
+            "分子生成模型",
+            "molecular design",
+            "分子设计",
+            "molecule generation"
+          ]
+        },
+        {
+          "id": "science.materials",
+          "label": "材料发现",
+          "aliases": [
+            "AI materials discovery",
+            "材料智能发现",
+            "materials discovery",
+            "materials design",
+            "材料发现",
+            "材料设计"
+          ]
+        },
+        {
+          "id": "science.computation",
+          "label": "科学计算",
+          "aliases": [
+            "neural operator",
+            "physics-informed neural",
+            "神经算子",
+            "物理信息神经网络",
+            "scientific computing",
+            "科学计算"
+          ]
+        },
+        {
+          "id": "science.laboratories",
+          "label": "自动化实验",
+          "aliases": [
+            "self-driving laboratory",
+            "AI laboratory",
+            "智能实验室",
+            "laboratory automation",
+            "automated laboratory",
+            "自动化实验"
+          ]
+        },
+        {
+          "id": "science.agents",
+          "label": "科学智能体",
+          "aliases": [
+            "scientific agent",
+            "science agent",
+            "科学智能体"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics",
+      "label": "具身智能与机器人",
+      "aliases": [
+        "具身智能",
+        "embodied intelligence",
+        "embodied AI",
+        "机器人"
+      ],
+      "children": [
+        {
+          "id": "robotics.foundation",
+          "label": "机器人基础模型",
+          "aliases": [
+            "robot foundation model",
+            "robotics foundation model",
+            "机器人基础模型"
+          ]
+        },
+        {
+          "id": "robotics.vla",
+          "label": "视觉语言动作模型",
+          "aliases": [
+            "vision-language-action",
+            "vision language action",
+            "视觉语言动作模型",
+            "VLA model"
+          ]
+        },
+        {
+          "id": "robotics.motion",
+          "label": "运动控制",
+          "aliases": [
+            "neural motion control",
+            "learned locomotion",
+            "motion control",
+            "locomotion",
+            "运动控制"
+          ]
+        },
+        {
+          "id": "robotics.manipulation",
+          "label": "操作学习",
+          "aliases": [
+            "robot manipulation learning",
+            "机器人操作学习",
+            "robot manipulation",
+            "manipulation learning",
+            "操作学习"
+          ]
+        },
+        {
+          "id": "robotics.simulation",
+          "label": "仿真环境",
+          "aliases": [
+            "robot learning simulation",
+            "机器人学习仿真",
+            "simulation environment",
+            "robot simulation",
+            "仿真环境"
+          ]
+        },
+        {
+          "id": "robotics.data",
+          "label": "机器人数据",
+          "aliases": [
+            "robot dataset",
+            "robotics dataset",
+            "robot data",
+            "机器人数据"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "label": "AI 安全与评测",
+      "aliases": [
+        "AI安全",
+        "AI safety"
+      ],
+      "children": [
+        {
+          "id": "safety.evaluation",
+          "label": "模型评测",
+          "aliases": [
+            "model evaluation",
+            "LLM evaluation",
+            "模型评测"
+          ]
+        },
+        {
+          "id": "safety.interpretability",
+          "label": "可解释性",
+          "aliases": [
+            "mechanistic interpretability",
+            "neural interpretability",
+            "interpretability",
+            "可解释性"
+          ]
+        },
+        {
+          "id": "safety.alignment",
+          "label": "对齐",
+          "aliases": [
+            "AI alignment",
+            "model alignment",
+            "LLM alignment",
+            "模型对齐",
+            "alignment",
+            "对齐"
+          ]
+        },
+        {
+          "id": "safety.robustness",
+          "label": "鲁棒性",
+          "aliases": [
+            "adversarial robustness",
+            "neural robustness",
+            "robustness",
+            "鲁棒性"
+          ]
+        },
+        {
+          "id": "safety.verification",
+          "label": "安全验证",
+          "aliases": [
+            "neural network verification",
+            "AI safety verification",
+            "神经网络验证",
+            "safety verification",
+            "安全验证"
+          ]
+        },
+        {
+          "id": "safety.rewards",
+          "label": "奖励机制",
+          "aliases": [
+            "reward model",
+            "reward hacking",
+            "奖励模型",
+            "reward mechanism",
+            "奖励机制"
+          ]
+        },
+        {
+          "id": "safety.benchmarks",
+          "label": "Benchmark",
+          "aliases": [
+            "LLM benchmark",
+            "AI benchmark",
+            "模型基准测试",
+            "benchmark",
+            "benchmarks",
+            "评测基准"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rsi",
+      "label": "递归自改进（RSI）",
+      "aliases": [
+        "RSI",
+        "recursive self improvement",
+        "recursive self-improvement",
+        "递归自我改进",
+        "递归自改进"
+      ],
+      "children": [
+        {
+          "id": "rsi.recursive",
+          "label": "递归自改进",
+          "aliases": [
+            "recursive self-improvement",
+            "recursive self improvement",
+            "递归自我改进"
+          ]
+        },
+        {
+          "id": "rsi.agents",
+          "label": "自进化智能体",
+          "aliases": [
+            "self-evolving agent",
+            "self-improving agent",
+            "self modifying agent",
+            "self-modifying agent"
+          ]
+        },
+        {
+          "id": "rsi.training",
+          "label": "自训练与自举改进",
+          "aliases": [
+            "training-time self-improvement",
+            "self-rewarding language model",
+            "self improvement loop",
+            "recursive improvement"
+          ]
+        }
+      ],
+      "exclusions": [
+        "relative strength index",
+        "repetitive strain injury",
+        "remote sensing image"
+      ],
+      "ambiguity_note": "RSI 默认指 Recursive Self-Improvement；仅出现缩写不足以归类。Relative Strength Index、重复性劳损及遥感图像等义项需另行检索。"
+    }
+  ],
+  "topic_id_aliases": {
+    "embodied": "robotics",
+    "ai_for_science": "science",
+    "recursive_self_improvement": "rsi"
+  },
+  "boundary": "Deterministic bilingual retrieval dictionary and metadata evidence labels, not an LLM classification or independent technical validation."
+}

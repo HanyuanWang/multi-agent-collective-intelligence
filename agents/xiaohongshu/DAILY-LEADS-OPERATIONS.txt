@@ -1,0 +1,57 @@
+研序小红书：每日定额创业线索（2026-11-13）
+
+工作台：http://127.0.0.1:18777/coverage （原首页 / 同样保留并接入按钮）。
+点击“采集今日AI创业信息”。今日已有任务时返回同一任务，不能重复重置预算。
+默认下次预算：30组关键词、20个重点账号、100篇正文处理、50张本地OCR图片。
+2026-11-13首次真实测试采用1/1/3/2的小额预算，当天不追加隐式额度。
+预算和重点博主、关键词启停在现有页面展开管理。来源身份状态不会因加入监控而变成已验证。
+
+运行与恢复
+- 原数据库schema xhs_venture不变；037_daily_startup_leads.sql为增量迁移。
+- 新表daily_lead_runs/tasks/notes/backlog保存每日预算、任务、发现及未处理记录。
+- startup_leads保存评分和原文定位；startup_project_mentions保存明确名称的项目候选。
+- 全部发现先保存raw_notes/discovery_records，再执行规则筛选；低分记录保留，不删除原始正文。
+- 达到正文预算后，剩余记录留在deferred队列。后续用户点击新一天采集时，最多四分之一正文预算用于补齐旧记录。
+- 单日只请求可见结果子集，不能宣称账号历史目录完整，也不能把点击“最新”当作严格发布时间筛选。
+- 采集使用最新一次实际发现的带参数原文链接；不生成签名，不复制Cookie。
+- 采集任务保存在PostgreSQL，API内独立Worker消费。YanXu-XHS-Daily-Leads-Service守护只恢复小红书API，不启动其他旧采集任务。
+- 用户不点击时不会自动创建新一天的采集任务。后台会完成已经点击创建的任务。
+- CAPTCHA/权限限制暂停受影响的浏览器采集并保留验证页。本人正常验证后点击“本人验证后续采”。不会自动切换登录会话或数据提供商来突破限制。
+- 图片处理独立于浏览器暂停；本地缓存结果仍可查询。
+
+低成本与事实边界
+- 本轮规则评分和本地RapidOCR无需模型授权。默认不调用外部Verification Agent、视觉模型或Qovia。
+- 原模型核验历史全部保留；pipeline-policy中的corpus_external_review_enabled已关闭，既有研究项目未停机。
+- 评分组成30/25/20/15/10；仅有标题最高59分。教程、荐股等降权。
+- 同作者、同明确项目名称可形成临时项目组，不能视为工商主体已归一化；跨作者企业归并仍复用既有证据关联。
+- SELF_DISCLOSED、THIRD_PARTY_REPORTED、IMAGE_EXTRACTED、UNCERTAIN都是来源标签，均不等于VERIFIED。
+- 图文证据保留字符区间或图片序号及bbox。冲突表述保留为不同证据，不自动择一作为事实。
+- 同一图片哈希复用OCR缓存；只读取官方图片CDN上的正常公开可访问资源，不提取登录Cookie。
+- 表格只接受有明确列头、至少两行稳定对齐的可见单元格；模糊、合并或不对齐时保留OCR，标记未可靠恢复。
+- 本版没有启用复杂图表视觉模型复判；图片类别不明确时保持UNCERTAIN。没有独立核验的项目不写入已核实融资事实表。
+- 本地OCR耗时有日志；电力/设备折旧成本未计量，不能宣称计算成本绝对为零。
+
+Agent Reach与MCP
+- 官方Agent Reach 1.6.1已装入D:\YanXu\agent-reach-venv，使用官方GitHub发布zip及PyPI轮子SHA256校验。
+- 安装过程中Python TLS失败，改用Windows TLS正常下载、校验，再离线安装；没有关闭证书校验。
+- 实际源码的XHS后端为OpenCLI。当前doctor显示xiaohongshu=not_added，未把安装成功等同于数据通道验收成功。
+- 本机未发现运行中的xpzouying MCP 18060端口，故此次真实数据来自既有授权浏览器9228。
+- 不为安装Reach复制现有Cookie或强制再开新会话；OpenCLI浏览器桥尚未接入，属于后续可替换数据访问层的未完成项。
+- 项目许可证：Reach MIT；xpzouying/xiaohongshu-mcp Apache-2.0。软件许可证本身不授予平台数据访问权。
+源码依据：https://github.com/Panniantong/Agent-Reach
+https://github.com/xpzouying/xiaohongshu-mcp
+
+API（均在原18777服务）
+POST /api/daily-leads/collect：创建或返回当天任务
+GET /api/daily-leads/report：真实本轮任务、去重、正文、OCR、质量与失败统计
+GET/POST /api/daily-leads/settings：查看/修改下次预算
+GET /api/daily-leads/sources：真实账号候选和监控状态
+POST /api/daily-leads/sources/{id}/watch?enabled=true：长期监控
+GET /api/daily-leads/keywords；POST /api/daily-leads/keyword：关键词状态管理
+GET /api/daily-leads/search?query=Sand.ai：查询已保存候选，默认最多15条
+POST /api/daily-leads/resume：正常验证后检查会话并恢复受阻任务
+已有MCP增加xhs_startup_leads_search(query,limit)，实测可返回候选和原文证据。
+已有图片原图及证据接口保持不变：/api/research/xhs/gallery/images/{image_id}/original。
+
+验收报告在runtime/daily-leads-20261113/acceptance-*.json；provider-audit.json记录后端实际状态。
+原源码备份在runtime/daily-leads-deploy-*。测试输入只用于内存单元测试，未写入正式数据库。

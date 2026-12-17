@@ -1,0 +1,42 @@
+# ---- 运行时 ----
+.venv/
+.local-deps/
+node_modules/
+node_modules.*/
+.next/
+out/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tsbuildinfo
+
+# ---- 本地数据（不进仓库）----
+.env
+data/
+**/data/pg/
+**/data/vc_scout_runs/
+*.log
+
+# ---- 发布产物 ----
+dist/
+release/
+*.zip
+*.sha256
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 备份文件（开发过程产物，不进仓库）----
+*.bak
+*.bak-*
+*.bak.*
+
+# ---- 天眼查授权凭据（永不入库 / 永不进发布包）----
+.tyc/
+**/.tyc/
+config.json
+**/config.json

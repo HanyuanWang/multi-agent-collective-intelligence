@@ -1,0 +1,3 @@
+-r ../../requirements.txt
+# Existing PMLR/proceedings validation explicitly uses BeautifulSoup's lxml parser.
+lxml>=5,<7

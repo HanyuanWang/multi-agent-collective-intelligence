@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YanXu source-bound company profile response",
+  "type": "object",
+  "required": [
+    "company_id",
+    "fields",
+    "primary_sector",
+    "sector_evidence",
+    "candidate_sectors",
+    "sector_reason",
+    "technology_tags",
+    "conflicts"
+  ],
+  "properties": {
+    "company_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fields": {
+      "type": "object",
+      "required": [
+        "core_business",
+        "core_products",
+        "core_technology",
+        "application_scenario",
+        "competitive_advantage",
+        "company_stage"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "core_business": {
+          "$ref": "#/$defs/field"
+        },
+        "core_products": {
+          "$ref": "#/$defs/field"
+        },
+        "core_technology": {
+          "$ref": "#/$defs/field"
+        },
+        "application_scenario": {
+          "$ref": "#/$defs/field"
+        },
+        "competitive_advantage": {
+          "$ref": "#/$defs/field"
+        },
+        "company_stage": {
+          "$ref": "#/$defs/field"
+        }
+      }
+    },
+    "primary_sector": {
+      "enum": [
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "PRIMARY_SECTOR_PENDING"
+      ]
+    },
+    "sector_evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/proof"
+      }
+    },
+    "candidate_sectors": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "A1",
+          "A2",
+          "B1",
+          "B2",
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5"
+        ]
+      }
+    },
+    "sector_reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "technology_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "proof": {
+      "type": "object",
+      "required": [
+        "unit_index",
+        "quote",
+        "attribution",
+        "attribution_quote"
+      ],
+      "properties": {
+        "unit_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 3
+        },
+        "attribution": {
+          "enum": [
+            "OFFICIAL_DISCLOSURE",
+            "FOUNDER_DISCLOSURE",
+            "AUTHOR_STATEMENT",
+            "THIRD_PARTY_REPORT",
+            "USER_RELAY",
+            "UNKNOWN"
+          ]
+        },
+        "attribution_quote": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "field": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "extracted_value",
+            "evidence"
+          ],
+          "properties": {
+            "extracted_value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/proof"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

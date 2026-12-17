@@ -1,0 +1,135 @@
+/**
+ * 小红书搜索工具
+ */
+
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+import { newPage, XHS_URLS, randomDelay } from "../lib/browser.js";
+import type { NoteSummary } from "../lib/types.js";
+
+export function registerSearchTool(server: McpServer) {
+  server.registerTool(
+    "xhs_search",
+    {
+      description: "搜索小红书笔记，返回相关笔记列表",
+      inputSchema: {
+        keyword: z.string().describe("搜索关键词"),
+        limit: z
+          .number()
+          .optional()
+          .default(10)
+          .describe("返回数量，默认10，最大50"),
+        sort: z
+          .enum(["default", "hot", "time"])
+          .optional()
+          .default("default")
+          .describe("排序方式：default-综合, hot-热门, time-最新"),
+      },
+    },
+    async ({ keyword, limit = 10, sort = "default" }) => {
+      try {
+        const page = await newPage();
+        const sortParam = sort === "default" ? "" : `&sort=${sort}`;
+        const url = `${XHS_URLS.search(keyword)}${sortParam}`;
+
+        console.error(`正在搜索: ${keyword}`);
+        await page.goto(url, { waitUntil: "domcontentloaded" });
+
+        // 等待内容加载
+        await page.waitForSelector(".feeds-page", { timeout: 15000 });
+        await randomDelay(2000, 4000);
+
+        // 检查是否被重定向
+        const currentUrl = page.url();
+        if (currentUrl.includes("login") || currentUrl.includes("error")) {
+          await page.close();
+          return {
+            content: [
+              {
+                type: "text",
+                text: `❌ 访问被拦截，请检查 Cookie 是否有效或设置代理。\n当前URL: ${currentUrl}`,
+              },
+            ],
+          };
+        }
+
+        // 提取笔记数据
+        const notes = await page.evaluate((maxItems) => {
+          const items = document.querySelectorAll(".note-item");
+          const results: NoteSummary[] = [];
+
+          items.forEach((item) => {
+            if (results.length >= maxItems) return;
+
+            try {
+              // 链接和ID
+              const linkEl = item.querySelector('a[href*="/explore/"]');
+              if (!linkEl) return;
+              
+              const href = linkEl.getAttribute("href") || "";
+              const noteId = href.replace("/explore/", "");
+
+              // 标题
+              const titleEl = item.querySelector(".title");
+              const title = titleEl?.textContent?.trim() || "无标题";
+
+              // 作者
+              const authorEl = item.querySelector(".name-wrapper .name");
+              const author = authorEl?.textContent?.trim() || "未知作者";
+
+              // 点赞数
+              const likesEl = item.querySelector(".like-wrapper .count");
+              const likes = likesEl?.textContent?.trim() || "0";
+
+              // 封面
+              const coverEl = item.querySelector("img");
+              const cover = coverEl?.getAttribute("src") || "";
+
+              results.push({
+                id: noteId,
+                title,
+                author,
+                authorId: "",
+                likes,
+                cover,
+                link: `https://www.xiaohongshu.com/explore/${noteId}`,
+              });
+            } catch (e) {
+              // 跳过解析失败的项目
+            }
+          });
+
+          return results;
+        }, Math.min(limit, 50));
+
+        await page.close();
+
+        const resultText =
+          notes.length > 0
+            ? `找到 ${notes.length} 条笔记:\n\n${notes
+                .map(
+                  (n, i) =>
+                    `${i + 1}. **${n.title}**\n   作者: ${n.author} | 点赞: ${n.likes}\n   链接: ${n.link}`
+                )
+                .join("\n\n")}`
+            : `未找到关键词 "${keyword}" 相关笔记`;
+
+        return {
+          content: [{ type: "text", text: resultText }],
+        };
+      } catch (error) {
+        const errorMsg =
+          error instanceof Error ? error.message : String(error);
+        console.error("搜索失败:", errorMsg);
+        return {
+          content: [
+            {
+              type: "text",
+              text: `搜索失败: ${errorMsg}`,
+            },
+          ],
+        };
+      }
+    }
+  );
+}

@@ -1,0 +1,18 @@
+BEGIN;
+SET LOCAL search_path=xhs_venture;
+ALTER TABLE source_accounts ADD COLUMN IF NOT EXISTS source_category text NOT NULL DEFAULT 'unclassified';
+ALTER TABLE source_accounts ADD COLUMN IF NOT EXISTS sector_tags jsonb NOT NULL DEFAULT '[]';
+ALTER TABLE source_accounts ADD COLUMN IF NOT EXISTS last_discovered_at timestamptz;
+ALTER TABLE source_accounts ADD COLUMN IF NOT EXISTS historical_coverage text NOT NULL DEFAULT 'unknown';
+CREATE TABLE IF NOT EXISTS query_groups(id text PRIMARY KEY,sector text NOT NULL,technology text NOT NULL,event_intent text NOT NULL,canonical_query text UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS query_group_members(keyword text PRIMARY KEY,group_id text NOT NULL REFERENCES query_groups);
+CREATE TABLE IF NOT EXISTS adapter_status(provider text PRIMARY KEY,enabled boolean NOT NULL,status text NOT NULL,reason text,checked_at timestamptz NOT NULL DEFAULT now());
+INSERT INTO adapter_status VALUES('browser',true,'ready_or_session_dependent','Read-only official page DOM; no paid API dependency',now()),('qovia',false,'disabled_by_user','No recharge; browser jobs are independent',now()) ON CONFLICT(provider) DO NOTHING;
+CREATE TABLE IF NOT EXISTS batch_runs(id uuid PRIMARY KEY,started_at timestamptz NOT NULL DEFAULT now(),finished_at timestamptz,baseline jsonb NOT NULL,targets jsonb NOT NULL,status text NOT NULL DEFAULT 'running');
+CREATE TABLE IF NOT EXISTS batch_job_links(batch_id uuid REFERENCES batch_runs,job_id uuid REFERENCES collection_jobs,PRIMARY KEY(batch_id,job_id));
+CREATE TABLE IF NOT EXISTS job_attempts(id uuid PRIMARY KEY,job_id uuid NOT NULL REFERENCES collection_jobs,started_at timestamptz NOT NULL DEFAULT now(),finished_at timestamptz,status text NOT NULL,provider text NOT NULL DEFAULT 'browser',returned_count int NOT NULL DEFAULT 0,inserted_count int NOT NULL DEFAULT 0,error text);
+CREATE TABLE IF NOT EXISTS verification_sources(id uuid PRIMARY KEY,url text NOT NULL,source_type text NOT NULL,title text,content text NOT NULL,content_hash text NOT NULL,collected_at timestamptz NOT NULL DEFAULT now(),UNIQUE(url,content_hash));
+CREATE TABLE IF NOT EXISTS field_verifications(id uuid PRIMARY KEY,company_id uuid REFERENCES companies,event_id uuid REFERENCES investment_events,field text NOT NULL,claimed_value text,observed_value text,status text NOT NULL,source_id uuid REFERENCES verification_sources,quote text,locator text,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS entity_validation(company_id uuid PRIMARY KEY REFERENCES companies,entity_type text NOT NULL,status text NOT NULL,reason text NOT NULL,updated_at timestamptz NOT NULL DEFAULT now());
+INSERT INTO schema_migrations(name) VALUES('007_scale') ON CONFLICT DO NOTHING;
+COMMIT;

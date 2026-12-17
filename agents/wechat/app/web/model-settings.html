@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型设置 · 研序公众号创投融资</title>
+<link rel="stylesheet" href="/static/collection-shell.css?v=20261119">
+<link rel="stylesheet" href="/static/workspace-shell.css?v=20261119">
+<link rel="stylesheet" href="/static/ai-tools.css?v=20261201-embed">
+<script src="/static/navigation.js?v=20261201-nooverview" defer></script>
+</head>
+<body>
+<aside class="sidebar" aria-label="主导航"><a class="brand" href="/static/financing-projects.html"><span class="brand-mark">研</span><span>研序<span class="brand-sub">公众号投研情报</span></span></a><div class="nav-label">创投融资情报</div><nav id="navigation"></nav><div class="sidebar-bottom">独立采集工作台<p>文章 · 事实 · 原文证据</p></div></aside><div class="collection-workspace"><main>
+  <div class="top">
+    <div>
+      <div class="crumb"><a href="/static/financing-projects.html">初创公司融资库</a> · 设置</div>
+      <h1>模型设置</h1>
+    </div>
+    <span id="ready" class="badge">检查中</span>
+  </div>
+  <p class="lede">
+    填写你自己的模型 API Key，「AI 结构化提取」会用内嵌规则从公众号正文抽取企业、主赛道、核心业务与融资披露。
+    密钥经 Windows DPAPI 加密后只保存在这台电脑，不上传、不回显；换人换机器各配各的。
+  </p>
+
+  <section class="card">
+    <h2>1 · 选择服务商 <small>选一个即可自动填好接口地址与模型名</small></h2>
+    <div class="presets" id="presets"></div>
+    <p class="hint">没有列出的服务商选「自定义」，填它文档里的 OpenAI 兼容地址（通常以 <code>/v1</code> 这类版本路径结尾）。</p>
+  </section>
+
+  <section class="card">
+    <h2>2 · 填写密钥与模型</h2>
+    <form id="model-settings" autocomplete="off">
+      <label>API Key
+        <div class="key-wrap">
+          <input name="api_key" type="password" autocomplete="new-password" placeholder="sk-...">
+          <button type="button" class="ghost" id="toggle-key">显示</button>
+        </div>
+        <small id="key-status">密钥将加密保存，保存后不再回显</small>
+      </label>
+      <div class="row">
+        <label>接口地址 Base URL
+          <input name="base_url" type="url" required placeholder="https://api.deepseek.com/v1">
+        </label>
+        <label>模型名称
+          <input name="model" required maxlength="200" placeholder="deepseek-chat">
+        </label>
+      </div>
+      <div class="row">
+        <label>请求协议
+          <select name="protocol">
+            <option value="openai-chat-json">OpenAI 兼容 · JSON 模式（推荐）</option>
+            <option value="openai-chat">OpenAI 兼容 · 提示词约束 JSON</option>
+            <option value="openai-responses">OpenAI Responses</option>
+            <option value="codex-exec">本机 Codex · ChatGPT 登录（仅本人本机）</option>
+          </select>
+          <small>服务商报 <code>response_format</code> 不支持时，改用第二项。</small>
+        </label>
+        <label>服务商标识
+          <input name="provider" required maxlength="100" placeholder="deepseek">
+          <small>只用于记录调用来源，可随意填写。</small>
+        </label>
+      </div>
+      <details>
+        <summary>高级参数</summary>
+        <div class="row top-gap">
+          <label>请求超时（秒）<input name="timeout" type="number" min="1" value="120" required></label>
+          <label>最多重试次数<input name="max_retries" type="number" min="0" max="10" value="2" required></label>
+        </div>
+        <label class="top-gap">最大输出 Token<input name="max_output_tokens" type="number" min="1" value="6000" required></label>
+      </details>
+      <div class="actions">
+        <button type="submit" class="primary" id="save">保存配置</button>
+        <button type="button" class="secondary" id="test">测试连接</button>
+        <a href="/static/collection.html#ai-extract">前往采集页运行 AI 提取 →</a>
+      </div>
+      <div id="message" class="notice" role="status"></div>
+    </form>
+  </section>
+
+  <section class="card" id="auto-card">
+    <h2>3 · 自动提取 <small>开启后，新文章入库即自动结构化，无需每次手动点运行</small></h2>
+    <div class="auto-row">
+      <label class="switch-label"><input type="checkbox" id="auto-enabled"> 启用自动提取</label>
+      <label>每轮处理篇数<input id="auto-batch" type="number" min="1" max="20" value="5"></label>
+      <button type="button" class="primary" id="auto-save">保存自动设置</button>
+    </div>
+    <div id="auto-state" class="auto-state">正在读取自动提取状态…</div>
+    <p class="hint">
+      开启前需先在本页保存可用的 API Key（不能是本机 Codex 登录模式）。后台每 60 秒检查一次待提取文章，
+      按每日调用上限与失败熔断保护额度；同一篇正文版本不会重复计费。关闭开关即刻停止后续调用。
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>4 · 说明 <small>外部用户接入只要三步</small></h2>
+    <p class="hint">
+      ① 在本页选服务商、贴自己的 API Key；② 点「测试连接」确认真能调通并看到抽取样例；
+      ③ 在第 3 节打开「自动提取」，之后新文章入库即自动跑；也可到「白名单定向采集」页的「AI 结构化提取」面板预览效果或手动放量。结果直接写入企业库与融资库。规则在服务端，改规则不用改前端。
+      本机 Codex 登录模式只适合你本人，对外分发请用 API Key 模式。
+    </p>
+  </section>
+</main></div>
+<script src="/static/model-settings.js?v=20261201-embed"></script>
+</body>
+</html>

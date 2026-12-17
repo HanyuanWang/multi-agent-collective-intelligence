@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  source-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build source archive
+        run: |
+          NAME="yanxu-vc-studio-${GITHUB_REF_NAME}"
+          mkdir -p dist
+          # 只含已跟踪文件：自动排除 .env / data / node_modules / out
+          git archive --format=zip --prefix="${NAME}/" -o "dist/${NAME}.zip" HEAD
+          cd dist
+          sha256sum "${NAME}.zip" > "${NAME}.zip.sha256"
+          ls -lh
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          generate_release_notes: true
+          files: |
+            dist/*.zip
+            dist/*.zip.sha256
+          body: |
+            源码包，不含运行时与依赖缓存。
+
+            想要双击即用，请下载作者手工构建的 `YanXu-VC-Studio-Windows-x64.zip`
+            （自带 Python / PostgreSQL / Node 运行时，解压双击 `01_start.bat`）。
+            源码包需要自己准备 Python 3.11+、Node.js 22+、PostgreSQL 16+，见 README。
+
+            校验下载：
+
+            ```powershell
+            (Get-FileHash .\yanxu-vc-studio-*.zip -Algorithm SHA256).Hash
+            ```

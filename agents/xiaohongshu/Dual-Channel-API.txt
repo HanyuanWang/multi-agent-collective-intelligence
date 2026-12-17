@@ -1,0 +1,41 @@
+研序小红书双通道模块（2026-11-05）
+
+范围：现有小红书raw_notes；不将公众号原文混入此库。基线755篇ID保存在runtime/dual-channel/本轮目录/baseline.json。
+原工作台、investment-os完整工作台、企业表及既有来源/事件均保留；本次行业表在xhs_venture中增量创建。
+
+部署：依次应用migrations/021_research_channels.sql、022_research_stage_states.sql、023_research_topic_index.sql，运行Start-Industry-Research.ps1。
+已有start-background.ps1保活入口已追加研究服务；原Windows XHS-Venture-Saved-Data-Specialist任务每5分钟保活。
+research_worker.py使用18784单例和数据库持久化队列，文章与正文哈希保证续跑；使用与企业通道相同的模型互斥锁，不能同时打断请求。
+先全量模型行业分类，再深抽有价值研究和技术教程。资讯、宣传、非研究保留分类理由，企业通道仍可处理其企业事件。
+research_classify.py每批24篇，research_channel.model_once每批3篇。每日行业分类与深抽合计模型请求保护上限160，未购买API或Qovia额度。
+失败写model_calls和research_jobs；已失败任务等待人工/条件变化，不无限重试。原文引用不逐字匹配不会写入结构化事实。
+
+API（原网页/api/docs兼容，实际OpenAPI文档路径/docs）：
+GET /api/research/quality：分类、深抽任务、赛道、候选结构化记录、融资真实性、定量核验状态；候选不等于核实。
+GET /api/research/articles?q=&topic=&classification=&author=&start=&end=&limit=100
+  topic可取基础模型、Agent与自进化、AI基础设施、具身智能、AI for Science、垂直AI。
+  亦支持研究主题摘要和原文技术术语索引；模型摘要明确标记为分析结果，不冒充作者原文或核实事实。
+  classification: valuable_research / technical_tutorial / industry_news / promotional / not_research / insufficient。
+  start包含、end不包含，时间未知者不会强行归入时间范围。
+GET /api/research/claims?note_id=&kind=&q=&limit=100：返回引文、原文起止位置、原链接、数值口径和外部字段核验。
+GET /api/research/routes?q=：按路线名查询不同文章各自的证据，独立保存优劣和局限，不自动合并不同论证。
+GET /api/research/financing：逐披露记录返回存在性、字段状态、完整度、全字段通过情况及来源ID。
+
+数据：research_articles只保存raw_notes外键及分类；research_evidence保存定位引文，不另复制完整正文。
+classification_status与structure_status独立保存；深抽失败不会抹掉已完成的分类。research_article_topics关联研究主题与原文术语。
+research_topics / technology_routes / market_data_points / industry_companies / research_claims / research_evidence复用既有note_id/company_id/verification_sources。
+规则抽取仅为literal_candidate。模型引用经逐字验证后为model_reviewed_candidate，依然默认UNVERIFIED。
+不同预测保留独立记录，period/population/geography/methodology缺失不填；SOURCE_ATTRIBUTED_FORECAST仅核实预测来源而非未来结果。
+VERIFIED_NUMERIC_FIELD只确认具体数值字段；复合比较语句可仅PARTIALLY_VERIFIED，订单不等于确认收入。
+Benchmark机构领投不作为模型Benchmark；错分候选保留并标EXTRACTION_ERROR。
+
+融资：financing_assessments是独立分析层，不批量改写investment_events正式记录。
+事件真实性不以金额、币种、日期、领跟投全公开为门槛，但必须有实际可靠来源对公司和具体轮次/金额提供关联证据。
+NOT_PUBLIC仅在正确事件的来源明确说未披露时使用；仅没找到字段为NOT_VERIFIED，不能宣称全网未公开。
+候选披露可能由多篇笔记重复引用，CONFIRMED记录条数不是唯一融资事件数量；正式已发表事件另行统计。
+全字段通过与事件存在、字段公开率互相独立，不能为提高完全核实数量降低证据门槛。
+
+前端：原http://127.0.0.1:18777新增“AI行业研究”导航，保留原企业页与融资页。
+本轮没有重建平台。研究内容、原文、逐条引文及融资字段可查看；API支持作者/机构名称、赛道和时间过滤。
+后台补采维持每日50条上限、单浏览器、原验证暂停规则；P0公司融资/技术、P1研究路线、P2市场产业链优先。
+真实报告与755逐条分类CSV位于runtime/dual-channel-report-latest.json指向的版本化目录，旧报告不覆盖。

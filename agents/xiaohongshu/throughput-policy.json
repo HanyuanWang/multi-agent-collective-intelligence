@@ -1,0 +1,23 @@
+{
+  "detail_jobs_per_day": 1500,
+  "navigation_interval_seconds": 8,
+  "discovery_pages_per_job": 3,
+  "max_history_scrolls": 30,
+  "dispatch_cycle": [
+    "account",
+    "detail",
+    "publication",
+    "account",
+    "detail",
+    "account",
+    "detail",
+    "profile_review",
+    "keyword",
+    "detail"
+  ],
+  "target_distinct_searches": 100,
+  "qovia_enabled": false,
+  "browser_concurrency": 1,
+  "initial_search_pages": 1,
+  "deep_search_pages": 3
+}

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研序 · 项目触达中心</title><style>
+:root{--bg:#f5f6f0;--ink:#232d27;--muted:#6b786c;--line:#dfe5d8;--accent:#1f3d33;--wash:#eef3ea;--head:#edf2e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+a{color:#426b48;text-decoration:none}a:hover{text-decoration:underline}
+.sn{position:fixed;inset:0 auto 0 0;width:224px;background:#202c25;color:#ecf0e8;padding:30px 20px;display:flex;flex-direction:column;z-index:5;box-sizing:border-box}
+.sn *{box-sizing:border-box}
+.sn-brand{display:block;color:inherit;text-decoration:none;cursor:pointer;font-size:22px;letter-spacing:3px;font-weight:600}
+.sn-brand small{display:block;font-size:10px;letter-spacing:2px;color:#b4c0b3;margin-top:10px;font-weight:400}
+.sn-dot{color:#b6c99f}
+.sn-label{font-size:10px;letter-spacing:2px;color:#899c8b;margin:38px 2px 12px}
+.sn-list{display:grid;gap:2px;overflow-y:auto}
+.sn-list a{display:block;padding:11px 12px;border-radius:7px;color:#b7c3b9;text-decoration:none;font-size:13px;line-height:1.4}
+.sn-list a span{display:inline-block;width:26px;color:#9db596}
+.sn-list a:hover{background:#2e4032;color:#fff}
+.sn-list a.on{background:#3a4c3c;color:#fff}
+.sn-list a.on span{color:#cfe0c6}
+.sn-foot{margin-top:auto;font-size:12px;color:#a7b7a8;line-height:2;border-top:1px solid #425044;padding-top:18px}
+main{margin-left:224px;padding:34px 42px 60px;max-width:1780px}
+.page-head{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#7d8c7d}
+h1{font-size:30px;letter-spacing:-1px;margin:8px 0 12px;font-weight:600}
+.crumbs{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-bottom:14px}
+.lede{color:#5c6b5e;line-height:1.8;margin:0;max-width:900px}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:9px;margin:22px 0 10px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 14px}
+.metric span{display:block;font-size:12px;color:#7a887a;min-height:32px}
+.metric strong{display:block;font-size:26px;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat-basis{font-size:12px;color:#7a887a;margin:12px 0 8px;line-height:1.8}
+.limit{background:#fbf6ec;border:1px solid #e6d9bd;border-left:3px solid #c8a86a;border-radius:9px;padding:13px 18px;margin:16px 0 20px;font-size:13px;color:#6a5b3f;line-height:1.85}
+.limit b{color:#7a6031}
+.limit ul{margin:8px 0 0;padding-left:20px}
+.section-title{font-size:19px;margin:26px 0 14px;font-weight:600}
+#search{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+#search input,#search select{font:inherit;border:1px solid #ccd7c8;border-radius:7px;background:#fff;color:var(--ink);padding:10px 12px;height:43px;min-width:0}
+#query{flex:1 1 240px}
+#search select{flex:0 1 175px}
+#search button.primary{background:var(--accent);border:1px solid var(--accent);color:#fff;border-radius:7px;padding:10px 18px;font:inherit;cursor:pointer}
+#search button.secondary{background:#fff;border:1px solid #ccd7c8;border-radius:7px;padding:10px 16px;font:inherit;color:#4a5a4b;cursor:pointer}
+#search button:hover{filter:brightness(1.06)}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #7ba07a;outline-offset:2px}
+#notice{font-size:12px;color:#7a887a;margin:16px 0;min-height:18px}
+.table-wrap{overflow:auto;max-height:660px;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;min-width:1480px}
+th{position:sticky;top:0;z-index:2;background:var(--head);color:#5f7060;font-size:12px;font-weight:600;white-space:nowrap}
+td,th{padding:12px 14px;border-bottom:1px solid #e9ede5;text-align:left;vertical-align:top}
+td{max-width:280px;overflow-wrap:anywhere}
+td button{border:0;background:none;color:#2f5c39;padding:0;font:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+td a{white-space:nowrap}td button{white-space:nowrap}
+tbody tr:hover{background:#fafcf8}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;line-height:1.7;white-space:nowrap;border:1px solid transparent}
+.badge.muted{background:#f1f4ef;color:#657565;border-color:#dfe5d8}
+.badge.ok{background:#e6f2e6;color:#2f6236;border-color:#c8dfc8}
+.badge.warn{background:#fbf1de;color:#8a6520;border-color:#ead7ad}
+.badge.danger{background:#fbe9e6;color:#9a4236;border-color:#ecc7c0}
+.pager{display:flex;gap:12px;align-items:center;margin-top:18px}
+.pager button{border:1px solid #ccd7c8;background:#fff;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;color:#4a5a4b}
+.pager button:disabled{opacity:.45;cursor:default}
+#page{font-size:13px;color:#5f7060}
+dialog{width:92vw;max-width:1180px;max-height:90vh;border:1px solid var(--line);border-radius:14px;padding:0;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#17261c88}
+.dlg-head{position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--line);padding:18px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dlg-head h2{font-size:20px;margin:0}
+.dlg-body{padding:22px 26px 30px;overflow:auto;max-height:calc(90vh - 76px)}
+.dlg-body h3{font-size:15px;margin:24px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.dlg-body h3:first-child{margin-top:0}
+.close{border:1px solid #ccd7c8;background:#fff;border-radius:7px;padding:7px 15px;font:inherit;cursor:pointer;color:#4a5a4b}
+.card{background:#fbfcf9;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:13px}
+.kv dt{color:#7a887a}.kv dd{margin:0;overflow-wrap:anywhere}
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;padding:9px 12px;border-radius:8px;background:#f1f4ef}
+.check.ok{background:#eaf4ea}.check.no{background:#fbf1de}
+.check i{font-style:normal;font-weight:700}
+.check small{display:block;color:#7a887a;font-size:11px}
+.evidence{border-left:3px solid #cbdcc6;background:#f7faf5;padding:10px 14px;margin:8px 0;border-radius:0 8px 8px 0;font-size:12.5px;line-height:1.8}
+.evidence a{font-size:12px}
+label{display:block;font-size:12px;color:#6b786c;margin:10px 0 4px}
+input[type=text],input[type=number],textarea,select{width:100%;font:inherit;border:1px solid #ccd7c8;border-radius:7px;padding:9px 11px;background:#fff;color:var(--ink)}
+textarea{min-height:170px;resize:vertical;line-height:1.8}
+.btn{border-radius:7px;padding:9px 15px;font:inherit;cursor:pointer;border:1px solid #ccd7c8;background:#fff;color:#3a4b3c}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{background:#fff;border-color:#d9b3ac;color:#9a4236}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:hover:not(:disabled){filter:brightness(1.05)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tiny{font-size:11.5px;color:#7a887a;line-height:1.8}
+.msgbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.msgbox .msg-meta{font-size:11.5px;color:#7a887a;margin-bottom:8px;display:flex;gap:12px;flex-wrap:wrap}
+.timeline{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid #dfe5d8}
+.timeline li{position:relative;padding:0 0 16px 16px;font-size:12.5px}
+.timeline li::before{content:"";position:absolute;left:-24px;top:6px;width:9px;height:9px;border-radius:50%;background:#7ba07a;border:2px solid #fff}
+.timeline time{display:block;color:#89988a;font-size:11px}
+.hintline{background:#f1f5ee;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#5c6b5e;margin:10px 0}
+.sender{display:grid;grid-template-columns:1.25fr 1fr 1.5fr;gap:18px;align-items:start}
+.sender .s-block{border-right:1px dashed var(--line);padding-right:16px}
+.sender .s-block:last-child{border-right:0;padding-right:0}
+.sender h4{margin:0 0 8px;font-size:12px;letter-spacing:1px;color:#7d8c7d;font-weight:600}
+.sender .who{font-size:19px;font-weight:650;color:var(--accent);line-height:1.4}
+.sender .nums{display:flex;gap:22px;margin-top:6px}
+.sender .nums div{font-variant-numeric:tabular-nums}
+.sender .nums strong{display:block;font-size:21px;color:var(--accent)}
+.sender .nums span{font-size:11.5px;color:#7a887a}
+.sender label{display:inline-block;margin:0 8px 0 0}
+.sender input[type=number]{width:84px;padding:5px 8px}
+.taghint{font-size:11.5px;color:#8a7a58;background:#fbf6ec;border:1px solid #e6d9bd;border-radius:6px;padding:2px 8px;display:inline-block}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 2px}
+.pickcell{width:36px;text-align:center;padding-left:12px;padding-right:4px}
+.pickcell input{width:15px;height:15px;cursor:pointer;accent-color:#1f3d33;vertical-align:middle}
+tr.picked{background:#f4f8f1}
+.selinfo{display:flex;align-items:center;gap:7px;font-size:12px;color:#6b786c;margin:0}
+.selinfo .mini{width:76px;height:34px;padding:4px 9px;border:1px solid #ccd7c8;border-radius:6px;font:inherit;background:#fff;color:var(--ink)}
+#tpl-box{margin:12px 0 4px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+#tpl-box summary{list-style:none;cursor:pointer;font-size:12px;color:#6b786c;position:relative;padding-left:17px}
+#tpl-box summary::-webkit-details-marker{display:none}
+#tpl-box summary::before{content:"▸";position:absolute;left:0;color:#8aa08b}
+#tpl-box[open] summary::before{content:"▾"}
+#tpl-box summary:hover{color:#3a4b3c}
+#tpl-text{margin:10px 0 0;line-height:1.95;color:#2b3a30;white-space:pre-wrap;font-size:13px}
+.progress{margin:14px 0 4px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 18px}
+.progress-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.progress-head strong{font-size:14px;color:var(--accent)}
+.progress .bar{height:6px;background:#e9ede5;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.progress .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+.prog-log{max-height:158px;overflow:auto;font-size:11.5px;color:#5f7060;line-height:1.95;margin-top:6px;font-variant-numeric:tabular-nums}
+.prog-log b{color:#2f5c39}
+.prog-log .bad{color:#9a4236}
+@media(max-width:1280px){.metric-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){.metric-grid{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}}
+@media(max-width:760px){.sn{position:static;width:auto;padding:16px}.sn-label,.sn-foot{display:none}.sn-list{display:flex;overflow-x:auto;gap:6px;margin-top:12px}.sn-list a{white-space:nowrap;font-size:12px;padding:8px 10px}.sn-list a span{display:none}main{margin-left:0;padding:20px 16px 50px}.metric-grid{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}dialog{width:96vw}.dlg-body{padding:16px}}
+</style><link rel="icon" href="data:,">
+</head><body>
+<div class="sn"><a class="sn-brand" href="/" title="返回采集工作台">研序<span class="sn-dot">.</span><small>VENTURE INTELLIGENCE</small></a><div class="sn-label">SOURCE AGENT / 01</div><nav class="sn-list" aria-label="主导航"><a href="/coverage"><span>◷</span>采集覆盖与数据质量</a><a href="/model-settings"><span>✦</span>AI 模型设置</a><a href="/accounts"><span>◉</span>账号白名单</a><a href="/entities"><span>▣</span>人物与企业</a><a href="/outreach" class="on" aria-current="page"><span>◈</span>项目触达中心</a></nav><div class="sn-foot">小红书 · 独立数据源<br>文字与图片证据 · 本机运行<br><span style="color:#7f9583">历史范围 2025.01.01 起</span></div></div>
+<main>
+<header class="page-head"><span class="eyebrow">YANXU · XIAOHONGSHU VENTURE INTELLIGENCE</span><h1>项目触达中心</h1><nav class="crumbs"><a href="/">Agent 工作台</a> · <a href="/entities">人物与企业</a> · <a href="/model-settings">AI 模型设置</a></nav><p class="lede">基于已入库的企业、人物、来源笔记与证据记录，管理主动项目触达：对象筛选、来源账号自动定位、消息生成与审核、专用浏览器自动发送、回复与跟进记录。所有状态来自本机数据库真实记录。</p></header>
+
+<section class="metric-grid" id="metrics" aria-label="触达统计"><div class="metric"><span>正在读取统计…</span><strong>—</strong></div></section>
+<p class="stat-basis" id="stat-basis">统计口径校验中…</p>
+<div class="limit" id="capability"><b>发送能力说明</b>　正在读取…</div>
+
+<h2 class="section-title">发送账号</h2>
+<section class="card sender" id="sender-card" aria-label="发送账号">
+  <div class="tiny">正在读取发送账号…</div>
+</section>
+
+<h2 class="section-title">触达对象</h2>
+<form id="search">
+  <select id="category" aria-label="对象类型"><option value="">全部对象类型</option><option value="A_ESTABLISHED">已成立企业</option><option value="B_POTENTIAL_FOUNDER">潜在创业者</option><option value="RESEARCHER">科研人员</option><option value="DEVELOPER">开发者</option></select>
+  <select id="account-class" aria-label="账号分类"><option value="">全部账号分类</option><option value="company">企业号（官方）</option><option value="person">个人号</option><option value="media">媒体号</option><option value="pending">未判定</option></select>
+  <select id="status" aria-label="触达状态"><option value="">全部触达状态</option><option value="未触达">未触达</option><option value="待审核">待审核</option><option value="已发送">已发送</option><option value="已回复">已回复</option><option value="待跟进">待跟进</option><option value="已建立联系">已建立联系</option></select>
+  <input id="query" placeholder="搜索对象名称、主赛道或小红书账号" aria-label="关键词搜索">
+  <select id="sort" aria-label="排序"><option value="evidence">按证据数排序</option><option value="name">按名称升序</option><option value="name_desc">按名称降序</option><option value="sector">按 AI 主赛道</option><option value="recent">按最近触达时间</option><option value="status">按触达状态</option></select>
+  <select id="pagesize" aria-label="每页条数"><option value="30">每页 30</option><option value="50">每页 50</option><option value="100">每页 100</option></select>
+  <button type="submit" class="primary">查询对象</button><button type="button" id="reset" class="secondary">重置</button>
+</form>
+<div class="toolbar"><button type="button" id="structured-send" class="btn primary" disabled>发送结构化信息</button><label class="selinfo">条间隔 <input type="number" id="batch-interval" class="mini" min="20" max="1800" value="120"> 秒</label><span id="sel-count" class="tiny">未勾选对象</span><button type="button" id="resolve-all" class="btn">批量定位来源账号</button><button type="button" id="send-queue" class="btn">发送已审核消息</button></div>
+<details id="tpl-box" open><summary>结构化文案 · 勾选对象后点「发送结构化信息」即发下面这段，不再逐条改稿与审核</summary><p id="tpl-text">正在读取…</p></details>
+<div id="send-progress" class="progress" hidden><div class="progress-head"><strong id="sp-title">发送中…</strong><span id="sp-meta" class="tiny"></span></div><div class="bar"><i id="sp-bar"></i></div><div class="prog-log" id="sp-log"></div><div class="btn-row" style="margin-bottom:0"><button type="button" id="sp-stop" class="btn danger" hidden>停止后续发送</button><button type="button" id="sp-resume" class="btn primary" hidden>继续发送剩余</button></div></div>
+<p id="notice" role="status">来源账号由来源笔记自带的 author_id 自动定位，不是名称相似度猜测。列表首列勾选对象 → 点「发送结构化信息」，系统会先自动拉起专用浏览器（没开也能直接点），再按条间隔逐条发送；已停止触达、账号未确认、已发过的对象会自动跳过。</p>
+<section class="table-wrap" aria-label="触达对象列表"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></section>
+<div class="pager"><button type="button" id="prev">上一页</button><span id="page"></span><button type="button" id="next">下一页</button></div>
+</main>
+<dialog id="detail"><div class="dlg-head"><h2 id="dlg-title">对象详情</h2><button class="close" id="dlg-close" type="button">关闭</button></div><div class="dlg-body" id="dlg-body"></div></dialog>
+<script src="/outreach.js"></script>
+</body></html>

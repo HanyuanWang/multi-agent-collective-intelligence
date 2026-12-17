@@ -1,0 +1,4 @@
+# 采集底层的依赖指向同级的 legacy 目录（旧版 wi_* 核心模块）。
+# 在本仓库里推荐直接使用根目录 requirements.txt 一次装齐。
+-r ../legacy/requirements.txt
+-r ../legacy/reference-mcp-requirements.txt

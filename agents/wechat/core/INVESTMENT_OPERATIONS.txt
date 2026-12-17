@@ -1,0 +1,12 @@
+研序创投Agent：运行与跨Agent查询（2026-11-19）
+网页：http://127.0.0.1:18782/static/financing-projects.html
+来源：http://127.0.0.1:18782/static/investment-sources.html
+只读MCP启动："D:\Program Files\python\python.exe" -B "D:\YanXu\investment-agent\wechat-investment-agent\mcp_server.py"
+新增工具：wechat_financing_projects、wechat_financing_evidence_detail、wechat_investment_sector_dictionary、wechat_investment_source_status、wechat_investment_weekly_status。
+消费方必须保留证据等级、正文状态、企业主体待核实和冲突状态；不得把名称关联当作已确认工商主体。未使用天眼查403融资接口。
+每周调度：北京时间周一09:00；10次周调用预算；两天重叠；仅官方身份VERIFIED且启用的机构。实际费用未返回时保持未知。
+后台任务：YanXuWechatInvestmentService；登录后及每5分钟检查/启动创投服务。需要用户已登录、电脑开机且数据库可用；不承诺关机时采集。
+服务意图：wechat-collector-core/runtime/investment-service-intent.json；维护前将mode改为maintenance可阻止守护自动启动。恢复改running。
+停采集与停网站不同：停周采集使用agents.config.weekly.enabled=false；停来源使用来源管理页面停用按钮；仅改服务意图不会停止已经运行的进程。
+独立research-technology科研服务不受本任务管理。
+尚待验收：真实进程异常恢复测试、主研究Agent配置消费方、所有新增机构官方身份、业务事实归并与投资关系细分的完整覆盖。

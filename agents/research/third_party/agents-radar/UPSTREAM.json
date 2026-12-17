@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/duanyytop/agents-radar",
+  "commit": "d6b3d5dab0bcf8b3409952809b8cecb96727f2be",
+  "path": "src/github.ts",
+  "blob_sha": "eec148a902cb294f2bb747bbbdea63f8d4cd1570",
+  "license": "MIT",
+  "purpose": "Evaluated only. No agents-radar implementation was copied; runtime uses the unmodified PyGithub library instead. License retained as audit evidence, not a runtime reuse claim.",
+  "audited_date": "2026-11-03"
+}

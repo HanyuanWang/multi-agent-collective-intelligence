@@ -1,0 +1,2 @@
+# Separate caller-side MCP wrapper; main API does not depend on this SDK.
+mcp==1.27.2

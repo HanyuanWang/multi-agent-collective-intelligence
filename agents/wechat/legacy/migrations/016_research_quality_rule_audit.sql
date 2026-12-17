@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS rq_rule_audits(id text PRIMARY KEY,research_id text NOT NULL REFERENCES rq_claims(research_id),old_value jsonb NOT NULL,new_value jsonb NOT NULL,rule_version text NOT NULL,reason text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());

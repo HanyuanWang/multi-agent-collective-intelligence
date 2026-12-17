@@ -1,0 +1,20 @@
+{
+  "provider": "RABYTE_ALPHAPAI",
+  "web_entry": "https://alphapai-web.rabyte.cn/",
+  "official_mcp_endpoint": "https://alphapai-idv.rabyte.cn/alpha/open-api/v1/personal/mcp",
+  "official_mcp_verified": true,
+  "rejected_provider": "seek-alpha.cn",
+  "reason": "User explicitly confirmed task document seek-alpha address is wrong",
+  "metadata_only": true,
+  "allowed_account_manifest": "alpha_whitelist.json",
+  "body_fetch_enabled": true,
+  "connection_evidence": "runtime/alphapai-lite/connection-tools.json",
+  "body_provider": "existing_public_python_collector",
+  "body_requires_existing_channel_admission": true,
+  "history_window": {
+    "start": "2026-01-01",
+    "end": "2026-11-14"
+  },
+  "llm_processing_enabled": false,
+  "daily_mcp_tool_call_limit": 300
+}

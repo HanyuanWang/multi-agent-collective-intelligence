@@ -1,0 +1,17 @@
+{
+    email {$RESEARCH_EMAIL}
+    admin off
+}
+
+{$RESEARCH_HOST} {
+    encode zstd gzip
+    reverse_proxy gateway:18791 {
+        header_up Host {http.request.hostport}
+        header_up X-Forwarded-Proto {scheme}
+    }
+    # Bodies/passwords are never logged. Caddy redacts sensitive headers by default.
+    log {
+        output stdout
+        format json
+    }
+}

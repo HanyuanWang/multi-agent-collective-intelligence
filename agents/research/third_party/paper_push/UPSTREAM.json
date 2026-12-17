@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/ustiniansy/paper_push",
+  "commit": "f7abf801b08a89502fe049365a1537406a14c229",
+  "path": "sources/arxiv_source.py",
+  "blob_sha": "48981651568770a7f848894c01f7477361a49c4d",
+  "license": "Apache-2.0",
+  "purpose": "Selected RSS text-normalization helpers adapted in rt_agent/arxiv_monitor.py; network, version preservation and persistence substantially changed.",
+  "audited_date": "2026-11-03"
+}

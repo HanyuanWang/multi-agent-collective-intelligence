@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "rule_version": "technology-taxonomy-20261103.1",
+  "scope_note": "Metadata evidence labels support prioritization. Missing keywords never prove irrelevance; no fulltext or semantic-analysis claim.",
+  "core_categories": ["cs.AI", "cs.LG", "cs.CL", "cs.CV", "cs.RO", "cs.MA", "cs.IR", "stat.ML"],
+  "cross_categories": ["cs.DC", "cs.PF", "cs.CR", "cs.NE", "cs.HC"],
+  "ai_context_keywords": ["artificial intelligence", "machine learning", "deep learning", "neural network", "neural networks", "large language model", "large language models", "LLM", "LLMs", "vision-language", "reinforcement learning", "人工智能", "机器学习", "深度学习", "神经网络", "大语言模型", "强化学习"],
+  "families": [
+    {
+      "id": "models", "label": "基础模型与模型架构", "children": [
+        {"id": "language", "label": "语言模型", "keywords": ["language model", "language models", "LLM", "LLMs", "语言模型", "大语言模型"]},
+        {"id": "multimodal", "label": "多模态模型", "keywords": ["multimodal model", "multimodal models", "vision-language model", "多模态模型", "视觉语言模型"], "context_keywords": ["multimodal", "多模态"]},
+        {"id": "vision", "label": "视觉模型", "keywords": ["vision transformer", "vision model", "视觉模型", "视觉Transformer"], "context_keywords": ["image classification", "object detection", "semantic segmentation", "computer vision", "图像分类", "目标检测"]},
+        {"id": "video", "label": "视频生成", "keywords": ["video generation", "text-to-video", "video diffusion", "视频生成", "文生视频"]},
+        {"id": "audio", "label": "音频模型", "keywords": ["audio model", "speech model", "audio generation", "speech generation", "音频模型", "语音模型"], "context_keywords": ["speech recognition", "语音识别"]},
+        {"id": "diffusion", "label": "扩散模型", "keywords": ["diffusion model", "diffusion models", "score-based generative", "扩散模型"]},
+        {"id": "world", "label": "世界模型", "keywords": ["world model", "world models", "世界模型"]},
+        {"id": "compression", "label": "模型压缩", "keywords": ["model compression", "network pruning", "模型压缩"], "context_keywords": ["quantization", "pruning", "量化", "剪枝"]},
+        {"id": "inference_acceleration", "label": "推理加速", "keywords": ["inference acceleration", "speculative decoding", "KV cache", "KV-cache", "推理加速", "投机解码"]}
+      ]
+    },
+    {
+      "id": "training", "label": "模型训练与优化", "children": [
+        {"id": "pretraining", "label": "预训练", "keywords": ["pre-training", "pretraining", "预训练"]},
+        {"id": "posttraining", "label": "后训练", "keywords": ["post-training", "posttraining", "post training", "后训练"]},
+        {"id": "reinforcement", "label": "强化学习", "keywords": ["reinforcement learning", "RLHF", "RLVR", "强化学习"]},
+        {"id": "preference", "label": "偏好优化", "keywords": ["preference optimization", "direct preference optimization", "DPO", "偏好优化"]},
+        {"id": "synthetic_data", "label": "合成数据", "keywords": ["synthetic training data", "合成训练数据"], "context_keywords": ["synthetic data", "合成数据"]},
+        {"id": "curriculum", "label": "课程学习", "keywords": ["curriculum learning", "课程学习"]},
+        {"id": "distillation", "label": "蒸馏", "keywords": ["knowledge distillation", "model distillation", "知识蒸馏", "模型蒸馏"], "context_keywords": ["distillation", "蒸馏"]},
+        {"id": "continual", "label": "持续学习", "keywords": ["continual learning", "lifelong learning", "持续学习", "终身学习"]},
+        {"id": "self_improvement", "label": "模型自进化", "keywords": ["training-time self-improvement", "self-training", "模型自进化", "自训练"]}
+      ]
+    },
+    {
+      "id": "agents", "label": "推理与智能体", "children": [
+        {"id": "reasoning", "label": "复杂推理", "keywords": ["complex reasoning", "chain-of-thought", "test-time compute", "复杂推理", "思维链"]},
+        {"id": "planning", "label": "规划", "keywords": ["LLM planning", "neural planning", "智能体规划"], "context_keywords": ["planning", "规划"]},
+        {"id": "tools", "label": "工具调用", "keywords": ["tool calling", "tool use", "function calling", "工具调用"]},
+        {"id": "general", "label": "Agent", "keywords": ["AI agent", "LLM agent", "agentic", "智能体"], "context_keywords": ["agent", "agents"]},
+        {"id": "multiagent", "label": "多智能体", "keywords": ["multi-agent reinforcement learning", "多智能体"], "context_keywords": ["multi-agent", "multiagent", "multi agent"]},
+        {"id": "memory", "label": "长期记忆", "keywords": ["agent memory", "long-term memory for", "智能体记忆"], "context_keywords": ["long-term memory", "长期记忆"]},
+        {"id": "coding", "label": "代码智能体", "keywords": ["coding agent", "code agent", "software engineering agent", "代码智能体", "编程智能体"]},
+        {"id": "computer_use", "label": "计算机使用", "keywords": ["computer-use agent", "computer use agent", "GUI agent", "计算机使用智能体"], "context_keywords": ["computer use", "computer-use", "计算机使用"]},
+        {"id": "science", "label": "自动化科研", "keywords": ["AI scientist", "automated scientific discovery", "AI科研", "人工智能科学家"], "context_keywords": ["automated science", "automated research", "自动化科研"]}
+      ]
+    },
+    {
+      "id": "self_evolution", "label": "AI 自进化与自动化科研", "children": [
+        {"id": "recursive", "label": "Recursive Self-Improvement", "keywords": ["recursive self-improvement", "recursive self improvement", "递归自我改进"], "context_keywords": ["RSI"]},
+        {"id": "training_time", "label": "训练时自改进", "keywords": ["training-time self-improvement", "training time self improvement", "训练时自改进"]},
+        {"id": "deployment_time", "label": "部署时自进化", "keywords": ["deployment-time self-improvement", "test-time self-improvement", "self-evolving agent", "部署时自进化", "测试时自改进"]},
+        {"id": "evaluation", "label": "评估器与验证器", "keywords": ["LLM evaluator", "neural verifier", "process reward model"], "context_keywords": ["evaluator", "verifier", "评估器", "验证器"]},
+        {"id": "harness", "label": "Harness 优化", "keywords": ["agent harness", "harness optimization", "Harness优化"], "context_keywords": ["harness"]},
+        {"id": "meta_evolution", "label": "元进化", "keywords": ["meta-evolution", "meta evolution", "meta-evolutionary", "元进化"]},
+        {"id": "experiment_design", "label": "自主实验设计", "keywords": ["autonomous experiment design", "自主实验设计"], "context_keywords": ["automated experiment design", "自动化实验设计"]}
+      ]
+    },
+    {
+      "id": "infrastructure", "label": "AI 基础设施", "children": [
+        {"id": "distributed_training", "label": "分布式训练", "keywords": ["distributed training", "distributed deep learning", "分布式训练"]},
+        {"id": "inference_systems", "label": "推理系统", "keywords": ["LLM inference", "inference system", "推理系统"]},
+        {"id": "operators", "label": "算子优化", "keywords": ["tensor kernel", "attention kernel", "算子优化"], "context_keywords": ["kernel optimization", "operator optimization"]},
+        {"id": "serving", "label": "模型服务", "keywords": ["model serving", "LLM serving", "模型服务"]},
+        {"id": "compiler", "label": "编译器", "keywords": ["deep learning compiler", "ML compiler", "tensor compiler", "机器学习编译器"], "context_keywords": ["compiler", "编译器"]},
+        {"id": "chip_software", "label": "AI 芯片软件生态", "keywords": ["AI accelerator software", "AI chip software", "AI芯片软件", "AI 芯片软件"], "context_keywords": ["CUDA", "Triton", "NPU", "accelerator runtime"]},
+        {"id": "data", "label": "数据基础设施", "keywords": ["AI data infrastructure", "ML data pipeline", "机器学习数据管道"], "context_keywords": ["data infrastructure", "数据基础设施", "data pipeline"]}
+      ]
+    },
+    {
+      "id": "science", "label": "AI for Science", "children": [
+        {"id": "drugs", "label": "AI 制药", "keywords": ["AI drug discovery", "AI for drug discovery", "AI制药"], "context_keywords": ["drug discovery", "药物发现", "药物设计"]},
+        {"id": "proteins", "label": "蛋白质", "keywords": ["protein language model", "蛋白质语言模型"], "context_keywords": ["protein", "proteins", "蛋白质"]},
+        {"id": "molecules", "label": "分子设计", "keywords": ["molecular generative model", "分子生成模型"], "context_keywords": ["molecular design", "分子设计", "molecule generation"]},
+        {"id": "materials", "label": "材料发现", "keywords": ["AI materials discovery", "材料智能发现"], "context_keywords": ["materials discovery", "materials design", "材料发现", "材料设计"]},
+        {"id": "computation", "label": "科学计算", "keywords": ["neural operator", "physics-informed neural", "神经算子", "物理信息神经网络"], "context_keywords": ["scientific computing", "科学计算"]},
+        {"id": "laboratories", "label": "自动化实验", "keywords": ["self-driving laboratory", "AI laboratory", "智能实验室"], "context_keywords": ["laboratory automation", "automated laboratory", "自动化实验"]},
+        {"id": "agents", "label": "科学智能体", "keywords": ["scientific agent", "science agent", "科学智能体"]}
+      ]
+    },
+    {
+      "id": "robotics", "label": "具身智能与机器人", "children": [
+        {"id": "foundation", "label": "机器人基础模型", "keywords": ["robot foundation model", "robotics foundation model", "机器人基础模型"]},
+        {"id": "vla", "label": "视觉语言动作模型", "keywords": ["vision-language-action", "vision language action", "视觉语言动作模型", "VLA model"]},
+        {"id": "motion", "label": "运动控制", "keywords": ["neural motion control", "learned locomotion"], "context_keywords": ["motion control", "locomotion", "运动控制"]},
+        {"id": "manipulation", "label": "操作学习", "keywords": ["robot manipulation learning", "机器人操作学习"], "context_keywords": ["robot manipulation", "manipulation learning", "操作学习"]},
+        {"id": "simulation", "label": "仿真环境", "keywords": ["robot learning simulation", "机器人学习仿真"], "context_keywords": ["simulation environment", "robot simulation", "仿真环境"]},
+        {"id": "data", "label": "机器人数据", "keywords": ["robot dataset", "robotics dataset", "robot data", "机器人数据"]}
+      ]
+    },
+    {
+      "id": "safety", "label": "AI 安全与评测", "children": [
+        {"id": "evaluation", "label": "模型评测", "keywords": ["model evaluation", "LLM evaluation", "模型评测"]},
+        {"id": "interpretability", "label": "可解释性", "keywords": ["mechanistic interpretability", "neural interpretability"], "context_keywords": ["interpretability", "可解释性"]},
+        {"id": "alignment", "label": "对齐", "keywords": ["AI alignment", "model alignment", "LLM alignment", "模型对齐"], "context_keywords": ["alignment", "对齐"]},
+        {"id": "robustness", "label": "鲁棒性", "keywords": ["adversarial robustness", "neural robustness"], "context_keywords": ["robustness", "鲁棒性"]},
+        {"id": "verification", "label": "安全验证", "keywords": ["neural network verification", "AI safety verification", "神经网络验证"], "context_keywords": ["safety verification", "安全验证"]},
+        {"id": "rewards", "label": "奖励机制", "keywords": ["reward model", "reward hacking", "奖励模型"], "context_keywords": ["reward mechanism", "奖励机制"]},
+        {"id": "benchmarks", "label": "Benchmark", "keywords": ["LLM benchmark", "AI benchmark", "模型基准测试"], "context_keywords": ["benchmark", "benchmarks", "评测基准"]}
+      ]
+    }
+  ]
+}

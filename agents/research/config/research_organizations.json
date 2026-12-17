@@ -1,0 +1,156 @@
+{
+  "schema_version": "1",
+  "scope": "User requested organization coverage extension; separate from the original 148-source whitelist",
+  "seed_checked_at": "2026-11-03T09:53:45.390949+00:00",
+  "provenance": "C:\\Users\\23597\\Documents\\ChatGPT\\投研agent\\research-technology\\data\\acceptance\\gim-primary-inventory-20261103T095356204692Z.json",
+  "organizations": [
+    {
+      "id": "organization:graceim.ai",
+      "name": "Grace Investment Machine",
+      "website": "https://graceim.ai/",
+      "enabled": true,
+      "interval_seconds": 86400,
+      "inventory_urls": [
+        "https://graceim.ai/research/"
+      ],
+      "output_url_prefixes": [
+        "https://graceim.ai/research/"
+      ],
+      "aliases": [
+        {
+          "name": "Grace Investment Machine",
+          "evidence": {
+            "source_url": "https://graceim.ai/",
+            "quote": "GIM INTELLIGENCE PTE. LTD. operates under the Grace Investment Machine (GIM) brand.",
+            "raw_sha256": "c82960031498d115888038d00d67367272795291b17db984d26c2cac51ea57a1",
+            "raw_path": "C:\\Users\\23597\\Documents\\ChatGPT\\投研agent\\research-technology\\data\\raw\\c82960031498d115888038d00d67367272795291b17db984d26c2cac51ea57a1",
+            "fetched_at": "2026-11-03T09:53:45.784568+00:00",
+            "source_version": "sha256:c82960031498d115888038d00d67367272795291b17db984d26c2cac51ea57a1",
+            "locator": {
+              "type": "html",
+              "selector": "footer"
+            },
+            "transport": "native_acquisition"
+          }
+        },
+        {
+          "name": "GIM",
+          "evidence": {
+            "source_url": "https://graceim.ai/",
+            "quote": "GIM INTELLIGENCE PTE. LTD. operates under the Grace Investment Machine (GIM) brand.",
+            "raw_sha256": "c82960031498d115888038d00d67367272795291b17db984d26c2cac51ea57a1",
+            "raw_path": "C:\\Users\\23597\\Documents\\ChatGPT\\投研agent\\research-technology\\data\\raw\\c82960031498d115888038d00d67367272795291b17db984d26c2cac51ea57a1",
+            "fetched_at": "2026-11-03T09:53:45.784568+00:00",
+            "source_version": "sha256:c82960031498d115888038d00d67367272795291b17db984d26c2cac51ea57a1",
+            "locator": {
+              "type": "html",
+              "selector": "footer"
+            },
+            "transport": "native_acquisition"
+          }
+        },
+        {
+          "name": "GIM INTELLIGENCE PTE. LTD.",
+          "evidence": {
+            "source_url": "https://graceim.ai/",
+            "quote": "GIM INTELLIGENCE PTE. LTD. operates under the Grace Investment Machine (GIM) brand.",
+            "raw_sha256": "c82960031498d115888038d00d67367272795291b17db984d26c2cac51ea57a1",
+            "raw_path": "C:\\Users\\23597\\Documents\\ChatGPT\\投研agent\\research-technology\\data\\raw\\c82960031498d115888038d00d67367272795291b17db984d26c2cac51ea57a1",
+            "fetched_at": "2026-11-03T09:53:45.784568+00:00",
+            "source_version": "sha256:c82960031498d115888038d00d67367272795291b17db984d26c2cac51ea57a1",
+            "locator": {
+              "type": "html",
+              "selector": "footer"
+            },
+            "transport": "native_acquisition"
+          }
+        },
+        {
+          "name": "GIM AI",
+          "evidence": {
+            "source_url": "https://asdfo123.github.io/",
+            "quote": "Cognitive Alpha Mining via LLM-Driven Code-Based Evolution. Work done during the internship at GIM AI.",
+            "raw_sha256": "47c38ced077acfa0e6346e7dd4f3e90fb5a8cde06f21bde73cf0aa5d1bc54d39",
+            "raw_path": "C:\\Users\\23597\\Documents\\ChatGPT\\投研agent\\research-technology\\data\\raw\\47c38ced077acfa0e6346e7dd4f3e90fb5a8cde06f21bde73cf0aa5d1bc54d39",
+            "fetched_at": "2026-11-03T09:53:51.985269+00:00",
+            "source_version": "sha256:47c38ced077acfa0e6346e7dd4f3e90fb5a8cde06f21bde73cf0aa5d1bc54d39",
+            "locator": {
+              "type": "html",
+              "section": "W.04"
+            },
+            "transport": "native_acquisition",
+            "related_arxiv_id": "2511.18850",
+            "identity_bridge_sources": [
+              "https://graceim.ai/research/cognitive-alpha-mining/",
+              "https://arxiv.org/html/2511.18850v4"
+            ]
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "paper",
+          "arxiv_id": "2511.18850",
+          "source_url": "https://arxiv.org/html/2511.18850v4",
+          "project_aliases": [
+            "CogAlpha"
+          ],
+          "expected_title": "Cognitive Alpha Mining via LLM-Driven Code-Based Evolution",
+          "evidence_kind": "paper_affiliation",
+          "claim_boundary": "Runtime must reacquire the exact paper and inspect the author affiliation; title/name matching alone is insufficient."
+        },
+        {
+          "kind": "paper",
+          "arxiv_id": "2607.08332",
+          "source_url": "https://arxiv.org/html/2607.08332v3",
+          "project_aliases": [
+            "XALPHA",
+            "XAlpha",
+            "XALPHA: A Memory-Driven AI Quant Researcher for Hypothesis-to-Code Alpha Discovery"
+          ],
+          "expected_title": "X-Alpha: An AI Quant Researcher with Memory-Driven Self-Evolution",
+          "evidence_kind": "paper_affiliation",
+          "claim_boundary": "Runtime must reacquire the exact paper and inspect the author affiliation; title/name matching alone is insufficient."
+        },
+        {
+          "kind": "paper",
+          "arxiv_id": "2607.03935",
+          "source_url": "https://arxiv.org/html/2607.03935v1",
+          "project_aliases": [
+            "HASE"
+          ],
+          "expected_title": "Harness-Aware Self-Evolving: Co-Evolving Model Weights, Harness, and Task Solutions",
+          "evidence_kind": "paper_affiliation",
+          "claim_boundary": "Runtime must reacquire the exact paper and inspect the author affiliation; title/name matching alone is insufficient."
+        },
+        {
+          "kind": "research_output",
+          "source_url": "https://graceim.ai/research/microtsm-financial-time-series-market-microstructure/",
+          "project_aliases": [
+            "MicroTSM"
+          ],
+          "expected_title": "MicroTSM: Financial Time-Series Models with Market Microstructure Features",
+          "publication_date": "2026-07",
+          "date_precision": "month",
+          "date_evidence_quote": "Grace Investment Machine Research July 2026 Research preview",
+          "publication_status": "research_preview",
+          "seed_evidence": {
+            "source_url": "https://graceim.ai/research/microtsm-financial-time-series-market-microstructure/",
+            "quote": "Grace Investment Machine Research July 2026 Research preview",
+            "raw_sha256": "d363171280e426f89a1c026a9f3456747bd101b222733094c1d4f0979486ea61",
+            "raw_path": "C:\\Users\\23597\\Documents\\ChatGPT\\投研agent\\research-technology\\data\\raw\\d363171280e426f89a1c026a9f3456747bd101b222733094c1d4f0979486ea61",
+            "fetched_at": "2026-11-03T09:53:50.255265+00:00",
+            "source_version": "sha256:d363171280e426f89a1c026a9f3456747bd101b222733094c1d4f0979486ea61",
+            "locator": {
+              "type": "html",
+              "field": "publication_label"
+            },
+            "transport": "native_acquisition"
+          },
+          "claim_boundary": "Research preview; exact day, arXiv ID, full paper, public model and implementation unknown."
+        }
+      ],
+      "coverage_boundary": "Seed positives plus unbounded configured official frontier; not a statement that company website lists every paper. Existing metadata and evidence are preserved."
+    }
+  ]
+}

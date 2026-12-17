@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 信息 Agent｜首批来源白名单</title>
+  <style>
+    :root {
+      --bg: #f3f5f7;
+      --paper: #ffffff;
+      --ink: #17212b;
+      --muted: #607080;
+      --line: #dce3e8;
+      --blue: #145ee8;
+      --blue-soft: #eaf1ff;
+      --green: #157a55;
+      --green-soft: #e9f7f0;
+      --amber: #9b5b00;
+      --amber-soft: #fff3d8;
+      --red: #a93b2d;
+      --red-soft: #fff0ed;
+      --purple: #6650a4;
+      --purple-soft: #f1edff;
+      --shadow: 0 12px 30px rgba(25, 45, 65, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .hero {
+      background:
+        radial-gradient(circle at 86% 15%, rgba(73, 125, 255, .22), transparent 30%),
+        linear-gradient(130deg, #0c1930 0%, #123b6d 55%, #145ee8 100%);
+      color: white;
+      padding: 48px 24px 42px;
+    }
+    .hero-inner, main { max-width: 1220px; margin: 0 auto; }
+    .eyebrow { font-size: 13px; letter-spacing: .12em; opacity: .78; }
+    h1 { margin: 8px 0 10px; font-size: clamp(31px, 5vw, 54px); line-height: 1.14; }
+    .subtitle { max-width: 850px; margin: 0; font-size: 17px; opacity: .9; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 23px; }
+    .hero-pill {
+      padding: 6px 11px;
+      border: 1px solid rgba(255,255,255,.26);
+      background: rgba(255,255,255,.1);
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    main { padding: 26px 22px 56px; }
+    .policy {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: -44px;
+      position: relative;
+    }
+    .policy-card, .panel, .category {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    .policy-card { padding: 18px; }
+    .policy-card strong { display: block; margin-bottom: 5px; font-size: 15px; }
+    .policy-card span { color: var(--muted); font-size: 13px; }
+    .panel { margin-top: 18px; padding: 20px; }
+    .panel h2 { margin: 0 0 8px; font-size: 20px; }
+    .panel p { margin: 5px 0; color: var(--muted); }
+    .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .rule-box { border-left: 4px solid var(--blue); padding-left: 13px; }
+    .rule-box.warn { border-left-color: #e59b21; }
+    .rule-box strong { display: block; margin-bottom: 3px; }
+    .summary-line { color: var(--muted); margin: 0 2px 15px; font-size: 14px; }
+    .category { margin: 15px 0; overflow: hidden; box-shadow: none; }
+    .category-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #fff, #fbfcfd);
+    }
+    .category-head h2 { margin: 0; font-size: 21px; }
+    .category-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; max-width: 820px; }
+    .category-count { white-space: nowrap; color: var(--blue); font-weight: 700; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .source {
+      min-height: 174px;
+      padding: 17px 18px 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .source:nth-child(3n) { border-right: 0; }
+    .source-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .source h3 { margin: 0; font-size: 17px; line-height: 1.35; }
+    .source p { margin: 8px 0 11px; color: var(--muted); font-size: 13px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .badge { display: inline-block; border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 650; }
+    .p0 { color: var(--red); background: var(--red-soft); }
+    .p1 { color: var(--purple); background: var(--purple-soft); }
+    .open { color: var(--green); background: var(--green-soft); }
+    .limited { color: var(--amber); background: var(--amber-soft); }
+    .user { color: var(--blue); background: var(--blue-soft); }
+    .link {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--blue);
+      border: 1px solid #bfd0f8;
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .link:hover { background: var(--blue-soft); }
+    footer { max-width: 1220px; margin: 0 auto; padding: 0 22px 42px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 960px) {
+      .policy { grid-template-columns: 1fr 1fr; }
+      .grid { grid-template-columns: 1fr 1fr; }
+      .source:nth-child(3n) { border-right: 1px solid var(--line); }
+      .source:nth-child(2n) { border-right: 0; }
+    }
+    @media (max-width: 620px) {
+      .hero { padding-top: 35px; }
+      .policy, .rules, .grid { grid-template-columns: 1fr; }
+      .policy { margin-top: -28px; }
+      .source, .source:nth-child(3n), .source:nth-child(2n) { border-right: 0; }
+      .category-head { display: block; }
+      .category-count { display: block; margin-top: 8px; }
+    }
+    @media print {
+      body { background: white; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .policy { margin-top: 15px; }
+      .policy-card, .panel, .category { box-shadow: none; }
+      .source { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">SOURCE REGISTRY · VERSION 1.4 · LINK AUDIT</div>
+      <h1>AI 信息 Agent｜首批来源白名单</h1>
+      <p class="subtitle">用于每日逐项扫描、候选筛选、全文阅读/转写和事实核验。最终飞书消息仍然只呈现高价值信息，白名单本身作为覆盖与审计底稿。</p>
+      <div class="hero-meta">
+        <span class="hero-pill">整理日期：2026-08-26</span>
+        <span class="hero-pill">主题边界：通用 AI 全领域</span>
+        <span class="hero-pill">输出：每日 08:30 飞书消息</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="policy">
+      <div class="policy-card"><strong>逐项扫描</strong><span>每天访问白名单中每一个入口，记录成功、无更新或访问失败。</span></div>
+      <div class="policy-card"><strong>两级处理</strong><span>所有新增内容先筛；只有候选内容才全文阅读、听取或转写。</span></div>
+      <div class="policy-card"><strong>一手优先</strong><span>公司、论文、机构原文优先；转载仅用于发现线索，不作为唯一证据。</span></div>
+      <div class="policy-card"><strong>不强行凑数</strong><span>某一类当天无合格内容时，照样披露已检查及未采用原因。</span></div>
+    </section>
+
+    <section class="panel rules">
+      <div class="rule-box">
+        <strong>优先级怎么用</strong>
+        <p><b>P0</b> 和 <b>P1</b> 都逐项扫描。P0 只是获得更高的候选处理优先级，并不意味着 P1 可以漏扫。</p>
+      </div>
+      <div class="rule-box warn">
+        <strong>访问状态怎么理解</strong>
+        <p>“公开可扫”可直接检查；“登录/授权”需要已登录浏览器、合法研报权限或用户提供链接。访问失败必须进入巡检底稿。</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>链接核验口径</h2>
+      <p>本版逐项核对三件事：<b>是不是该主体的官方入口</b>、<b>当前是否仍在使用</b>、<b>能否直接看到可监测内容</b>。优先链接到 Research、Insights、News、Podcast 等内容栏目；只有没有公开内容栏目时才保留机构官网，并在说明中标注需登录、客户端或人工补扫。第三方导航页不再作为白名单主链接。</p>
+    </section>
+
+    <p class="summary-line" id="summary"></p>
+    <div id="registry"></div>
+  </main>
+
+  <footer>
+    <p><b>重要边界：</b>本清单不纳入以具身智能/机器人为唯一主题的公司和账号；综合媒体、基金或研究机构发布具身内容时，也不进入本 AI Agent 的每日消息，而是留给后续具身智能 Agent。券商付费研报不绕过权限；视频号、小红书和部分公众号若无法公开索引，采用已登录环境或人工投递链接。</p>
+  </footer>
+
+  <script>
+    const categories = [
+      {
+        name: "01｜中文播客与深度访谈（用户指定）",
+        desc: "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。",
+        items: [
+          ["What's Next｜科技早知道", "全球科技、AI产业与商业格局；优先读取 shownotes，再转写候选单集。", "https://www.xiaoyuzhoufm.com/podcast/5e74b52c418a84a046ecaceb", "P0", "open", true],
+          ["晚点聊 LateTalk", "中国科技公司、AI Lab、创业者和一线从业者访谈。", "https://www.xiaoyuzhoufm.com/podcast/61933ace1b4320461e91fd55", "P0", "open", true],
+          ["硅谷101", "硅谷科技、AI基础设施、产品商业化及华人创业者深访。", "https://www.xiaoyuzhoufm.com/podcast/5e5c52c9418a84a04625e6cc", "P0", "open", true],
+          ["十字路口 Crossing", "AI创业、产品、投资与组织变化；同时关注其文字版和视频版。", "https://www.xiaoyuzhoufm.com/podcast/60502e253c92d4f62c2a9577", "P0", "open", true],
+          ["此话当真", "真格基金出品；创业者、投资团队和产业领军人物观点。", "https://www.xiaoyuzhoufm.com/podcast/646f194853a5e5ea1408d97c", "P0", "open", true],
+          ["张小珺Jùn｜商业访谈录", "超长科技商业访谈；重点提取创始人、模型公司和投资机构的一手表述。", "https://www.xiaoyuzhoufm.com/podcast/626b46ea9cbbf0451cf5a962", "P0", "open", true],
+          ["42章经", "AI创业、模型、Agent和一级市场非共识观点。", "https://www.xiaoyuzhoufm.com/podcast/648b0b641c48983391a63f98", "P0", "open", true],
+          ["高能量", "李翔、李丰主持；产业观察与投资视角，筛选其中 AI 主题。", "https://www.xiaoyuzhoufm.com/podcast/62c6ae08c4eaa82b112b9c84", "P0", "open", true],
+          ["海外独角兽", "拾象旗下；硅谷 AI 前沿、一级市场和全球软件/硬件研究。", "https://www.xiaoyuzhoufm.com/podcast/6410266f5384961ba7e08c7d", "P0", "open", true],
+          ["elsewhere 别处发生", "商业与科技一线对话；只筛 AI、组织与产品相关内容。", "https://www.xiaoyuzhoufm.com/podcast/68ff657d9c745a6e69da8fcf", "P1", "open", true],
+          ["信号与噪声", "绿洲资本出品；创业者、技术趋势和投资判断。", "https://www.xiaoyuzhoufm.com/podcast/6819d5a7e37664602a344e0e", "P0", "open", true],
+          ["跨国串门儿计划", "海外优质播客中文转译线索源；最终判断必须回到原始英文节目。", "https://www.xiaoyuzhoufm.com/podcast/670f3da40d2f24f28978736f", "P1", "open", true]
+        ]
+      },
+      {
+        name: "02｜海外播客与 YouTube",
+        desc: "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。",
+        items: [
+          ["Dwarkesh Podcast", "前沿研究者、AI Lab负责人和宏观科技长访谈。", "https://www.dwarkesh.com/podcast", "P0", "open"],
+          ["Lex Fridman Podcast", "技术创始人、研究者和政策人物长访谈；只筛 AI 高相关单集。", "https://lexfridman.com/podcast/", "P1", "open"],
+          ["Latent Space", "Agent、模型、Infra、AI工程和 AI for Science。", "https://www.latent.space/podcast", "P0", "open"],
+          ["No Priors", "Sarah Guo 与 Elad Gil 对谈 AI 研究者、工程师和创始人；链接为节目官方 Apple Podcasts 页。", "https://podcasts.apple.com/us/podcast/no-priors-artificial-intelligence-technology-startups/id1668002688", "P0", "open"],
+          ["The Cognitive Revolution", "AI创新者深访、政策、安全与技术路线。", "https://www.cognitiverevolution.ai/", "P0", "open"],
+          ["Lenny's Podcast", "AI产品、增长、组织和创业者实操。", "https://www.lennysnewsletter.com/podcast", "P1", "open"],
+          ["Hard Fork", "纽约时报科技播客；AI公司、产品和监管动态。", "https://www.nytimes.com/column/hard-fork", "P1", "limited"],
+          ["The MAD Podcast", "FirstMark 合伙人 Matt Turck 主持，聚焦 AI、ML 与数据。", "https://podcasts.apple.com/us/podcast/the-mad-podcast-with-matt-turck/id1686238724", "P0", "open"],
+          ["Practical AI", "开源、工程实践、模型部署与开发者生态；链接为迁移后的节目官网。", "https://practicalai.show/", "P1", "open"],
+          ["20VC", "AI创始人和投资人访谈；用于融资、商业化与市场共识。", "https://www.thetwentyminutevc.com/podcast", "P1", "open"],
+          ["Acquired", "头部科技公司商业史与战略长节目；仅筛 AI 相关公司。", "https://www.acquired.fm/", "P1", "open"],
+          ["BG2 Pod", "Bill Gurley 与 Brad Gerstner 的科技、资本市场与 AI 判断。", "https://www.bg2pod.com/", "P0", "open"],
+          ["The Neuron Podcast", "AI创业者与产品应用访谈；官方页目前是节目归档，需复核嘉宾的公司自述数据。", "https://www.theneuron.ai/the-neuron-ai-explained-podcast/", "P1", "open"],
+          ["a16z Podcasts", "技术、AI产业、创始人与投资主题。", "https://a16z.com/podcasts/", "P0", "open"],
+          ["Sequoia Podcasts", "Training Data 等节目；创业者与投资框架。", "https://sequoiacap.com/podcasts", "P0", "open"],
+          ["Y Combinator YouTube", "创业者、AI产品和初创公司方法论。", "https://www.youtube.com/@ycombinator", "P1", "open"],
+          ["Invest Like the Best", "Patrick O’Shaughnessy 主持的长期访谈节目；逐期跟踪 AI 创始人、技术领袖、投资人及产业判断，Sam Altman 访谈作为重点样本。", "https://colossus.com/series/invest-like-the-best/", "P0", "open"]
+        ]
+      },
+      {
+        name: "03｜海外 VC / PE 官方研究",
+        desc: "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。",
+        items: [
+          ["Sequoia Capital", "AI产业判断、公司构建与技术路线；官网首页持续呈现最新 Perspective。", "https://sequoiacap.com/", "P0", "open"],
+          ["Andreessen Horowitz (a16z)", "AI应用、基础设施、消费、开源和市场地图。", "https://a16z.com/category/ai/", "P0", "open"],
+          ["Bessemer Venture Partners", "State of AI、Vertical AI、Cloud 与商业化基准。", "https://www.bvp.com/ai", "P0", "open"],
+          ["Menlo Ventures", "企业生成式 AI 支出、医疗 AI 和市场调研。", "https://menlovc.com/perspective/", "P0", "open"],
+          ["Lightspeed Venture Partners", "AI创始人、企业软件和基础设施观点。", "https://lsvp.com/stories/", "P1", "open"],
+          ["Index Ventures", "AI创业、全球化和企业软件研究。", "https://www.indexventures.com/perspectives/", "P1", "open"],
+          ["Greylock", "AI、企业软件、产品与创始人观点；直达 Greymatter 内容栏目。", "https://greylock.com/blog/greymatter/", "P0", "open"],
+          ["Accel", "AI原生软件、开发者工具和公司构建。", "https://www.accel.com/noteworthy", "P1", "open"],
+          ["General Catalyst", "Applied AI、医疗和产业转型。", "https://www.generalcatalyst.com/stories", "P1", "open"],
+          ["FirstMark", "Data & AI、MAD Landscape 和创始人访谈。", "https://firstmark.com/insights/", "P0", "open"],
+          ["Coatue", "AI市场、公开市场与成长投资研究。", "https://www.coatue.com/insights", "P1", "open"],
+          ["Insight Partners", "企业软件、AI采用和 ScaleUp 研究。", "https://www.insightpartners.com/ideas/", "P1", "open"],
+          ["Khosla Ventures", "前沿技术、AI社会影响和高风险创新。", "https://www.khoslaventures.com/insights", "P1", "open"],
+          ["NFX", "网络效应、AI创业策略和市场判断。", "https://www.nfx.com/post", "P1", "open"],
+          ["Radical Ventures", "AI-native 投资研究和技术趋势；直达官方 Perspectives。", "https://radical.vc/perspectives/", "P0", "open"],
+          ["Air Street Capital / State of AI", "年度 State of AI 报告及研究趋势。", "https://www.stateof.ai/", "P0", "open"],
+          ["Lux Capital", "AI、科学、硬科技和深技术投资观点。", "https://www.luxcapital.com/content", "P1", "open"],
+          ["Redpoint Ventures", "AI应用、开发者工具、云和创业方法。", "https://www.redpoint.com/ideas/", "P1", "open"],
+          ["Blackstone Insights", "PE视角下的企业 AI、数据中心和资本开支。", "https://www.blackstone.com/insights/", "P1", "open"],
+          ["KKR Insights", "企业采用、全球宏观和 AI 投资主题。", "https://www.kkr.com/insights", "P1", "open"],
+          ["EQT ThinQ", "PE/成长投资、数字化与 AI 转型。", "https://eqtgroup.com/thinq", "P1", "open"],
+          ["General Atlantic Insights", "成长投资、企业软件和数字化研究。", "https://www.generalatlantic.com/insights/", "P1", "open"],
+          ["Carlyle Insights", "全球产业、基础设施和企业 AI 采用。", "https://www.carlyle.com/insights", "P1", "open"]
+        ]
+      },
+      {
+        name: "04｜国内 VC / 投资机构官网与访谈",
+        desc: "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。",
+        items: [
+          ["红杉中国（HongShan）", "AI大家说、the prompt、成员企业和投资研究。", "https://www.hongshan.com/", "P0", "open"],
+          ["启明创投", "生成式 AI 研究、投资人观点和被投企业动态。", "https://www.qimingvc.com/cn/newsroom", "P0", "open"],
+          ["IDG Capital", "AI投资、产业洞察与合伙人观点；中文官网入口。", "https://idgcapital.com/cn/home-cn/", "P0", "open"],
+          ["经纬创投", "中国科技创业、投资人访谈和公司动态。", "https://www.mpc.vc/", "P1", "open"],
+          ["高榕创投", "新科技、AI创业与榕汇内容。", "https://www.gaorongvc.com/cn/", "P1", "open"],
+          ["源码资本", "码荟观点、AI与企业构建研究。", "https://sourcecodecap.com/", "P0", "open"],
+          ["五源资本", "投资观点、被投企业和合伙人访谈。", "https://www.5ycap.com/", "P1", "open"],
+          ["真格基金", "投资人专栏、此话当真、AI创业与被投企业。", "https://www.zhenfund.com/news", "P0", "open"],
+          ["顺为资本", "顺为 Insights、分享、融资和产业判断；直达官方动态栏目。", "https://shunwei.com/news", "P1", "open"],
+          ["峰瑞资本", "研究驱动的 AI、硬科技和产业观察。", "https://www.freesvc.com/", "P0", "open"],
+          ["绿洲资本", "主题驱动投资、信号与噪声及一线创业者访谈。", "https://www.vitalbridge.com/", "P0", "open"],
+          ["锦秋基金", "AI原生创业、锦供参考与 Jinqiu Select；直达官方精选内容库。", "https://www.jinqiucapital.com/library/jinqiu-select", "P0", "open"],
+          ["金沙江创投 GSR Ventures", "AI、企业软件和早期科技投资动态；直达金沙江创投中国官方新闻页。", "https://gsrventureschina.com/news", "P1", "open"],
+          ["光速光合 / Lightspeed China", "中国早期科技与 AI 创业；直达官方 Stories。", "https://luminousvc.com/cn/stories", "P1", "open"],
+          ["蓝驰创投", "早期科技、AI应用和创始人内容。", "https://www.lanchivc.com/", "P1", "open"],
+          ["线性资本", "数据智能、企业软件和前沿技术；直达官方中文动态。", "https://www.linear.vc/news-cn", "P1", "open"],
+          ["百度风投", "AI-native 与前沿科技投资；链接为百度风投当前官方站。", "https://www.baidu-ventures.com/home/", "P0", "open"],
+          ["奇绩创坛", "早期 AI 创业、路演和创始人实践；直达官方新闻站。", "https://news.miracleplus.com/", "P1", "open"],
+          ["创新工场", "AI技术、产业化和投资人观点；直达官方新闻栏目。", "https://www.sinovationventures.com/news", "P1", "open"],
+          ["北极光创投", "早期科技与 AI 创业动态。", "https://nlvc.com/", "P1", "open"]
+        ]
+      },
+      {
+        name: "05｜公众号、视频号、小红书与中文专业媒体",
+        desc: "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。",
+        items: [
+          ["机器之心", "论文、模型、产业和技术解读；直达文章库，必须区分原创与品牌稿。", "https://www.jiqizhixin.com/articles", "P0", "open"],
+          ["量子位", "AI快讯、产品、公司和研究解读。", "https://www.qbitai.com/", "P0", "open"],
+          ["新智元", "AI产业和学术热点；标题情绪与事实层分开处理。", "https://aiera.com.cn/", "P0", "open"],
+          ["Founder Park", "AI创业者、产品和一线访谈。", "https://www.founderpark.net/", "P0", "open"],
+          ["极客公园", "科技公司、AI产品、商业化和人物访谈。", "https://www.geekpark.net/", "P1", "open"],
+          ["晚点 LatePost", "中国科技公司深度报道和组织变化。", "https://www.latepost.com/", "P0", "limited"],
+          ["智东西", "AI芯片、终端、产业和公司动态。", "https://zhidx.com/", "P1", "open"],
+          ["甲子光年", "AI产业、企业服务和商业化研究。", "https://www.jazzyear.com/", "P1", "open"],
+          ["AI科技评论", "技术研究、论文和产业观察。", "https://www.leiphone.com/category/ai", "P1", "open"],
+          ["InfoQ AI", "开发者、企业落地和技术架构。", "https://www.infoq.cn/topic/AI", "P1", "open"],
+          ["36氪 AI", "融资、公司和产品动态；只作为发现层并回溯原文。", "https://36kr.com/information/AI/", "P1", "open"],
+          ["WaytoAGI", "AI工具、Agent工作流与中文社区实践。", "https://www.waytoagi.com/", "P1", "open"],
+          ["宝玉xp", "海外 AI 原文翻译、开发实践和工具使用；优先其个人站。", "https://baoyu.io/", "P0", "open"],
+          ["数字生命卡兹克", "AI产品、工作流、行业观察和中文深度内容。", "https://x.com/Khazix0918", "P1", "limited"],
+          ["歸藏的AI工具箱", "AI工具、视觉工作流和产品实测。", "https://x.com/op7418", "P1", "limited"],
+          ["夕小瑶科技说", "官方网页为历史文章归档；当前内容已转至公众号，需在已登录微信环境补扫。", "https://xixiaoyao.github.io/", "P1", "limited"],
+          ["张咋啦 Zara", "AI Builder、产品、内容、组织和工作方式；含视频号/小红书。", "https://m.okjike.com/users/C5B08B4D-C726-4443-821F-9A282CCD4BD6", "P0", "limited"],
+          ["Turing Post", "英文 AI 研究、人物和技术路线解释，可用于补充全球视角。", "https://www.turingpost.com/", "P1", "open"]
+        ]
+      },
+      {
+        name: "06｜海外券商与投行研究",
+        desc: "仅保留海外券商与投行的公开 AI 研究、专题和观点入口。完整报告、公开摘要和媒体转述分级标注，不绕过付费墙。",
+        items: [
+          ["Goldman Sachs Insights", "全球 AI 投资、生产率、资本开支和行业影响；官方 Insights 总入口内持续筛 AI。", "https://www.goldmansachs.com/insights", "P0", "open"],
+          ["Morgan Stanley Insights", "AI主题、企业采用、半导体和资本市场；直达官方 AI 主题页。", "https://www.morganstanley.com/insights/topics/artificial-intelligence", "P0", "open"],
+          ["J.P. Morgan Global Research", "AI投资、经济影响、数据中心和行业应用。", "https://www.jpmorgan.com/insights/global-research/artificial-intelligence", "P0", "open"],
+          ["UBS Research & Insights", "全球科技、半导体、中国 AI 与资产配置；直达 UBS 官方 AI 专题。", "https://www.ubs.com/global/en/wealthmanagement/insights/artificial-intelligence.html", "P0", "open"],
+          ["Bank of America Institute", "AI生产率、劳动力、资本开支和主题研究。", "https://institute.bankofamerica.com/", "P1", "open"],
+          ["Barclays Insights", "全球宏观、科技与 AI 产业研究。", "https://www.ib.barclays/our-insights.html", "P1", "open"]
+        ]
+      },
+      {
+        name: "07｜AI 公司与研究机构官方源",
+        desc: "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。",
+        items: [
+          ["OpenAI", "Research、News、Safety、API与企业产品更新。", "https://openai.com/news/", "P0", "open"],
+          ["Anthropic", "Research、Engineering、Policy、Claude与企业应用。", "https://www.anthropic.com/research", "P0", "open"],
+          ["Google DeepMind", "模型、AI for Science、安全与前沿研究；链接为迁移后的官方博客。", "https://deepmind.google/blog/", "P0", "open"],
+          ["Google AI", "Gemini、Search、Cloud 和产品更新；直达 Google 官方 AI 栏目。", "https://blog.google/innovation-and-ai/technology/ai/", "P0", "open"],
+          ["Microsoft Research", "基础研究、Agent、系统与 AI for Science。", "https://www.microsoft.com/en-us/research/blog/", "P0", "open"],
+          ["Meta AI", "Llama、开源模型、多模态和研究。", "https://ai.meta.com/blog/", "P0", "open"],
+          ["NVIDIA AI Blog", "GPU、模型、推理、数据中心与企业 AI。", "https://blogs.nvidia.com/blog/category/deep-learning/", "P0", "open"],
+          ["AWS Machine Learning Blog", "Agent、Bedrock、企业落地和工程实践。", "https://aws.amazon.com/blogs/machine-learning/", "P0", "open"],
+          ["Apple Machine Learning Research", "端侧模型、多模态、隐私与基础研究。", "https://machinelearning.apple.com/", "P1", "open"],
+          ["Mistral AI", "开源/商业模型、产品与研究更新。", "https://mistral.ai/news", "P0", "open"],
+          ["Cohere", "企业大模型、检索、多语言和研究。", "https://cohere.com/research", "P1", "open"],
+          ["Hugging Face", "开源模型、数据集、工具和研究生态。", "https://huggingface.co/blog", "P0", "open"],
+          ["Qwen", "通义千问开源模型、技术报告和生态；直达当前官方 Research。", "https://qwen.ai/research", "P0", "open"],
+          ["DeepSeek", "模型、API、技术更新和开源发布；直达官方研究与更新页。", "https://www.deepseek.com/news/", "P0", "open"],
+          ["智谱 AI", "GLM模型、产品、开源与公司新闻。", "https://www.zhipuai.cn/news", "P0", "open"],
+          ["MiniMax", "模型、Agent、视频/语音和产品更新。", "https://www.minimaxi.com/news", "P0", "open"],
+          ["百度 AI 开放平台", "百度模型、AI产品和生态动态；原百度研究院站维护中，改扫当前官方新闻入口。", "https://ai.baidu.com/support/news", "P1", "open"],
+          ["腾讯 AI Lab", "机器学习、NLP、多模态和研究论文；链接为当前官方站。", "https://ailab.tencent.com/", "P1", "open"],
+          ["字节跳动 Seed", "基础模型、多模态、视频和研究成果。", "https://seed.bytedance.com/", "P0", "open"],
+          ["上海人工智能实验室", "书生模型、评测、开源和基础研究；直达官方信息栏目。", "https://www.shlab.org.cn/info", "P0", "open"],
+          ["ModelScope 魔搭社区", "中国开源模型、数据集和开发者生态。", "https://modelscope.cn/headlines", "P1", "open"],
+          ["阶跃星辰", "基础模型、多模态和产品发布。", "https://www.stepfun.com/", "P1", "open"]
+        ]
+      },
+      {
+        name: "08｜arXiv：机构白名单",
+        desc: "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。",
+        items: [
+          ["Stanford HAI", "基础模型、社会影响、政策和跨学科 AI。", "https://hai.stanford.edu/research", "P0", "open"],
+          ["Stanford CRFM", "Foundation Model、评测、透明度与系统。", "https://crfm.stanford.edu/", "P0", "open"],
+          ["UC Berkeley BAIR", "机器学习、Agent、系统、生成模型与基础研究。", "https://bair.berkeley.edu/blog/", "P0", "open"],
+          ["MIT CSAIL", "AI系统、算法、语言、视觉和科学计算。", "https://www.csail.mit.edu/research", "P0", "open"],
+          ["CMU Machine Learning", "机器学习理论、系统、NLP和人机协作。", "https://www.ml.cmu.edu/research/", "P0", "open"],
+          ["Princeton NLP", "语言模型、推理、Agent和评测。", "https://princeton-nlp.github.io/", "P0", "open"],
+          ["Harvard Kempner Institute", "自然与人工智能基础研究；直达当前研究项目页。", "https://kempnerinstitute.harvard.edu/research/our-research/", "P1", "open"],
+          ["Allen Institute for AI (Ai2)", "开源模型、科学 AI、NLP 和评测。", "https://allenai.org/papers", "P0", "open"],
+          ["Mila", "深度学习、生成模型、强化学习与 AI 安全。", "https://mila.quebec/en/research", "P0", "open"],
+          ["清华 THUNLP", "中文 NLP、大模型、知识与评测；以实验室代码与发布仓库作为稳定入口。", "https://github.com/thunlp", "P0", "open"],
+          ["清华 KEG", "知识工程、大模型、Agent和科学智能。", "https://keg.cs.tsinghua.edu.cn/", "P0", "open"],
+          ["NUS NLP", "语言模型、多语言、推理和生成。", "https://nlp.comp.nus.edu.sg/", "P1", "open"]
+        ]
+      },
+      {
+        name: "09｜arXiv：个人白名单",
+        desc: "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。",
+        items: [
+          ["Percy Liang", "基础模型、评测、透明度与社会影响。", "https://arxiv.org/search/?query=Percy+Liang&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Christopher Manning", "NLP、语言模型和知识表示。", "https://arxiv.org/search/?query=Christopher+Manning&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Fei-Fei Li", "视觉、空间智能和以人为本的 AI。", "https://arxiv.org/search/?query=Fei-Fei+Li&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Danqi Chen", "NLP、检索、知识和语言模型。", "https://arxiv.org/search/?query=Danqi+Chen&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Yejin Choi", "常识、语言模型、评测和 AI 安全。", "https://arxiv.org/search/?query=Yejin+Choi&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Dawn Song", "AI安全、隐私、Agent与系统。", "https://arxiv.org/search/?query=Dawn+Song&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Ion Stoica", "分布式系统、AI基础设施和 Agent 平台。", "https://arxiv.org/search/?query=Ion+Stoica&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Matei Zaharia", "数据系统、ML系统和大模型工程。", "https://arxiv.org/search/?query=Matei+Zaharia&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Alexander Rush", "NLP、开源模型和高效训练。", "https://arxiv.org/search/?query=Alexander+Rush&searchtype=all&source=header&order=-announced_date_first&size=50", "P1", "open"],
+          ["Yann LeCun", "自监督学习、世界模型和下一代架构。", "https://arxiv.org/search/?query=Yann+LeCun&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Yoshua Bengio", "深度学习、AI安全和科学发现。", "https://arxiv.org/search/?query=Yoshua+Bengio&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["Richard Sutton", "强化学习、持续学习和智能体。", "https://arxiv.org/search/?query=Richard+Sutton&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["唐杰 Jie Tang", "知识图谱、大模型、Agent和 AI for Science。", "https://arxiv.org/search/?query=Jie+Tang&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["刘知远 Zhiyuan Liu", "中文 NLP、大模型、知识和安全。", "https://arxiv.org/search/?query=Zhiyuan+Liu&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["周志华 Zhi-Hua Zhou", "机器学习理论、集成学习和开放环境学习。", "https://arxiv.org/search/?query=Zhi-Hua+Zhou&searchtype=all&source=header&order=-announced_date_first&size=50", "P0", "open"],
+          ["朱军 Jun Zhu", "生成模型、贝叶斯学习和基础模型。", "https://arxiv.org/search/?query=Jun+Zhu&searchtype=all&source=header&order=-announced_date_first&size=50", "P1", "open"],
+          ["黄民烈 Minlie Huang", "对话系统、大模型、价值观与安全。", "https://arxiv.org/search/?query=Minlie+Huang&searchtype=all&source=header&order=-announced_date_first&size=50", "P1", "open"],
+          ["刘群 Qun Liu", "机器翻译、语言模型和多语言 NLP。", "https://arxiv.org/search/?query=Qun+Liu&searchtype=all&source=header&order=-announced_date_first&size=50", "P1", "open"]
+        ]
+      }
+    ];
+
+    const registry = document.getElementById('registry');
+    const summary = document.getElementById('summary');
+
+    function esc(value) {
+      return String(value).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    }
+
+    function render() {
+      let total = 0;
+      let html = '';
+
+      categories.forEach(category => {
+        total += category.items.length;
+        const items = category.items;
+        const cards = items.map(item => {
+          const [name, scope, url, prio, access, userAdded] = item;
+          return `
+            <article class="source">
+              <div class="source-top">
+                <h3>${esc(name)}</h3>
+                <a class="link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">打开链接 ↗</a>
+              </div>
+              <p>${esc(scope)}</p>
+              <div class="badges">
+                <span class="badge ${prio.toLowerCase()}">${prio}</span>
+                <span class="badge ${access}">${access === 'open' ? '公开可扫' : '登录/授权'}</span>
+                ${userAdded ? '<span class="badge user">用户追加</span>' : ''}
+              </div>
+            </article>`;
+        }).join('');
+        html += `
+          <section class="category">
+            <div class="category-head">
+              <div><h2>${esc(category.name)}</h2><p>${esc(category.desc)}</p></div>
+              <span class="category-count">${items.length} 个来源</span>
+            </div>
+            <div class="grid">${cards}</div>
+          </section>`;
+      });
+
+      registry.innerHTML = html;
+      summary.textContent = `首批白名单共 ${total} 个监测入口，所有入口均附链接。`;
+    }
+
+    render();
+  </script>
+</body>
+</html>

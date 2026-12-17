@@ -1,0 +1,25 @@
+{
+  "name": "yanxu-vc-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first VC investment monitor: whitelist funds -> public investment events -> AI startup database",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 18770",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1 --port 18770",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "16.4.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.3",
+    "@tailwindcss/postcss": "4.3.3"
+  }
+}

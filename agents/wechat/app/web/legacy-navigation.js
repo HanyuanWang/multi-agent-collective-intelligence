@@ -1,0 +1,1 @@
+location.replace(location.pathname.endsWith('/investment-sources.html')?'/#sources':'/#articles');

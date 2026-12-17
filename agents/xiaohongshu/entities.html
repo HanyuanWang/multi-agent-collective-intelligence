@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研序 · 人物与企业</title><style>
+:root{--bg:#f5f6f0;--ink:#232d27;--muted:#6b786c;--line:#dfe5d8;--accent:#1f3d33;--wash:#eef3ea;--head:#edf2e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+a{color:#426b48;text-decoration:none}a:hover{text-decoration:underline}
+.sn{position:fixed;inset:0 auto 0 0;width:224px;background:#202c25;color:#ecf0e8;padding:30px 20px;display:flex;flex-direction:column;z-index:5;box-sizing:border-box}
+.sn *{box-sizing:border-box}
+.sn-brand{display:block;color:inherit;text-decoration:none;cursor:pointer;font-size:22px;letter-spacing:3px;font-weight:600}
+.sn-brand small{display:block;font-size:10px;letter-spacing:2px;color:#b4c0b3;margin-top:10px;font-weight:400}
+.sn-dot{color:#b6c99f}
+.sn-label{font-size:10px;letter-spacing:2px;color:#899c8b;margin:38px 2px 12px}
+.sn-list{display:grid;gap:2px;overflow-y:auto}
+.sn-list a{display:block;padding:11px 12px;border-radius:7px;color:#b7c3b9;text-decoration:none;font-size:13px;line-height:1.4}
+.sn-list a span{display:inline-block;width:26px;color:#9db596}
+.sn-list a:hover{background:#2e4032;color:#fff}
+.sn-list a.on{background:#3a4c3c;color:#fff}
+.sn-list a.on span{color:#cfe0c6}
+.sn-list a.sn-sep{position:relative;margin-top:16px}
+.sn-list a.sn-sep::before{content:"";position:absolute;left:12px;right:12px;top:-9px;height:1px;background:#425044}
+.sn-foot{margin-top:auto;font-size:12px;color:#a7b7a8;line-height:2;border-top:1px solid #425044;padding-top:18px}
+main{margin-left:224px;padding:34px 42px 60px;max-width:1700px}
+.page-head{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#7d8c7d}
+h1{font-size:30px;letter-spacing:-1px;margin:8px 0 12px;font-weight:600}
+.crumbs{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;margin-bottom:14px}
+.lede{color:#5c6b5e;line-height:1.8;margin:0;max-width:860px}
+.metric-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 10px}
+.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.metric span{display:block;font-size:12px;color:#7a887a;min-height:32px}
+.metric strong{display:block;font-size:27px;font-weight:650;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat-basis{font-size:12px;color:#7a887a;margin:12px 0 8px}
+.section-title{font-size:19px;margin:26px 0 14px;font-weight:600}
+#search{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.kind-switch{display:flex;gap:6px;background:var(--wash);padding:4px;border-radius:9px}
+.kind-switch button{border:0;background:transparent;color:#5a6a5b;padding:8px 16px;border-radius:7px;font:inherit;cursor:pointer}
+.kind-switch button.on{background:var(--accent);color:#fff}
+#search input,#search select{font:inherit;border:1px solid #ccd7c8;border-radius:7px;background:#fff;color:var(--ink);padding:10px 12px;height:43px;min-width:0}
+#query{flex:1 1 260px}
+#filter{flex:0 1 210px}
+#search button.primary{background:var(--accent);border:1px solid var(--accent);color:#fff;border-radius:7px;padding:10px 18px;font:inherit;cursor:pointer}
+#search button.secondary{background:#fff;border:1px solid #ccd7c8;border-radius:7px;padding:10px 16px;font:inherit;color:#4a5a4b;cursor:pointer}
+#search button:hover{filter:brightness(1.06)}
+input:focus,select:focus,button:focus-visible{outline:2px solid #7ba07a;outline-offset:2px}
+#notice{font-size:12px;color:#7a887a;margin:16px 0}
+.table-wrap{overflow:auto;max-height:660px;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;min-width:1100px}
+th{position:sticky;top:0;z-index:2;background:var(--head);color:#5f7060;font-size:12px;font-weight:600;white-space:nowrap}
+td,th{padding:14px 16px;border-bottom:1px solid #e9ede5;text-align:left;vertical-align:top}
+td{max-width:320px;overflow-wrap:anywhere}
+td button{border:0;background:none;color:#2f5c39;padding:0;font:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px}
+tbody tr:hover{background:#fafcf8}
+.pager{display:flex;gap:12px;align-items:center;margin-top:18px}
+.pager button{border:1px solid #ccd7c8;background:#fff;border-radius:7px;padding:9px 16px;font:inherit;cursor:pointer;color:#4a5a4b}
+.pager button:disabled{opacity:.45;cursor:default}
+#page{font-size:13px;color:#5f7060}
+dialog{width:85vw;max-width:1100px;border:1px solid var(--line);border-radius:14px;padding:26px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#17261c88}
+dialog h2{font-size:20px}dialog h3{font-size:15px;margin-top:20px}
+dialog section{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+dialog details{margin:8px 0}dialog pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:900px){.metric-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sn{position:static;width:auto;padding:16px}.sn-label,.sn-foot{display:none}.sn-list{display:flex;overflow-x:auto;gap:6px;margin-top:12px}.sn-list a{white-space:nowrap;font-size:12px;padding:8px 10px}.sn-list a span{display:none}.sn-list a.sn-sep{margin-top:0}.sn-list a.sn-sep::before{display:none}main{margin-left:0;padding:20px 16px 50px}.metric-grid{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}}
+</style><link rel="icon" href="data:,">
+</head><body>
+<div class="sn"><a class="sn-brand" href="/" title="返回采集工作台">研序<span class="sn-dot">.</span><small>VENTURE INTELLIGENCE</small></a><div class="sn-label">SOURCE AGENT / 01</div><nav class="sn-list" aria-label="主导航"><a href="/coverage" ><span>◷</span>采集覆盖与数据质量</a><a href="/model-settings"><span>✦</span>AI 模型设置</a><a href="/accounts"><span>◉</span>账号白名单</a><a href="/entities" class="on" aria-current="page"><span>▣</span>人物与企业</a><a href="/outreach"><span>◈</span>项目触达中心</a></nav><div class="sn-foot">小红书 · 独立数据源<br>文字与图片证据 · 本机运行<br><span style="color:#7f9583">历史范围 2025.01.01 起</span></div></div>
+<main>
+<header class="page-head"><span class="eyebrow">YANXU · XIAOHONGSHU VENTURE INTELLIGENCE</span><h1>人物与企业档案</h1><nav class="crumbs"><a href="/">Agent 工作台</a> · <a href="/coverage">采集覆盖</a> · <a href="/model-settings">AI 模型设置</a></nav><p class="lede">按技术方向发现研究者、创业团队与企业。公开身份与关系依据来源陈述；未发现创业证据不等于确认没有创业。</p></header>
+<section class="metric-grid" aria-label="档案统计"><div class="metric"><span>企业档案</span><strong id="metric-companies">—</strong></div><div class="metric"><span>人物档案</span><strong id="metric-people">—</strong></div><div class="metric"><span>本页匹配</span><strong id="metric-matched">—</strong></div><div class="metric"><span>当前档案</span><strong id="metric-kind">人物</strong></div><div class="metric"><span>已归赛道类别</span><strong id="metric-sectors">—</strong></div></section>
+<p class="stat-basis" id="summary">正在读取统计…</p>
+<h2 class="section-title">档案检索</h2>
+<form id="search"><div class="kind-switch" role="group" aria-label="档案类型"><button type="button" id="people" class="on">人物</button><button type="button" id="companies">企业</button></div><input id="query" placeholder="技术方向、人物、企业或产品" aria-label="技术方向检索"><select id="filter" aria-label="分类筛选"></select><button type="submit" class="primary">查询档案</button><button type="button" id="reset" class="secondary">重置</button></form>
+<p id="notice" role="status"></p>
+<section class="table-wrap" aria-label="档案列表"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></section>
+<div class="pager"><button type="button" id="prev">上一页</button><span id="page"></span><button type="button" id="next">下一页</button></div>
+</main>
+<dialog id="detail"></dialog>
+<script src="/entity-directory.js"></script>
+<script>
+(function(){
+var pb=document.getElementById('people'),cb=document.getElementById('companies');
+pb.addEventListener('click',function(){pb.classList.add('on');cb.classList.remove('on')});
+cb.addEventListener('click',function(){cb.classList.add('on');pb.classList.remove('on')});
+document.getElementById('reset').onclick=function(){document.getElementById('query').value='';document.getElementById('filter').selectedIndex=0;document.getElementById('search').dispatchEvent(new Event('submit',{cancelable:true}))};
+})();
+</script>
+</body></html>

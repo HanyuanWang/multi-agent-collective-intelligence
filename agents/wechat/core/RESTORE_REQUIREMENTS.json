@@ -1,0 +1,10 @@
+{
+  "source_backup": "D:\\YanXu\\investment-agent\\backups\\wechat-agent-split-20261119-100523",
+  "required_database_extensions": [
+    "pg_trgm"
+  ],
+  "before_restore_sql": "CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public;",
+  "reason": "Schema-only dump references public.gin_trgm_ops but does not include the extension itself.",
+  "production_restore_performed": false,
+  "verification_status_file": "D:\\YanXu\\investment-agent\\wechat-collector-core\\acceptance\\backup-restore-report.json"
+}

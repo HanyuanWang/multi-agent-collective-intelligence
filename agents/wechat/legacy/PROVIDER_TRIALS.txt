@@ -1,0 +1,58 @@
+Provider evaluation and operation notes — 2026-11-12
+
+Scope and real result
+The five actual frozen-scope accounts are 新智元、智东西、机器之心、甲子光年、量子位. Each target is latest 20 metadata records and 5 readable bodies. Targets are not results.
+Real preflight: 15 provider/account combinations checked. Qovia and Jason have no usable authorization/configuration. Kit performed 5 actual local-only CLI queries; all returned 0 cached articles. No provider data HTTP request was sent. New production articles: 0. New complete bodies: 0. Production writes by this P3 trial: 0. The target 100 metadata records and 25 bodies per provider remains unfulfilled.
+Evidence: acceptance/optimization-20261112/provider-evaluation/actual-five-account-preflight.json and kit-local-*.json. Existing robots/hold evidence is preserved there. Unit tests and isolated PG fixtures are not live collection results.
+
+Qovia
+Official documents opened 2026-11-12:
+https://www.qovia.ai/zh/docs/api-reference/raw.wechat.account_search/
+https://www.qovia.ai/zh/docs/api-reference/raw.wechat.articles/
+https://www.qovia.ai/zh/docs/api-reference/raw.wechat.article_content_v3/
+https://www.qovia.ai/terms/
+The original non-www Chinese coverage URL was inaccessible to the web tool; the official www page and endpoint documents opened successfully. No underlying HTTP status was supplied by that web-tool failure, so it is not recorded as HTTP 403/200.
+Confirmed published API: Bearer key with raw:wechat scope; account_search supplies gh_/wxid_ mp_id; articles takes mp_id plus unchanged cursor. MP_WXS numeric identity is not interchangeable with mp_id. V3 body uses content/content_multi_text, separate from digest/desc. Charging for a title-only response does not establish body completeness.
+Published prices observed on that date: account_search USD 0.005/call; articles USD 0.005/call; article_content_v3 USD 0.01691/call. Actual charge is the API meta.charged_usd, not our conservative reservation. No account balance or entitlement has been verified; actual charge in this trial is zero because no data API call occurred.
+The public terms describe an unofficial API service and do not transfer underlying content ownership or automatically grant downstream reuse rights; the signed agreement governs. API key availability is not evidence of lawful full-body storage rights. No account was created, no trial credit assumed, no payment made, no cookie forwarded.
+Current blockers: missing key, confirmed scope, authorization/rights basis, explicit existing quota and USD budget, body storage permission. Existing mp.weixin.qq.com hold is retained; the adapter refuses alternate body calls while that source is held.
+
+jasonyy2018/wechat-download-api
+Official repository pinned for review: 512aecd0e248a6385e51c883a0ca14d24b9874ca.
+https://github.com/jasonyy2018/wechat-download-api/blob/512aecd0e248a6385e51c883a0ca14d24b9874ca/routes/feed.py
+https://github.com/jasonyy2018/wechat-download-api/blob/512aecd0e248a6385e51c883a0ca14d24b9874ca/utils/rss_store.py
+License: AGPL-3.0-only declared in source headers; official LICENSE was retrieved. No upstream software was installed or copied into this product; the new adapter implements only the documented protocol.
+Upstream active crawling includes proxy/TLS fingerprint features. Those paths were not installed, invoked, or reproduced. Only an explicitly configured user-owned loopback service's stored /api/feed/articles.json and /api/feed/article/{id}.md routes are supported. Source inspection confirms these read existing SQLite; the adapter never calls login, poll, subscriptions, or live public-platform routes.
+Found concrete pagination defect: publish_time > since ORDER BY publish_time ASC LIMIT 200 lacks an ID tie-break cursor. An overlapping last-second cursor and saved IDs prevent ordinary boundary loss; a saturated same-second page becomes PAGINATION_GAP, never assumed complete. This route starts with oldest cached records, so one page cannot be described as the latest 20. Unknown history/cache coverage remains unknown.
+Current blockers: no configured existing local service, explicit cache authorization, rights basis, body storage permission, or local request budget. No port probing or service startup was performed. No hosted price/SLA or data-content rights are established by the repository software license.
+
+qbu11/wechat-article-spider / WeChat Agent Kit
+https://github.com/qbu11/wechat-article-spider
+Official MIT LICENSE and current README/tree retrieved. Installed and verified Kit 0.2.1 pin: 2f0f968936a75189229a6da19b5b1bc64a880435. Its upstream software license does not authorize the content separately.
+Existing adapter wi_wechat_agent_kit.py is reused. Online Sogou search remains prohibited by its observed robots Disallow: /. Direct mp.weixin.qq.com remains AUTH_REQUIRED. No robots workaround or alternative bypass was used. Actual local-only queries for all five accounts succeeded with empty results and zero external requests. There is no enabled authorized RSS/API source to sync. No new install is needed.
+
+Code and persistent state
+wi_source_trials.py: bounded opt-in Qovia/Jason cache adapters; one request per method, no automatic retry, origin restrictions, no redirects/proxies/cookies, redacted error receipts, response evidence hashes, per-provider PG advisory admission lock, shared public_body_lock for bodies.
+Runtime state: D:/YanXu/investment-agent/wechat-intelligence/runtime/provider-trials/{qovia,jason_cache}.json. It keeps Beijing-day request counters, conservative USD reservations, real actual_charged_usd where returned, durable state and receipt IDs, cursor/since/seen IDs and pending URLs. Evidence responses/receipts are in provider-trials/<provider>/. These are transport checkpoints, not a replacement article database.
+AUTH_REQUIRED never auto-resumes. QUOTA_EXHAUSTED caused by a local daily budget resets only at Beijing midnight; upstream balance failures do not. RATE_LIMITED resumes only after an explicit Retry-After deadline; absent deadline stays paused. PAGINATION_GAP, server/protocol failures remain paused for operator investigation. Do not delete the state to reset counters. Failed source authorization must be resolved and one explicit authorized review recorded before lifting a hold; this module supplies no blanket resume control.
+Fallback article-first fix: valid observed URLs with missing/conflicting identity enter article_leads with UNVERIFIED attribution and NULL account_id; actual provider batch and identity evidence go to append-only article_provider_observations. No fake search observation is created. Stable matching articles retain the directory route. Existing verified ownership is preserved. Metadata-only imports never persist embedded body or enqueue body/network tasks. New-provider body reads remain PARTIAL_CONTENT and never automatically become original WeChat verified fulltext.
+Schema migration 033_provider_article_leads.sql must be applied by the main deployment before using provider ingestion. It only permits NULL search-observation IDs for non-search leads and creates provider observation records/indexes/immutability triggers. Historical search rows and FKs remain unchanged. Root owns production migration. The entry point enqueues existing local research_index jobs idempotently; it does not start workers.
+
+Startup (PowerShell, from D:/YanXu/investment-agent/wechat-intelligence)
+$env:PYTHONPATH='D:/YanXu/investment-agent/.local-deps'
+& 'D:/Program Files/python/python.exe' -X utf8 -B wi_source_trials.py qovia preflight
+& 'D:/Program Files/python/python.exe' -X utf8 -B wi_source_trials.py jason_cache preflight
+The provider-trials.env.example lists all required settings, initially disabled/zero. Configure existing authorized credentials in the local protected environment; do not paste tokens into a command or report. Nothing requires WeRead cookies.
+Only after lawful access/rights and existing spending budgets are confirmed:
+& 'D:/Program Files/python/python.exe' -X utf8 -B wi_source_trials.py qovia account-search --value '量子位'
+Read the actual returned response_path to select a provider mp_id; display name alone does not verify identity.
+& 'D:/Program Files/python/python.exe' -X utf8 -B wi_source_trials.py qovia articles --value <observed-mp-id> [--cursor <observed-cursor>] [--import-account-id <existing-scope-member-id>]
+& 'D:/Program Files/python/python.exe' -X utf8 -B wi_source_trials.py qovia body --value <actual-original-url> [--import-account-id <existing-scope-member-id>]
+& 'D:/Program Files/python/python.exe' -X utf8 -B wi_source_trials.py jason_cache articles --value <explicitly-mapped-local-fakeid> --since 0
+& 'D:/Program Files/python/python.exe' -X utf8 -B wi_source_trials.py jason_cache body --value <observed-numeric-id> --source-url <same-listed-url> [--import-account-id <existing-scope-member-id>]
+Angle-bracket values above are instructions, not ready-to-run real account IDs. Each command performs at most one data request and persists its receipt. No background scheduler or infinite history traversal is installed. The latest-20/5 comparison must be rerun with actual authorization; it has not succeeded in this environment.
+
+Validation
+19 provider protocol unit tests + 21 fallback unit tests passed with synthetic HTTP transport, no live provider calls.
+5 real isolated-PostgreSQL tests passed, including append-only triggers, identity conflict preservation, no fabricated searches, permission denial, idempotence, and source-hash/provenance-aware research indexing. Isolated schema wi_test_c4e12f9fbdfc4c499198085ad1572f93 retained; no production records were used as fixtures.
+All evidence is on D. The large GitHub tree's first save was rejected by auto-review before any overwrite; a separate unique JSON-parts directory was preserved, reassembled, parsed and length-checked into a new final file. No evidence was lost or replaced.

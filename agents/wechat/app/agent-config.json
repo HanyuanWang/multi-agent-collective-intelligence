@@ -1,0 +1,7 @@
+{
+  "agent_id": "investment",
+  "port": 18782,
+  "raw_store": "../legacy",
+  "collector": "../core",
+  "stage": "LOCAL_ACCEPTED_WITH_LIMITATIONS"
+}

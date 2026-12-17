@@ -1,0 +1,55 @@
+研序存量处理专项（2026-11-04）
+
+现有项目根目录 D:\YanXu\investment-agent\xiaohongshu-intelligence。
+数据库继续使用现有 xhs_venture schema，数据目录 D:/AIInvestmentResearchOS-runtime/pg-cluster。
+不覆盖 investment-os 产品、历史任务、原始数据和旧报告。源码修改前备份保存在 runtime/verification-specialist。
+
+部署：先按序应用 migrations/018_verification_work.sql、019_candidate_event_materialization.sql、020_disclosure_anchors.sql。
+保留现有环境、依赖、模型授权和本人 Chrome 档案；不复制 Cookie，不配置收费提供商。
+运行 powershell -File Install-Saved-Data-Specialist.ps1 安装专属保活任务。
+现有部署已安装 XHS-Venture-Saved-Data-Specialist，每5分钟检查专属进程是否运行。
+
+verification_worker.py：独立常驻核验，端口18782为单例锁；租约任务可恢复，结论与执行状态分离。
+backlog_fetch_worker.py：端口18783为单例锁；只补已有的具名AI融资/创业笔记正文，不产生新的关键词或账号搜索。
+pipeline_worker.py：保留现有端口18779和正在进行的模型调用；本轮未中断模型请求。
+start-background.ps1：启动两个独立服务，并按既有互斥锁运行至多一次合格传输失败重试。
+模型重试限同笔记最多2次调用，冷却至少10分钟，并遵守每日模型预算；未授权或预算耗尽则不提交请求。
+
+pipeline-policy.json 每轮热加载：
+backlog_fetch_enabled 控制存量补齐；backlog_fetch_daily_limit 当前50；backlog_fetch_interval_seconds 当前30。
+extract_backlog_limit 当前50；new_model_calls_daily_limit 当前96（这是本地请求上限，不是付费额度）。
+verification_work_daily_limit 当前180；verification_worker_interval_seconds 当前15。
+verification_per_tick=0 停用旧的与模型串行的核验逻辑，改用独立服务。
+fetch_test_active=true 使旧通用采集进程停止新增搜索/账号/正文任务；专项服务按持久化笔记ID单独执行已有详情队列。
+qovia_enabled=false，未充值。
+
+访问控制：本人正常登录；遇CAPTCHA/登录或访问限制，原浏览器任务暂停并保留游标。
+已经保存的正文、模型复核与公开来源证据不因该暂停而丢弃或被全局阻塞。
+BODY_MISSING 保留元数据并等待内容变化；独立补齐服务不反复读取同一个失败笔记。
+全文状态仅指合法取得的可见文字，图片未采集；短正文和图片承载的信息缺失不能据标题补事实。
+
+核验限制：本机Bing公开搜索返回与查询无关内容，已在adapter_status中停用。
+awaiting_search_provider 表示未执行、等待可靠免费搜索，不代表核验失败或企业不存在。
+本轮真实连接式/内置联网搜索结果、原始响应与源网页摘录都已保存；Python服务不假装能够调用聊天工具。
+常驻服务继续可靠来源、证据缓存、字段核验、正文和模型队列。新增网站权限、密钥或付费并未获自动授权。
+某些网站HTTPS连接存在本机TLS传输错误；没有关闭TLS、移除代理或绕过403/429、登录或验证。
+
+企业身份、注册认证、融资核心披露和全部字段核实是不同状态。
+历史英文名称纠错的两家企业相关公告为2024年，不增加2025-2026目标期融资数。
+公司名和别名仅在明确的原文及可靠外部来源支持下归并。
+融资发生日不可由报道日期推测，缺失币种、近似金额和年份保留原始精度及待核实状态。
+相同来源锚点及完整确切字段可以复用；宽泛全库正式事件批量改写没有运行。
+今控科技两条固定ID披露已在检查同日融资段落、金额、轮次和四家投资方后单独归并；两个来源及旧事件行保留。
+只读 same_public_disclosure 比较器不会独自修改正式事件。
+
+API：原有 GET http://127.0.0.1:18777/api/pipeline 保持兼容，新增 independent_verification 对象。
+其下 event_work、latest_event_results、company_identity、actual_network_searches、source_reads、recent_errors、recent_results、backlog_fetch_runs 全部从数据库实时计算。
+GET /api/pipeline/candidates?limit=100 保留未核实候选；GET /api/pipeline/fields?note_id=... 返回逐字原文字段位置。
+GET /api/pipeline/notes?status=FULL_TEXT&limit=100 返回已有真实正文；不代表金融事实核验通过。
+没有重新设计前端。原工作台与API继续运行。
+
+运行验证：python -B -m unittest discover -p test_*.py。
+新增数据库测试复制真实既有记录到 PostgreSQL 会话临时表，正式库不写入虚构测试记录。
+报告指针 runtime/specialist-report-latest.json；每次一致性快照位于 runtime/verification-specialist/本轮目录/snapshots/时间戳。
+REPORT.html 包含固定30条事件的查询/证据/字段状态、20家企业检查、20条原笔记样本、624个原任务状态与覆盖边界。
+物理investment_events行数含候选及保留重复行，不是唯一已核实融资笔数。部分核实不等于全部核实。

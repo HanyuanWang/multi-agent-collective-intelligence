@@ -1,0 +1,47 @@
+{
+  "at": "2026-11-10 17:34:36.473860+08:00",
+  "assets": {
+    "images": 8,
+    "notes": 1,
+    "ocr_complete": 8
+  },
+  "categories": [
+    {
+      "category": "C",
+      "n": 8
+    }
+  ],
+  "evidence": {
+    "blocks": 142,
+    "verified": 0
+  },
+  "runs": {
+    "attempts": 9,
+    "succeeded": 9,
+    "cache_hits": 1,
+    "average_seconds": 2.8473333331963255,
+    "model_tokens": 0
+  },
+  "tests": {
+    "http_search": true,
+    "image_order": true,
+    "bbox_traceability": true,
+    "cache_reuse": true,
+    "mcp_initialize_list_call": true
+  },
+  "not_completed": [
+    "new image discovery/fetch adapter",
+    "table structure",
+    "chart labeled values",
+    "diagram edges",
+    "joint entity/fact extraction",
+    "external field verification",
+    "eight-category real acceptance corpus"
+  ],
+  "table_success": 0,
+  "chart_success": 0,
+  "joint_facts": 0,
+  "verified_facts": 0,
+  "provider_cost": 0,
+  "cost_scope": "No paid provider or model calls; electricity and hardware not measured."
+}

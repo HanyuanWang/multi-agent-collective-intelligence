@@ -1,0 +1,169 @@
+/*
+ * 可读性升级层（Reading Comfort Layer）
+ * 目的：把原先 9–11px 的密集后台排版，提升到 13–15px 的正常阅读区间，
+ *       同时把正文颜色从低对比的浅灰蓝，调整到 WCAG AA（≥4.5:1）以上。
+ * 加载顺序：globals.css → workbench.css → readability.css（本文件必须最后）。
+ * 本文件只做「排版与色彩」覆盖，不改布局结构。
+ */
+
+/* ---------- 1. 基础字号与字体 ---------- */
+:root{
+  --rx-bg:#f5f7fa;
+  --rx-text:#243447;
+  --rx-text-body:#4b6079;      /* 正文，白底约 6.1:1 */
+  --rx-text-muted:#5f7288;     /* 次要说明，白底约 5.2:1 */
+  --rx-text-faint:#6d7f93;     /* 极弱信息，白底约 4.6:1 */
+  --rx-heading:#1e3149;
+  --rx-line:#e2e8f0;
+  --rx-line-soft:#edf1f6;
+  --rx-accent:#2b628f;
+  --rx-radius:9px;
+  font-size:15px;
+  color:var(--rx-text);
+  background:var(--rx-bg);
+  font-family:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei",
+              "PingFang SC","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+body{
+  font-size:15px;
+  line-height:1.65;
+  color:var(--rx-text);
+}
+
+/* ---------- 2. 标题层级 ---------- */
+h1{font-size:27px;line-height:1.35;font-weight:600;color:var(--rx-heading);letter-spacing:-.2px}
+h2{font-size:18px;line-height:1.45;font-weight:600;color:var(--rx-heading)}
+h3{font-size:16px;line-height:1.6;font-weight:600;color:var(--rx-heading)}
+h4{font-size:15px;line-height:1.6;font-weight:600;color:var(--rx-heading)}
+.page-heading h1{font-size:27px;margin:8px 0}
+.page-heading p{font-size:14px;line-height:1.7;color:var(--rx-text-body);margin:6px 0}
+.page-heading small{font-size:11.5px;letter-spacing:1.4px;color:var(--rx-text-faint)}
+
+/* ---------- 3. 正文与弱化文字 ---------- */
+p{font-size:14px;line-height:1.75;color:var(--rx-text-body)}
+small{font-size:12.5px;line-height:1.6;color:var(--rx-text-muted)}
+.muted{font-size:13.5px;color:var(--rx-text-muted);line-height:1.7}
+strong,b{font-weight:600}
+
+/* 表格内的次要行（信用代码、判定依据等）不能掉到 9px 以下 */
+td small,th small{font-size:12.5px;line-height:1.55;color:var(--rx-text-muted);margin-top:4px}
+
+/* ---------- 4. 表格：本次重点 ---------- */
+table{font-size:14px}
+th{
+  font-size:13px;
+  font-weight:600;
+  color:#4f6479;              /* 白底约 6.4:1，原来 #9aa9bd 仅 2.6:1 */
+  letter-spacing:.2px;
+  padding:13px 12px;
+  border-bottom:1px solid var(--rx-line);
+  background:#f7f9fc;
+  white-space:nowrap;
+}
+td{
+  font-size:14px;
+  line-height:1.65;
+  color:#3d536c;              /* 白底约 7.4:1，原来 #7187a2 仅 3.4:1 */
+  padding:15px 12px;
+  border-bottom:1px solid var(--rx-line-soft);
+  vertical-align:top;
+}
+td b{font-size:14.5px;font-weight:600;color:#1f334b}
+tbody tr:hover{background:#f7fafd}
+
+/* 企业数据库表（AssetDatabase）单独约束：原规则把行高压到 58px */
+.company-table-scroll th{font-size:13px;padding:12px 14px;color:#4f6479;font-weight:600}
+.company-table-scroll td{font-size:13.5px;height:auto;min-height:64px;padding:14px;line-height:1.6;color:#3d536c}
+.company-table-scroll td a{font-weight:600}
+.company-table-scroll .database-cell{font-size:13.5px;line-height:1.6}
+
+/* 覆盖明细、分类字典等小表 */
+details table th{font-size:12.5px;padding:11px 12px}
+details table td{font-size:13.5px;padding:11px 12px}
+
+/* ---------- 5. 表单、按钮、下拉 ---------- */
+button,.button,input,select,textarea{font-size:13.5px;line-height:1.5}
+button,.button{padding:9px 15px;border-radius:var(--rx-radius);color:#3f5b7a}
+input,select,textarea{padding:9px 12px;border-radius:var(--rx-radius);color:#2b4160}
+label{font-size:13.5px;color:#5a7089;line-height:1.6}
+summary{cursor:pointer;font-size:13.5px;color:#435970;line-height:1.7}
+
+/* ---------- 6. 卡片 / 指标 ---------- */
+.metrics{grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:16px}
+.metrics span{font-size:13px;color:#566c85;font-weight:500}
+.metrics strong{font-size:32px;line-height:1.15;margin:10px 0 6px;color:#1f334b;letter-spacing:-.5px}
+.metrics small{font-size:12.5px;line-height:1.5;color:var(--rx-text-muted)}
+
+.overview-stats span{font-size:13px;color:#566c85}
+.overview-stats strong{font-size:32px;color:#1f334b}
+.overview-stats small{font-size:12.5px;color:var(--rx-text-muted)}
+
+.panel{padding:24px;border:1px solid var(--rx-line);border-radius:12px}
+.badge{font-size:12px;padding:3px 9px;line-height:1.5;border-radius:6px;color:#3d5f85}
+
+/* ---------- 7. 导航与页头 ---------- */
+.workbench-nav .brand{font-size:23px}
+.workbench-nav .brand small{font-size:9.5px;letter-spacing:.8px;color:#7b8b9d}
+.nav-section-label{font-size:11.5px;color:#63788d;letter-spacing:.5px}
+.workbench-nav nav a{font-size:14px;padding:11px 12px;line-height:1.4}
+.workbench-nav .new-task{font-size:13.5px;padding:11px 12px}
+header{font-size:13px;color:#60748a}
+.aside-bottom{font-size:11.5px;line-height:1.85;color:#6d7f93}
+.aside-bottom p{font-size:11.5px;line-height:1.85;color:#6d7f93}
+
+/* ---------- 8. 列表 / 预览行（首页与白名单页） ---------- */
+.preview-head{font-size:12.5px;color:#5e7389}
+.preview-company{font-size:13.5px;color:#41576f;padding:16px 0}
+.preview-company b{font-size:15px;color:#20364d}
+.preview-company small{font-size:12.5px;line-height:1.5;color:var(--rx-text-muted)}
+.funding-preview-row b{font-size:14px}
+.funding-preview-row span{font-size:12.5px;color:#5e7389}
+.funding-preview-row strong{font-size:15px}
+.funding-preview-row small{font-size:12.5px;color:var(--rx-text-muted)}
+.info-card>div>span{font-size:12.5px;color:#60748a}
+.info-card p{font-size:13.5px;line-height:1.75}
+.info-card footer{font-size:12.5px;color:#5e7389}
+.task-short b{font-size:14px}
+.task-short span{font-size:12.5px;color:#5e7389}
+.source p{font-size:13.5px;line-height:1.8}
+.provider-list b{font-size:13px}
+.provider-list p{font-size:12.5px;line-height:1.7}
+.notice{font-size:13px;line-height:1.8}
+.empty{font-size:14px;line-height:1.9;color:#60748a}
+.error{font-size:13.5px;line-height:1.75}
+
+/* 详情页 / 情报面板 */
+.details-grid p{font-size:13.5px;line-height:1.7}
+.details-grid small{font-size:12.5px}
+.event p{font-size:13.5px;line-height:1.7}
+.event a{font-size:13px}
+.evidence{font-size:13px;line-height:1.8}
+.evidence blockquote{font-size:13px;line-height:1.85}
+.intel-eyebrow{font-size:13px;color:#5a7089}
+.intel-summary{font-size:14px;line-height:1.85;color:var(--rx-text-body)}
+.intel-tags span{font-size:13.5px}
+.intel-card p,.intel-item p{font-size:13.5px;line-height:1.8}
+.intel-proof{font-size:13px;color:#5a7089}
+.intel-tabs button{font-size:14px}
+.report-section p{font-size:14px;line-height:1.9}
+pre{font-size:13.5px;line-height:1.8}
+
+/* ---------- 9. 分类字典 / 行业页 ---------- */
+.keyword-tags span{font-size:12.5px;padding:5px 9px}
+.track-options b{font-size:14px}
+.track-options small{font-size:12.5px;color:var(--rx-text-muted)}
+.subsection-title{font-size:15px}
+.subsection-title>span{font-size:12px}
+.industry-summary{font-size:13px;color:#4f6479}
+.industry-summary b{font-size:21px;color:#1f334b}
+.industry-caption{font-size:12.5px;line-height:1.6;color:var(--rx-text-muted)}
+.compact-empty{font-size:13px;line-height:1.75;color:#4f6479}
+.compact-empty p{font-size:13px;line-height:1.75}
+.industry-pagination{font-size:13px}
+
+/* ---------- 10. 表格横向滚动兜底 ---------- */
+/* 字号放大后，列多的大表允许横向滚动，但不允许把文字压成一行几字 */
+.company-table-scroll table{min-width:1180px}

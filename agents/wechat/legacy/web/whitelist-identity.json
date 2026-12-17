@@ -1,0 +1,484 @@
+[
+  {
+    "whitelist_id": "alpha-2becc9c87cf53a08",
+    "name": "Founder Park",
+    "matched_name": "Founder Park",
+    "status": "MATCHED",
+    "enabled": false,
+    "reason": "按用户授权，以Alpha派账号名称与用户订阅名称一致作为匹配依据；不代表认证主体归属已核验。旧新biz冲突记录保留；同名公众号文章可采集，不要求新旧biz相同。",
+    "candidate_names": [
+      "Founder Park"
+    ],
+    "user_target_name": "Founder Park",
+    "ownership_status": "IDENTIFIER_CONFLICT",
+    "evidence_url": "https://www.jintiankansha.com/column/qchAAwcHU8?page=1"
+  },
+  {
+    "whitelist_id": "alpha-87c2166a3c91ffc6",
+    "name": "新智元",
+    "matched_name": "新智元",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "历史已核实标识与Alpha派同名标识一致",
+    "candidate_names": [
+      "新智元"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-8ed19a583f73981b",
+    "name": "量子位",
+    "matched_name": "量子位",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "历史已核实标识与Alpha派同名标识一致",
+    "candidate_names": [
+      "量子位"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-bc176a12f108f6eb",
+    "name": "晚点 LatePost",
+    "matched_name": "晚点LatePost",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "历史已核实标识与Alpha派同名标识一致",
+    "candidate_names": [
+      "晚点LatePost"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-bf2e0de4ab7d390e",
+    "name": "机器之心",
+    "matched_name": "机器之心",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "历史已核实标识与Alpha派同名标识一致",
+    "candidate_names": [
+      "机器之心"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-5b31b1a5624d050b",
+    "name": "红杉中国（HongShan）",
+    "matched_name": "红杉汇",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网明确红杉汇为官方微信公众号；不是将红杉中国名称直接当账号。",
+    "candidate_names": [
+      "红杉汇"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-6dbd7931c002a14e",
+    "name": "源码资本",
+    "matched_name": "源码资本",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网与Alpha公众号同于2026-07-07发布Meshy AI胡渊鸣的AGI倒计时500天演讲；公众号仅增加2026码荟栏目名前缀，候选biz与文章一致。",
+    "candidate_names": [
+      "源码资本"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-80eb63bf30d532a1",
+    "name": "百度风投",
+    "matched_name": "BV百度风投",
+    "status": "NOT_FOUND",
+    "enabled": false,
+    "reason": "2026-11-17复查：Alpha派名称搜索仍未返回账号；尚未读取个人订阅列表。 官网关于BV页面列示微信公众号BV百度风投。本轮Alpha 实际账号查询返回0条，未启用采集。",
+    "candidate_names": [],
+    "user_target_name": "BV百度风投",
+    "ownership_status": "OFFICIAL_CONFIRMED_PROVIDER_UNMATCHED",
+    "evidence_url": "https://www.baidu-venture.com/bv/"
+  },
+  {
+    "whitelist_id": "alpha-a9823db154a2d56e",
+    "name": "真格基金",
+    "matched_name": "真格基金",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网公布真格基金公众号id zhenfund，并公布dream@zhenfund.com，与Alpha账号简介邮件一致。",
+    "candidate_names": [
+      "真格基金"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-bac38ed0d78cabd8",
+    "name": "绿洲资本",
+    "matched_name": "緑洲资本 Vitalbridge",
+    "status": "NOT_FOUND",
+    "enabled": false,
+    "reason": "2026-11-17复查：Alpha派名称搜索仍未返回账号；尚未读取个人订阅列表。 授权转载署名緑洲资本 Vitalbridge，微信号Vitalbridge；不是官方biz绑定证明。本轮Alpha 实际账号查询返回0条，未启用采集。",
+    "candidate_names": [],
+    "user_target_name": "緑洲资本 Vitalbridge",
+    "ownership_status": "ATTRIBUTED_PROVIDER_UNMATCHED",
+    "evidence_url": "https://36kr.com/p/2282684586090889"
+  },
+  {
+    "whitelist_id": "alpha-df0cc85fbfd20816",
+    "name": "锦秋基金",
+    "matched_name": "锦秋集",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "需要原始主体归属证据或标识冲突复核",
+    "candidate_names": []
+  },
+  {
+    "whitelist_id": "alpha-dfeb9038f1686cae",
+    "name": "启明创投",
+    "matched_name": "启明创投",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网2025-01-18声明确认官方公众号启明创投，ID Qiming_Venture。",
+    "candidate_names": [
+      "启明创投"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-ff14b30688586d35",
+    "name": "峰瑞资本",
+    "matched_name": "峰瑞资本",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "机构官网直接发布微信文章入口，与Alpha派同名唯一候选的文章标题对应，文章原文URL的biz与候选一致；仅确认账号归属，不代表文章事实或全文已核验。",
+    "candidate_names": [
+      "峰瑞资本"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-10e7d109985caed7",
+    "name": "智东西",
+    "matched_name": "智东西",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "历史已核实标识与Alpha派同名标识一致",
+    "candidate_names": [
+      "智东西"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-361f6f3229405537",
+    "name": "灵机智变",
+    "matched_name": "灵机智变",
+    "status": "NOT_FOUND",
+    "enabled": false,
+    "reason": "2026-11-17复查：Alpha派名称搜索仍未返回账号；尚未读取个人订阅列表。 Alpha精确名称检索未找到；第三方索引存在同名栏目，不能判定账号不存在，也不能绑定替代同名账号。缺少原文链接和可验证标识。"
+  },
+  {
+    "whitelist_id": "alpha-47c98d37bfc64e93",
+    "name": "数字生命卡兹克",
+    "matched_name": "数字生命卡兹克",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "原白名单本人X主页明确声明公众号数字生命卡兹克，且今日HTML文章标题与Alpha返回同题；候选biz与文章一致。",
+    "candidate_names": [
+      "数字生命卡兹克"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-4a1b09122cb55e1c",
+    "name": "AI科技评论",
+    "matched_name": "AI科技评论",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "历史已核实标识与Alpha派同名标识一致",
+    "candidate_names": [
+      "AI科技评论"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-5a82ad7e90adf8ba",
+    "name": "WaytoAGI",
+    "matched_name": "通往AGI之路",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "WaytoAGI官方about页明确列出微信公众号通往AGI之路；按官方别名找到唯一Alpha候选并通过文章biz复核。",
+    "candidate_names": [
+      "通往AGI之路"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-61f956d75ca19c9a",
+    "name": "投资界",
+    "matched_name": "投资界",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "投资界官网确认清科创业归属及官方公众号入口；国浩律所公开引用明确标注投资界并给出同一biz；Alpha账号简介、文章原链接标识一致，已排除投资界AI。"
+  },
+  {
+    "whitelist_id": "alpha-690c20a7a3b8b384",
+    "name": "极客公园",
+    "matched_name": "极客公园",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "历史已核实标识与Alpha派同名标识一致",
+    "candidate_names": [
+      "极客公园"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-79387586eda3a5ee",
+    "name": "夕小瑶科技说",
+    "matched_name": "夕小瑶科技说",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "历史已核实标识与Alpha派同名标识一致",
+    "candidate_names": [
+      "夕小瑶科技说"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-89b4ac2d7ee4507e",
+    "name": "甲子光年",
+    "matched_name": "甲子光年",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "历史已核实标识与Alpha派同名标识一致",
+    "candidate_names": [
+      "甲子光年"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-8a9f9783a5a3efb1",
+    "name": "Turing Post",
+    "matched_name": null,
+    "status": "NOT_FOUND",
+    "enabled": false,
+    "reason": "2026-11-17复查：Alpha派名称搜索仍未返回账号；尚未读取个人订阅列表。 本轮公开检索未找到可验证的官方微信公众号入口，不能以图灵同名账号代替。本轮Alpha 实际账号查询返回0条，未启用采集。",
+    "candidate_names": [],
+    "ownership_status": "IDENTITY_PENDING",
+    "evidence_url": "https://www.turingpost.com/"
+  },
+  {
+    "whitelist_id": "alpha-9d526760358c1a95",
+    "name": "36氪 AI",
+    "matched_name": "36氪",
+    "status": "MATCHED",
+    "enabled": false,
+    "reason": "按用户授权，以Alpha派账号名称与用户订阅名称一致作为匹配依据；不代表认证主体归属已核验。",
+    "candidate_names": [],
+    "user_target_name": "36氪"
+  },
+  {
+    "whitelist_id": "alpha-b0a0e65b8e2423e1",
+    "name": "歸藏的AI工具箱",
+    "matched_name": "歸藏的AI工具箱",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "原白名单本人X主页明确声明公众号歸藏的AI工具箱，并关联本人guizang.ai；唯一Alpha候选与文章biz一致。",
+    "candidate_names": [
+      "歸藏的AI工具箱"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-e662f850397708f2",
+    "name": "InfoQ AI",
+    "matched_name": "InfoQ",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网公众号矩阵确认InfoQ，ID infoqchina，描述与Alpha候选一致。白名单AI专题映射到实际主体InfoQ，保留专题名，不虚构独立InfoQ AI公众号。",
+    "candidate_names": [
+      "InfoQ"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-044614f5cb72816b",
+    "name": "高榕创投",
+    "matched_name": "高榕创投",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网当前名称高榕创投，4篇官方动态与Alpha候选文章标题对应；官网历史声明名称为高榕资本，保留名称差异，不仅凭更名报道确认。",
+    "candidate_names": [
+      "高榕创投"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-065271956241d2c6",
+    "name": "光速光合",
+    "matched_name": "光合创投 - 光速光合",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网光合创投与原光速光合品牌关联，英捷信融资同题文章对应Alpha候选；候选为光合创投 - 光速光合。",
+    "candidate_names": [
+      "光合创投 - 光速光合"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-296e5c18cc1267ff",
+    "name": "经纬创投",
+    "matched_name": "经纬创投",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "经纬官网联系我们页面正式声明明确官方微信公众号经纬创投；唯一Alpha候选、缓存真实文章账号名和biz均一致。",
+    "candidate_names": [
+      "经纬创投"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-7f951a166512d5d6",
+    "name": "蓝驰创投",
+    "matched_name": "蓝驰创投",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网发布同题基金合伙人大会文章，日期为微信发布次日；唯一Alpha候选与文章biz一致。",
+    "candidate_names": [
+      "蓝驰创投"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-8bd989ec8a558d7e",
+    "name": "北极光创投",
+    "matched_name": null,
+    "status": "NOT_FOUND",
+    "enabled": false,
+    "reason": "2026-11-17复查：Alpha派名称搜索仍未返回账号；尚未读取个人订阅列表。 动点科技授权转载标注公众号北极光创投，微信号NorthernLightVC；历史证据不替代当前biz确认。本轮Alpha 实际账号查询返回0条，未启用采集。",
+    "candidate_names": [],
+    "user_target_name": "北极光创投",
+    "ownership_status": "ATTRIBUTED_PROVIDER_UNMATCHED",
+    "evidence_url": "https://cn.technode.com/post/2017-10-30/northernlightvc/"
+  },
+  {
+    "whitelist_id": "alpha-9199e54dd8156932",
+    "name": "五源资本",
+    "matched_name": "五源资本 5Y Capital",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网免责声明列出官方微信公众号五源资本（the5ycap）；候选五源资本 5Y Capital为中英并列名，简介中品牌表述与官网一致，缓存真实文章biz均与候选一致。",
+    "candidate_names": [
+      "五源资本 5Y Capital"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-b52f9fb7dc32bc88",
+    "name": "奇绩创坛",
+    "matched_name": "奇绩创坛",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "奇绩官网中文郑重声明明确官方微信公众号奇绩创坛（ID：founders-first）；唯一Alpha候选及缓存真实文章账号名、biz一致。",
+    "candidate_names": [
+      "奇绩创坛"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-bcba2817f0a484c9",
+    "name": "金沙江创投 GSR Ventures",
+    "matched_name": "金沙江创投",
+    "status": "NOT_FOUND",
+    "enabled": false,
+    "reason": "2026-11-17复查：Alpha派名称搜索仍未返回账号；尚未读取个人订阅列表。 授权转载标注公众号金沙江创投，微信号GSR-Ventures；不是当前biz绑定证明。本轮Alpha 实际账号查询返回0条，未启用采集。",
+    "candidate_names": [],
+    "user_target_name": "金沙江创投",
+    "ownership_status": "ATTRIBUTED_PROVIDER_UNMATCHED",
+    "evidence_url": "https://36kr.com/p/1721554124801"
+  },
+  {
+    "whitelist_id": "alpha-d36022ff1cb9f6bf",
+    "name": "创新工场",
+    "matched_name": null,
+    "status": "NOT_FOUND",
+    "enabled": false,
+    "reason": "2026-11-17复查：Alpha派名称搜索仍未返回账号；尚未读取个人订阅列表。 已保存用户指定原文链接；尚未取得足以绑定Alpha候选的页面标识，保持暂停。",
+    "candidate_names": [],
+    "user_target_name": "创新工场",
+    "ownership_status": "IDENTITY_PENDING",
+    "evidence_url": "https://www.chuangxin.com/"
+  },
+  {
+    "whitelist_id": "alpha-e60b9256fc9d5fc3",
+    "name": "顺为资本",
+    "matched_name": "顺为资本",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "官网声明列明官方公众号顺为资本，ID shunweicapital。",
+    "candidate_names": [
+      "顺为资本"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-f7b9071b76fb24cb",
+    "name": "线性资本",
+    "matched_name": "线性资本",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "机构官网直接发布微信文章入口，与Alpha派同名唯一候选的文章标题对应，文章原文URL的biz与候选一致；仅确认账号归属，不代表文章事实或全文已核验。",
+    "candidate_names": [
+      "线性资本"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-75af2124f0b45bc5",
+    "name": "腾讯研究所",
+    "matched_name": "腾讯研究院",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "用户指定别名腾讯研究院。官方研究报告列示研究院公众号及cyberlawrc；腾讯云作者页面与其被索引的外链objectId=1034300对应biz MjM5OTE0ODA2MQ==；与Alpha候选及本轮文章标识一致。保留腾讯研究所为用户原始名称。",
+    "candidate_names": [],
+    "evidence_urls": [
+      "https://static.aminer.cn/misc/pdf/airc.pdf",
+      "https://cloud.tencent.com/developer/article/1034300",
+      "https://cloud.tencent.com/developer/user/1003142/articles"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-2cd4fac5e97cf74e",
+    "name": "阿里技术",
+    "matched_name": "阿里技术",
+    "status": "MATCHED",
+    "enabled": false,
+    "reason": "按用户授权，以Alpha派账号名称与用户订阅名称一致作为匹配依据；不代表认证主体归属已核验。",
+    "candidate_names": [
+      "阿里技术"
+    ],
+    "evidence_urls": [
+      "https://developer.aliyun.com/article/713951",
+      "https://openi.cn/sites/161425.html",
+      "https://www.infoq.cn/article/C6H0S1pRKhlATBT7ocy2"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-25f86381b889877b",
+    "name": "PaperWeekly",
+    "matched_name": "PaperWeekly",
+    "status": "MATCHED",
+    "enabled": false,
+    "reason": "按用户授权，以Alpha派账号名称与用户订阅名称一致作为匹配依据；不代表认证主体归属已核验。",
+    "candidate_names": [
+      "PaperWeekly"
+    ],
+    "evidence_urls": [
+      "https://www.sohu.com/a/370542978_500659",
+      "https://www.preqin.com/data/profile/asset/paperweekly/251559",
+      "https://paperweek.ly/"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-a7c898ace50ad1d6",
+    "name": "AI蓝媒汇",
+    "matched_name": "AI蓝媒汇",
+    "status": "MATCHED",
+    "enabled": false,
+    "reason": "按用户授权，以Alpha派账号名称与用户订阅名称一致作为匹配依据；不代表认证主体归属已核验。",
+    "candidate_names": [
+      "AI蓝媒汇"
+    ],
+    "evidence_urls": [
+      "https://www.tmtpost.com/user/2547332",
+      "https://www.aitop100.cn/infomation/details/18418.html"
+    ]
+  },
+  {
+    "whitelist_id": "alpha-627a83b09cfafbbb",
+    "name": "智猩猩AI",
+    "matched_name": "智猩猩AI",
+    "status": "MATCHED",
+    "enabled": true,
+    "reason": "智猩猩官网文章明确署名智猩猩AI并给出微信原文入口；52NLP独立引用明确标注智猩猩AI及biz MjM5ODExNDA2MA==；Alpha账号与本轮文章标识一致。",
+    "candidate_names": [
+      "智猩猩AI"
+    ],
+    "evidence_urls": [
+      "https://aiorang.com/article/k0mOhn4.html",
+      "https://www.52nlp.cn/ainlp-23bc9e04b153b3d74302"
+    ]
+  }
+]

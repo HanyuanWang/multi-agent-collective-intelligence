@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>科研技术 Agent · 研究工作台</title>
+  <link rel="stylesheet" href="/static/style.css?v=search-20261105">
+  <script src="/static/app.js?v=nav-clean-20261119b" defer></script>
+  <script src="/static/topic-search.js?v=topic-search-20261108" defer></script>
+  <script src="/static/preanalysis.js?v=impact-preanalysis-20261106-v3" defer></script>
+<script src="/static/navigation-clean.js?v=20261119c" defer></script><script src="/static/weekly-scholars.js?v=20261130-count" defer></script></head>
+<body class="access-pending">
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#workbench" aria-label="科研技术 Agent 首页"><span class="brand-mark" aria-hidden="true">R<span>·</span></span><span>科研技术 Agent<small>Research intelligence</small></span></a>
+      <div class="nav-label">研究空间</div>
+      
+      <nav class="navigation" aria-label="主导航"><a class="nav-item active" data-view="workbench" href="#workbench">研究工作台</a><a class="nav-item" data-view="library" href="#library">科研技术库</a><a class="nav-item" href="/authors?ui=20261119c">科研作者与团队</a><a class="nav-item" href="/research-startups?ui=20261119c">科研创业公司库</a><a class="nav-item" href="/static/model-settings.html">AI 模型设置</a></nav>
+      <div class="sidebar-note"><span class="eyebrow">独立研究服务</span><p>原始论文、研究发布与实现代码。每项结论保留版本和证据位置。</p><span class="local-address">本机 · 127.0.0.1:18790</span></div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"><div class="breadcrumb">科研技术情报 <span>/</span> <span id="breadcrumb-current">研究工作台</span></div><div class="connection"><span id="connection-dot" class="status-dot"></span><span id="connection-text">连接服务中</span><button id="refresh-all" class="icon-button" type="button" aria-label="刷新当前页面">↻</button><form id="shared-logout" class="shared-logout hidden" method="post" action="/logout"><button class="text-button" type="submit">退出共享</button></form></div></header>
+      <main id="main-content">
+        <div id="global-message" class="notice hidden" role="status"></div>
+        <section id="view-workbench" class="view" aria-labelledby="workbench-title">
+          <div class="page-heading"><div><div class="eyebrow">RESEARCH WORKSPACE</div><h1 id="workbench-title">从研究问题，到原始证据</h1><p>检索论文与开源实现，保留方法、结果条件和待核验的缺口。</p></div><span class="label-chip">只读获取 · 不运行第三方代码</span></div>
+          <div id="overview-stats" class="stat-grid" aria-label="研究数据统计"></div>
+          <p id="summary-status" class="small muted" role="status" aria-live="polite"></p>
+          <section id="history-coverage" class="panel history-panel" aria-label="近两年历史覆盖台账"></section>
+          <div class="work-grid">
+            <section class="panel research-panel" aria-labelledby="new-job-title">
+              <div class="panel-heading"><h2 id="new-job-title">按需读取与补充资料</h2><span class="small muted">不替代系统历史索引</span></div>
+              <form id="job-form">
+                <div class="field"><label for="job-provider">研究入口</label><select id="job-provider" name="provider"><option value="arxiv">arXiv · 论文检索</option><option value="github">GitHub · 代码与项目</option><option value="official">官方研究网页 · 定向读取</option></select></div>
+                <div id="query-field" class="field"><label for="job-query">研究主题或检索式</label><input id="job-query" name="query" type="text" maxlength="1000" placeholder="输入技术问题、作者或主题关键词" autocomplete="off"><p class="field-help" id="query-help">使用上游支持的检索式；结果按任务预算分批处理。</p></div>
+                <div id="url-field" class="field hidden"><label for="job-url">公开研究页面 URL</label><input id="job-url" name="url" type="url" maxlength="2000" placeholder="https://机构官网/研究页面"><p class="field-help">仅读取公开页面；链接候选与实际取得的正文分开记录。</p></div>
+                <div class="form-row"><div class="field"><label for="job-mode">任务方式</label><select id="job-mode" name="mode"><option value="on_demand">按需研究</option><option value="backfill">区间检索（非系统回填）</option><option value="continuous">持续检查</option></select></div><div class="field"><label for="job-items">本批条目预算</label><input id="job-items" type="number" min="1" max="100" value="5" required></div><div class="field"><label for="job-seconds">本批时间预算 / 秒</label><input id="job-seconds" type="number" min="30" max="3600" value="120" required></div></div>
+                <div id="backfill-dates" class="form-row hidden"><div class="field"><label for="job-start-date">历史起始日期</label><input id="job-start-date" type="date"></div><div class="field"><label for="job-end-date">历史结束日期</label><input id="job-end-date" type="date"></div></div>
+                <div id="interval-field" class="field hidden"><label for="job-interval">检查间隔 / 小时</label><input id="job-interval" type="number" min="1" max="720" value="24"><p class="field-help">仅在服务与 worker 实际运行时检查，不代表秒级同步。</p></div>
+                <div id="backfill-note" class="inline-note hidden">历史范围未遍历完时，任务会保留游标。单轮预算用尽不代表历史覆盖完成。</div>
+                <div class="submit-row"><p>先获取可追溯内容，再标记分析与验证范围。</p><button id="submit-job" class="button primary" type="submit">开始研究 <span aria-hidden="true">↗</span></button></div>
+              </form>
+            </section>
+            <section class="panel running-panel" aria-labelledby="running-title"><div class="panel-heading"><h2 id="running-title">运行状态</h2><span class="live-tag">服务实况</span></div><div id="worker-state" class="worker-state"></div><div class="boundary-note"><strong>能力边界</strong><p>原文摘录与章节定位可先入库。深度方法判断、实验数值核验和独立复现分别记录，未知项不填造。</p></div><div id="overview-gaps"></div></section>
+          </div>
+          <section class="panel jobs-panel" aria-labelledby="jobs-title"><div class="panel-heading"><div><h2 id="jobs-title">研究任务</h2><p class="small muted">查看实际阶段、断点、失败原因与运行日志</p></div><span id="job-list-count" class="count-label"></span></div><div id="jobs-list"></div><div id="job-detail" class="hidden"></div></section>
+        </section>
+        <section id="view-library" class="view hidden" aria-labelledby="library-title">
+          <div class="page-heading"><div><div class="eyebrow">RESEARCH LIBRARY</div><h1 id="library-title">科研技术库</h1><p>搜索论文、作者、研究机构或准确标识，筛选日期、分类与实际处理状态。</p></div><span id="library-count" class="label-chip"></span></div>
+          <form id="library-search" class="search-bar"><label for="library-query" class="sr-only">检索科研技术库</label><span aria-hidden="true">⌕</span><input id="library-query" type="search" maxlength="500" placeholder="标题、作者、机构、arXiv ID、DOI 或链接" autocomplete="off" aria-describedby="library-search-help"><button class="button primary" type="submit">检索</button></form>
+          <div class="search-assist"><p id="library-search-help">输入后自动检索；中文输入完成后开始。机构匹配保留来源证据。</p><div class="search-examples" aria-label="检索示例"><button type="button" class="query-example" data-query="GIM AI">GIM AI</button><button type="button" class="query-example" data-query="X-Alpha">X-Alpha</button><button type="button" class="query-example" data-query="具身智能">具身智能</button></div></div>
+          <div class="library-filters">
+            <div class="filter-field"><label for="library-layer">资料层次</label><select id="library-layer"><option value="indexed">L1 · 全部已索引成果</option><option value="acquired">L2 · 已取得的全文与资料</option></select></div>
+            <div class="filter-field"><label for="library-field">检索字段</label><select id="library-field" data-index-filter><option value="all">全部字段 · 识别研究主题</option><option value="topic">主题与语义相关</option><option value="title">标题 / 历史标题</option><option value="author">作者</option><option value="identifier">arXiv / DOI / 链接</option></select></div>
+            <div class="filter-field"><label for="library-kind">成果类型</label><select id="library-kind" data-index-filter><option value="research">论文与研究预览</option><option value="paper">论文</option><option value="research_output">研究成果 / 预览</option><option value="">全部类型</option><option value="repository">代码仓库</option><option value="official_page">官方研究页面</option><option value="model_or_dataset">模型或数据集</option></select></div>
+            <div class="filter-field"><label for="library-stage">处理状态</label><select id="library-stage" data-index-filter><option value="all">全部处理状态</option><option value="metadata">仅元数据</option><option value="fulltext">已取得全文</option><option value="analyzed">技术分析已完成</option><option value="code">已核实代码关联</option></select></div>
+            <div class="filter-field"><label for="library-sort">结果排序</label><select id="library-sort" data-index-filter><option value="relevance">相关性优先</option><option value="newest">研究日期 · 从新到旧</option><option value="oldest">研究日期 · 从旧到新</option><option value="updated">最近发现 / 更新</option><option value="citations">引用次数 · 未知项置后</option></select></div>
+            <div class="filter-field"><label for="library-category">arXiv 分类</label><input id="library-category" type="search" list="arxiv-category-options" maxlength="32" placeholder="全部分类，如 cs.AI" data-index-filter><datalist id="arxiv-category-options"><option value="cs.AI"><option value="cs.LG"><option value="cs.CL"><option value="cs.CV"><option value="cs.RO"><option value="cs.MA"><option value="cs.IR"><option value="stat.ML"></datalist></div>
+          </div>
+          <div id="topic-controls" class="library-filters topic-controls">
+            <div class="filter-field"><label for="library-topic">研究主题</label><select id="library-topic"><option value="">按搜索词识别</option></select></div>
+            <div class="filter-field"><label for="library-subtopic">子方向</label><select id="library-subtopic"><option value="">全部子方向</option></select></div>
+            <div class="filter-field"><label for="library-year">发表年份</label><input id="library-year" type="number" min="1900" max="2100" placeholder="不限年份"></div>
+            <div class="filter-field"><label for="library-min-citations">最低引用次数</label><input id="library-min-citations" type="number" min="0" step="1" placeholder="不限 · 未知单列"></div>
+          </div>
+          <p id="topic-mode-note" class="small muted"></p>
+          <div class="library-datebar">
+            <div class="filter-field"><label for="library-scope">时间范围</label><select id="library-scope" data-index-filter><option value="all">全部日期 · 包含最新新增成果</option><option value="target">目标期 · 2024-11-03—2026-11-02</option><option value="custom">自定义日期范围</option></select></div>
+            <div id="library-custom-dates" class="date-inputs hidden"><div class="filter-field"><label for="library-start-date">起始日期</label><input id="library-start-date" type="date" data-index-filter></div><div class="filter-field"><label for="library-end-date">结束日期</label><input id="library-end-date" type="date" data-index-filter></div></div>
+            <label class="filter-check"><input id="library-unknown-dates" type="checkbox" data-index-filter>同时显示日期未知 / 待核对项</label>
+          </div>
+          <div class="library-actions"><button id="library-reset" class="text-button" type="button">重置搜索与筛选</button><button id="preanalysis-open" class="button secondary" type="button" hidden style="display:none">本批初步分析</button><button id="library-copy-link" class="button secondary" type="button">复制当前检索链接 ↗</button><span id="library-share-note" class="small muted"></span></div>
+          <div class="topic-actions"><button id="topic-latest" class="button secondary" type="button">查最新公开资料 ↗</button><span class="small muted">按需查询公开元数据；不下载全文，不调用生成模型。</span></div>
+          <div id="topic-discovery" class="topic-discovery hidden" role="status" aria-live="polite"></div>
+          <div id="library-context" class="library-context"></div>
+          <div id="library-status" class="library-status" role="status" aria-live="polite"></div>
+          <div id="artifact-list" class="artifact-list" aria-busy="false"></div>
+          <div id="library-pagination" class="library-pagination hidden"><button id="library-previous" class="button secondary" type="button">上一页</button><span id="library-page-state" class="small muted"></span><button id="library-next" class="button secondary" type="button">下一页</button><label for="library-page-size" class="sr-only">每页条目数</label><select id="library-page-size" data-index-filter><option value="20">每页 20 项</option><option value="50" selected>每页 50 项</option><option value="100">每页 100 项</option></select><form id="library-jump" class="page-jump"><label for="library-page-number" class="sr-only">页码</label><input id="library-page-number" type="number" min="1" value="1" aria-label="页码"><button class="button secondary" type="submit">跳转</button></form></div>
+        </section>
+        
+        <footer class="page-footer"><span>科研技术 Agent · 独立数据与任务</span><span id="data-as-of">等待实际数据</span></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="artifact-dialog" aria-labelledby="artifact-dialog-title"><div class="dialog-header"><span class="eyebrow">RESEARCH RECORD</span><button class="icon-button" id="close-artifact" type="button" aria-label="关闭研究详情">×</button></div><div id="artifact-detail"></div></dialog>
+</body>
+</html>
+

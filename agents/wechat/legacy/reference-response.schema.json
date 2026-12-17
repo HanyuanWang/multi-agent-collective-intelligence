@@ -1,0 +1,1007 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "YanXu WeChat Reference Search Response",
+  "type": "object",
+  "required": [
+    "request_id",
+    "query",
+    "resolved_topics",
+    "total_results",
+    "results",
+    "coverage_notes",
+    "retrieved_at"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "query": {
+      "type": "string"
+    },
+    "resolved_topics": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "total_results": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "results": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "coverage_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retrieved_at": {
+      "type": "string"
+    },
+    "usage": {
+      "type": "object",
+      "properties": {
+        "llm_calls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "llm_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cache_hit": {
+          "type": "boolean"
+        },
+        "external_searches": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "freshness_jobs": {
+      "type": "array"
+    }
+  },
+  "$defs": {
+    "reference": {
+      "type": "object",
+      "required": [
+        "article_id",
+        "title",
+        "publisher",
+        "author",
+        "published_at",
+        "original_url",
+        "discovery_url",
+        "article_type",
+        "topics",
+        "relevance_score",
+        "authority_tier",
+        "evidence_level",
+        "key_findings",
+        "evidence_items",
+        "verification_status",
+        "collected_at"
+      ],
+      "properties": {
+        "article_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "original_url": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^https?://mp\\.weixin\\.qq\\.com/s([/?]|$)"
+            }
+          ]
+        },
+        "discovery_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "article_type": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 160
+              },
+              "provisional": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "topics": {
+          "type": "array"
+        },
+        "relevance_score": {
+          "type": "number"
+        },
+        "authority_tier": {
+          "type": "string"
+        },
+        "evidence_level": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "key_findings": {
+          "type": "array"
+        },
+        "evidence_items": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "verification_status": {
+          "type": "string"
+        },
+        "collected_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "article_id",
+        "article_version",
+        "evidence_excerpt",
+        "evidence_location",
+        "source_url",
+        "verification_status"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "article_id": {
+          "type": "string"
+        },
+        "article_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "evidence_excerpt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "evidence_location": {
+          "type": "object"
+        },
+        "source_url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "verification_status": {
+          "type": "string"
+        },
+        "field_reviews": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/fieldReview"
+          },
+          "description": "Latest admissible field review per review key; may be empty. Optional for backward compatibility."
+        },
+        "field_review_scope": {
+          "const": "FIELD_ONLY"
+        },
+        "field_reviews_verify_composite": {
+          "const": false
+        },
+        "has_field_conflicts": {
+          "type": "boolean",
+          "description": "True when returned field_reviews contains a CONFLICT; does not change the parent verification_status."
+        }
+      }
+    },
+    "fieldReviewLocation": {
+      "type": "object",
+      "description": "Only positional and hash fields; legacy source text and local paths are excluded.",
+      "properties": {
+        "paragraph_id": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "paragraph_index": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "character_start": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "character_end": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "start": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "end": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "page": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "page_number": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "line": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "line_number": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "section": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "table": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "row": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "column": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "quote_sha256": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "paragraph_sha256": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "source_sha256": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "article_version": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        },
+        "article_content_hash": {
+          "type": [
+            "string",
+            "number",
+            "boolean"
+          ],
+          "maxLength": 240
+        }
+      },
+      "additionalProperties": false
+    },
+    "fieldReviewValue4": {
+      "type": "null"
+    },
+    "fieldReviewValue3": {
+      "description": "Whitelisted, bounded field value; null also represents an unknown or unavailable value.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 400
+        },
+        {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/fieldReviewValue4"
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "amount": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "unit": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "currency": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "comparison": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "operator": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "scope": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "period": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "year": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "metric": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "round": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "start": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "end": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "lower": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "upper": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "is_estimate": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "method": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "minimum": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "maximum": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "benchmark": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "policy": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "protocol": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "model": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "date": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "trial": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "primary_endpoint": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "result": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "announcement_date": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            },
+            "rounds": {
+              "$ref": "#/$defs/fieldReviewValue4"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "fieldReviewValue2": {
+      "description": "Whitelisted, bounded field value; null also represents an unknown or unavailable value.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 400
+        },
+        {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/fieldReviewValue3"
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "amount": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "unit": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "currency": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "comparison": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "operator": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "scope": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "period": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "year": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "metric": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "round": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "start": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "end": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "lower": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "upper": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "is_estimate": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "method": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "minimum": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "maximum": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "benchmark": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "policy": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "protocol": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "model": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "date": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "trial": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "primary_endpoint": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "result": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "announcement_date": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            },
+            "rounds": {
+              "$ref": "#/$defs/fieldReviewValue3"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "fieldReviewValue1": {
+      "description": "Whitelisted, bounded field value; null also represents an unknown or unavailable value.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 400
+        },
+        {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/fieldReviewValue2"
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "amount": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "unit": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "currency": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "comparison": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "operator": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "scope": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "period": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "year": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "metric": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "round": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "start": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "end": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "lower": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "upper": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "is_estimate": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "method": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "minimum": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "maximum": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "benchmark": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "policy": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "protocol": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "model": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "date": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "trial": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "primary_endpoint": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "result": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "announcement_date": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            },
+            "rounds": {
+              "$ref": "#/$defs/fieldReviewValue2"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "fieldReviewValue": {
+      "description": "Whitelisted, bounded field value; null also represents an unknown or unavailable value.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "maxLength": 400
+        },
+        {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "$ref": "#/$defs/fieldReviewValue1"
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "amount": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "unit": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "currency": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "comparison": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "operator": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "scope": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "period": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "year": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "metric": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "round": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "start": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "end": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "lower": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "upper": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "is_estimate": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "method": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "minimum": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "maximum": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "benchmark": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "policy": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "protocol": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "model": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "date": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "trial": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "primary_endpoint": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "result": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "announcement_date": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            },
+            "rounds": {
+              "$ref": "#/$defs/fieldReviewValue1"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "fieldReviewSource": {
+      "type": "object",
+      "required": [
+        "url",
+        "quote",
+        "location"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "source_type": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "relation": {
+          "enum": [
+            "SUPPORTS",
+            "CONFLICTS",
+            "CONTEXT"
+          ]
+        },
+        "access_status": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "location": {
+          "$ref": "#/$defs/fieldReviewLocation"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fieldReview": {
+      "type": "object",
+      "description": "Local field finding only; does not promote the parent quotation or whole article.",
+      "required": [
+        "review_id",
+        "evidence_id",
+        "field_name",
+        "conclusion",
+        "uncovered_scope",
+        "reviewed_at",
+        "field_scope",
+        "outcome",
+        "original_value",
+        "reviewed_value",
+        "original_evidence",
+        "original_location",
+        "external_sources"
+      ],
+      "properties": {
+        "review_id": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "evidence_id": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "field_name": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "conclusion": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "uncovered_scope": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "reviewed_at": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "field_scope": {
+          "const": "FIELD_ONLY"
+        },
+        "outcome": {
+          "enum": [
+            "UNVERIFIED",
+            "ACCESS_FAILED",
+            "PRIMARY_DISCLOSURE_CONFIRMED",
+            "INDEPENDENTLY_CORROBORATED",
+            "FORECAST_SOURCE_CONFIRMED",
+            "OPINION_ATTRIBUTED",
+            "CONFLICT"
+          ]
+        },
+        "original_value": {
+          "$ref": "#/$defs/fieldReviewValue"
+        },
+        "reviewed_value": {
+          "$ref": "#/$defs/fieldReviewValue"
+        },
+        "original_evidence": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "original_location": {
+          "$ref": "#/$defs/fieldReviewLocation"
+        },
+        "external_sources": {
+          "type": "array",
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/fieldReviewSource"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport"
+        content="width=device-width,user-scalable=no,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0" />
+    <title>同样卖超10亿元，优必选和宇树的财务曲线为何反着来？</title>
+    <meta name="keywords" content="科技服务、产业智库、企业服务" />
+    <meta name="description" content="甲子光年作为中国科技产业智库，为服务决策而生，帮助决策者掌握科技风向，致力于推动中国科技产业化、产业科技化进程。" />
+	<link href="statics/image/x-icon.png" rel="shortcut icon" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="statics/css/reset.css" />
+    <link rel="stylesheet" type="text/css" href="statics/css/common.css" />
+    <link rel="stylesheet" type="text/css" href="statics/css/index_.css" />
+    <script src="statics/js/flexible.js"></script>
+
+</head>
+
+<body class="page-article-info">
+    <!--头部导航菜单-->
+    
+    <div class="header-box bottom-line">
+        <div class="header">
+            <img class="logo" onclick="toPage('./index.html')" src="statics/image/logo.png" alt="">
+            <ul class="tabs-box">
+                <li class="tab-item current">
+                    <span onclick="toPage(&quot;.\/article_list.html?type=1&quot;)" class="exists-child">文章</span>
+                    <ul class="child-list">
+                        <li class="child" onclick="toPage(&quot;.\/article_list.html?type=1&quot;)">甲小姐对话</li>
+                        <li class="child" onclick="toPage(&quot;.\/article_list.html?type=2&quot;)">洞见</li>
+                        <li class="child" onclick="toPage(&quot;.\/article_list.html?type=3&quot;)">破局者</li>
+                        <li class="child" onclick="toPage(&quot;.\/article_list.html?type=4&quot;)">7x24h</li>
+                        <li class="child" onclick="toPage(&quot;.\/article_list.html?type=5&quot;)">甲子视频</li>
+                        <li class="child" onclick="toPage(&quot;.\/article_list.html?type=6&quot;)">不止IPO</li>
+                    </ul>
+                    
+                </li>
+                <li class="tab-item">
+                    <span onclick="toPage(&quot;.\/study_list.html&quot;)" class="exists-child">研究</span>
+                    <ul class="child-list">
+                        <li class="child" onclick="toPage(&quot;.\/study_list.html&quot;)">报告阅览</li>
+                        <li class="child" onclick="toPage(&quot;.\/member_benefits.html&quot;)">会员订阅</li>
+                        <li class="child" onclick="toPage(&quot;.\/study_customization.html&quot;)">定制研究</li>
+                    </ul>
+                    
+                </li>
+                <li class="tab-item">
+                    <span onclick="toPage(&quot;.\/government_service.html&quot;)">政府服务</span>
+                    
+                    
+                </li>
+                <li class="tab-item">
+                    <span onclick="toPage(&quot;.\/activity_list.html&quot;)">活动</span>
+                    
+                    
+                </li>
+                <li class="tab-item">
+                    <span onclick="toPage(&quot;.\/jiazi_rank.html&quot;)">榜单</span>
+                    
+                    
+                </li>
+                <li class="tab-item">
+                    <span onclick="toPage(&quot;.\/aboutus.html&quot;)">关于我们</span>
+                    
+                    <ul class="child-list">
+                        <li class="child" onclick="toPage('./aboutus.html')">关于我们</li>
+                        <li class="child" onclick="toPage('./aboutus.html?tabIdx=1')">大事纪</li>
+                        <li class="child" onclick="toPage('./aboutus.html?tabIdx=2')">荣誉墙</li>
+                        <li class="child" onclick="toPage('./aboutus.html?tabIdx=3')">文化价值观</li>
+                        <li class="child" onclick="toPage('./aboutus.html?tabIdx=4')">招贤纳士</li>
+                        <li class="child" onclick="toPage('./aboutus.html?tabIdx=5')">联系我们</li>
+                        <li class="child" onclick="toPage('./aboutus.html?tabIdx=6')">合作伙伴</li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="option-box">
+                <a href="./search_article.html" class="search-box">搜索</a>
+                <div class="user-box">
+                    <div class="login-import">
+                        <a onclick="showAccountMask('loginBox')" href="javascript:;">登录</a>
+                        <span>|</span>
+                        <a onclick="showAccountMask('registerBox')" href="javascript:;">注册</a>
+                    </div>
+                    
+                </div>
+                <img id="menu-btn" class="menu" src="statics/image/icon-menu.png" alt="">
+            </div>
+        </div>
+        <div class="mobile-nav-box"><ul class="mobile-nav"></ul></div>
+    </div>
+
+    <!-- 账号登录/注册/忘记密码/绑定手机号 -->
+    <div class="account-modal">
+        <div id="loginBox" class="login-center">
+            <form id="loginForm">
+                <div class="login-close">
+                    <img src="statics/image/icon-close.png" alt="">
+                </div>
+                <div class="title">登录甲子光年</div>
+                <div class="check-link">还没有账号？点击 <a onclick="showAccountMask('registerBox')" href="javascript:;">注册</a></div>
+                <div class="option">
+                    <input name="mobile" type="number" placeholder="请输入手机号">
+                </div>
+                <div class="option">
+                    <input name="password" type="password" placeholder="请输入密码">
+                    <span class="look-pwd"></span>
+                </div>
+                <div class="forget">
+                    <a onclick="showAccountMask('forgetBox')" href="javascript:;">忘记密码</a>
+                </div>
+                <div class="login-btn" onclick="login()">登录</div>
+            </form>
+            <div class="other-box">
+                <div class="line"></div>
+                <div class="text">其他登录方式</div>
+            </div>
+            <div class="wechat">
+                <img onclick="bindWx()" src="statics/image/login-wechat.png" alt="">
+            </div>
+            <div class="agreement">登录即表示你已阅读并同意 <br /> 《甲子光年<a href="./agreement_register.html">用户注册协议</a>与<a href="./agreement_privacy.html">隐私政策</a>》</div>
+        </div>
+        <div id="forgetBox" class="login-center">
+            <div class="login-close">
+                <img src="statics/image/icon-close.png" alt="">
+            </div>
+            <div class="title">找回密码</div>
+            <form id="forgetForm">
+                <div class="option">
+                    <input name="mobile" type="mobile" placeholder="请输入手机号">
+                </div>
+                <div class="option">
+                    <input name="code" type="number" placeholder="请输入验证码">
+                    <span class="getcode" onclick="getCode('forgetForm', event)">获取验证码</span>
+                </div>
+                <div class="option">
+                    <input name="password" type="password" placeholder="请输入新密码">
+                    <span class="look-pwd"></span>
+                </div>
+                <div class="option">
+                    <input name="confirm_password" type="password" placeholder="请确认密码">
+                    <span class="look-pwd"></span>
+                </div>
+            </form>
+            <div class="login-btn" onclick="forgetPwd()">确定</div>
+        </div>
+        <div id="registerBox" class="login-center">
+            <form id="registerForm">
+                <div class="login-close">
+                    <img src="statics/image/icon-close.png" alt="">
+                </div>
+                <div class="title">注册甲子光年</div>
+                <div class="check-link">已有账号，点击 <a  onclick="showAccountMask('loginBox')" href="javascript:;">登录</a></div>
+                <div class="option">
+                    <!-- optional="true" 是否可以选填 -->
+                    <input name="account" type="text" placeholder="请输入昵称">
+                </div>
+                <div class="option">
+                    <input name="mobile" type="number" placeholder="请输入手机号">
+                </div>
+                <div class="option">
+                    <input name="code" type="number" placeholder="请输入验证码">
+                    <span class="getcode" onclick="getCode('registerForm', event)">获取验证码</span>
+                </div>
+                <div class="option">
+                    <input name="password" type="password" placeholder="请输入密码">
+                    <span class="look-pwd"></span>
+                </div>
+                <div class="option">
+                    <input name="name" type="text" placeholder="请输入真实姓名">
+                </div>
+                <div class="option">
+                    <input name="company" type="text" placeholder="请输入公司全称">
+                </div>
+                <div class="option">
+                    <input name="position" type="text" placeholder="请输入职位名称">
+                </div>
+                <div class="option">
+                    <input name="email" type="text" placeholder="请输入邮箱地址">
+                </div>
+                <div class="login-btn" onclick="registerUser()">注册</div>
+            </form>
+            <div class="agreement">注册即表示你已阅读并同意 <br /> 《甲子光年<a href="./agreement_register.html">用户注册协议</a>与<a href="./agreement_privacy.html">隐私政策</a>》</div>
+        </div>
+        <div id="bindPhoneBox" class="login-center">
+            <div class="login-close">
+                <img src="statics/image/icon-close.png" alt="">
+            </div>
+            <div class="title">绑定手机号</div>
+            <form id="bindPhoneForm">
+                <div class="option">
+                    <input name="mobile" type="number" placeholder="请输入手机号">
+                </div>
+                <div class="option">
+                    <input name="code" type="number" placeholder="请输入验证码">
+                    <span class="getcode" onclick="getCode('bindPhoneForm', event)">获取验证码</span>
+                </div>
+                <div class="login-btn" onclick="bindPhone()">确定</div>
+            </form>
+            <div class="agreement">登录即表示你已阅读并同意 <br /> 《甲子光年<a href="./agreement_register.html">用户注册协议</a>与<a href="./agreement_privacy.html">隐私政策</a>》</div>
+        </div>
+        <div id="saveBaseBox" class="login-center">
+            <div class="title">完善资料</div>
+            <form id="saveBaseForm">
+                <div class="option">
+                    <input name="password" type="password" placeholder="请输入密码">
+                    <span class="look-pwd"></span>
+                </div>
+                <div class="option">
+                    <input name="name" type="text" placeholder="请输入真实姓名">
+                </div>
+                <div class="option">
+                    <input name="company" type="text" placeholder="请输入公司全称">
+                </div>
+                <div class="option">
+                    <input name="position" type="text" placeholder="请输入职位名称">
+                </div>
+                <div class="option">
+                    <input name="email" type="text" placeholder="请输入邮箱地址">
+                </div>
+                <div class="login-btn" onclick="saveBase()">确定</div>
+            </form>
+            <div class="agreement">登录即表示你已阅读并同意 <br /> 《甲子光年<a href="./agreement_register.html">用户注册协议</a>与<a href="./agreement_privacy.html">隐私政策</a>》</div>
+        </div>
+        <div id="wechatBox" class="login-center wechat-login">
+            <div class="login-close">
+                <img src="statics/image/icon-close.png" alt="">
+            </div>
+            <div class="title">微信登录</div>
+            <div class="desc">扫描二维码 | 授权登录甲子光年</div>
+            <div class="wechat-code">
+                <img alt="">
+            </div>
+            <div class="desc">
+                <a onclick="showAccountMask('loginBox')" href="javascript:;">账号密码登录</a>
+            </div>
+        </div>
+    </div>
+
+    <section class="content-box">
+       <div class="article-content">
+           <!-- 右侧相关 -->
+            <div class="other-article-box">
+                <div class="other-frame">
+                    <div class="top-line"></div>
+                    <div class="title-box">
+                        <span>推荐文章</span>
+                        <a class="more" href="./article_list.html?type=6">更多</a>
+                    </div>
+                    <div class="list">
+                        <div class="article-item"><a href="./article_info.html?id=1877">同样卖超10亿元，优必选和宇树的财务曲线为何反着来？</a></div>
+                        <div class="article-item"><a href="./article_info.html?id=1876">​梅卡曼德获豪华基石阵容认购：具身智能眼脑手第一股即将挂牌</a></div>
+                    </div>
+                </div>
+                <!--关联报告-->
+                <div class="other-frame report">
+                    <div class="top-line"></div>
+                    <div class="title-box">
+                        <span>推荐报告</span>
+                        <a class="more" href="./study_list.html">更多</a>
+                    </div>
+                    <div class="list">
+                        <a href="./study_info.html?id=185" class="report-item" >
+                            <div class="cover">
+                                <div class="cover-img ani-plus" style="background-image: url(https://jiazi-pc.oss-cn-beijing.aliyuncs.com/images/1793326015850.jpg);"></div>
+                            </div>
+                            <div class="center">
+                                <div class="title max-one">2026 Agent商业化与竞争路径研究报告</div>
+                                <div class="tags font-12" onclick="toPage(&#39;./study_list.html?classifyName2=&#39;+&quot;\u4EBA\u5DE5\u667A\u80FD&quot;+&#39;&amp;classifyName3=&#39;+&quot;Agent&quot;+&#39;&amp;classifyName4=&#39;+&quot;\u4EBA\u5DE5\u667A\u80FD&quot;); return false;">人工智能 · Agent · 人工智能</div>
+                                <div class="time font-12">2026-10-30</div>
+                            </div>
+                        </a><a href="./study_info.html?id=184" class="report-item" >
+                            <div class="cover">
+                                <div class="cover-img ani-plus" style="background-image: url(https://jiazi-pc.oss-cn-beijing.aliyuncs.com/images/1793072054563.PNG);"></div>
+                            </div>
+                            <div class="center">
+                                <div class="title max-one">2026科技企业服务需求调研报告</div>
+                                <div class="tags font-12" onclick="toPage(&#39;./study_list.html?classifyName2=&#39;+&quot;\u79D1\u6280\u4EA7\u4E1A&quot;+&#39;&amp;classifyName3=&#39;+&quot;\u5546\u4E1A\u5316&quot;+&#39;&amp;classifyName4=&#39;+&quot;\u79D1\u6280\u4EA7\u4E1A&quot;); return false;">科技产业 · 商业化 · 科技产业</div>
+                                <div class="time font-12">2026-10-28</div>
+                            </div>
+                        </a><a href="./study_info.html?id=183" class="report-item" >
+                            <div class="cover">
+                                <div class="cover-img ani-plus" style="background-image: url(https://jiazi-pc.oss-cn-beijing.aliyuncs.com/images/1792661397320.png);"></div>
+                            </div>
+                            <div class="center">
+                                <div class="title max-one">企业智能体原生网络白皮书</div>
+                                <div class="tags font-12" onclick="toPage(&#39;./study_list.html?classifyName2=&#39;+&quot;\u4EBA\u5DE5\u667A\u80FD&quot;+&#39;&amp;classifyName3=&#39;+&quot;\u901A\u4FE1\u7F51\u7EDC&quot;+&#39;&amp;classifyName4=&#39;+&quot;\u4EBA\u5DE5\u667A\u80FD&quot;); return false;">人工智能 · 通信网络 · 人工智能</div>
+                                <div class="time font-12">2026-10-24</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <!--右下角Banner广告-->
+                
+            </div>
+            <!--文章头部-->
+            <div class="article-header">
+                <div class="title">同样卖超10亿元，优必选和宇树的财务曲线为何反着来？</div>
+                <div class="author-header">
+                    <img  class="author logo" value="20"  src="https://jiazi-pc.oss-cn-beijing.aliyuncs.com/images/1624586918388" alt="">
+                    <span class="author name" value="20">作者：甲子光年</span>
+                    
+                    
+                    <span class="time">2026-08-30</span>
+                </div>
+            </div>
+           <!--视频弹出层-->
+           <div class="pop-video" style="display: none;">
+               <div class="pop-vide-content">
+                   <div class="close">
+                       <img  src="statics/image/modal-close.png"/>
+                   </div>
+               </div>
+           </div>
+            <!--文章详情-->
+            <div class="article-detail">
+                
+                <div class="article-message"><p></p><p><article><p><img src="https://p11-sign.toutiaoimg.com/tos-cn-i-6w9my0ksvp/ccf6cb4c48ee478499b2879924b07eac~tplv-tt-shrink:640:0.image?lk3s=06827d14&traceid=20261012100151371AE313AADAF991BA16&x-expires=2147483647&x-signature=ER2GPcBF6XJAjWdJ5p7AlEDt%2FmM%3D" class="syl-page-img" style="margin: 0px auto 8px; padding: 0px; border: 0px; max-width: 100%; display: block; border-radius: 4px; height: auto;"/></p><p class="pgc-img-caption" style="margin-top: 20px; padding: 0px; border: 0px; margin-bottom: 0px !important;"><br/></p><blockquote style="margin: 20px 0px; padding: 0px 0px 0px 16px; border: 0px; quotes: none; position: relative; color: rgb(112, 112, 112); background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 1em; line-height: 1.64;"><p style="padding: 0px; border: 0px; margin-top: 0px !important; margin-bottom: 0px !important;">机器人卖到十亿元以后，利润表里的差别比收入本身更有意思。</p></blockquote><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px;">作者｜周悦</p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px;">编辑｜王博</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">8月28日收盘，近期登陆科创板的宇树科技（688836.SH）股价报收585元，总市值达到2366亿元；同一天，优必选（9880.HK）收报83.5港元，总市值420亿港元，约360亿元。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;"><span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">分别被称为A股和港股“人形机器人第一股”的两家公司，市值相差超过6倍，半年收入却站到了同一个量级——10亿元。</span></p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">8月28日晚，优必选交出2026年中期成绩单，上半年营收12.69亿元，同比增长104.2%，这是优必选上市后首次半年营收超过10亿元。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">十天前，宇树在上市公告书里披露了半年数据，上半年营收为11.52亿元，同比增长48.54%。<span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">两家公司半年收入仅相差1.17亿元。</span></p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">翻到利润表，差距迅速拉开。优必选上半年营业亏损2.79亿元，期内净亏损3.39亿元；而宇树营业利润为3.02亿元，归母净利润2.74亿元。仅营业利润一项，相差5.81亿元。</p><p><img src="https://p11-sign.toutiaoimg.com/tos-cn-i-6w9my0ksvp/5b7b48dcaee246589b83e0e5d8e787e2~tplv-tt-shrink:640:0.image?lk3s=06827d14&traceid=20261012100151371AE313AADAF991BA16&x-expires=2147483647&x-signature=e%2F6xfJZLNww844mcR9HgPREyuhA%3D" class="syl-page-img" style="margin: 0px auto 8px; padding: 0px; border: 0px; max-width: 100%; display: block; border-radius: 4px; height: auto;"/></p><p class="pgc-img-caption" style="margin-top: 0px; margin-bottom: 0px; padding: 0px; border: 0px; position: relative; text-align: center; font-size: 14px; line-height: 20px; color: rgb(153, 153, 153);">同样卖到12亿元，利润走向却不同，「甲子光年」制图</p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;"><span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">更细看三项核心指标，两家公司的变化方向恰好相反。</span>过去一年，优必选毛利率上升，研发费用率和销售费用率双降；宇树的毛利率回落，研发费用率和销售费用率却都上升。</p><p><img src="https://p11-sign.toutiaoimg.com/tos-cn-i-6w9my0ksvp/78318bc434d94d4ca77eca93dde05455~tplv-tt-shrink:640:0.image?lk3s=06827d14&traceid=20261012100151371AE313AADAF991BA16&x-expires=2147483647&x-signature=lkyzqPknid9xwQ0uFWOCPAi%2BTg8%3D" class="syl-page-img" style="margin: 0px auto 8px; padding: 0px; border: 0px; max-width: 100%; display: block; border-radius: 4px; height: auto;"/></p><p class="pgc-img-caption" style="margin-top: 0px; margin-bottom: 0px; padding: 0px; border: 0px; position: relative; text-align: center; font-size: 14px; line-height: 20px; color: rgb(153, 153, 153);">与去年同期相比，三项核心指标变化方向相反，「甲子光年」制图</p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">两条曲线背后的动力并不相同。优必选更像是收入扩张带来的规模效应，费用没有少花，但被更快增长的营收摊薄；宇树则更像主动加码，在盈利基础上，把更多资金投向研发、品牌和销售。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">人形机器人走到2026年，头部公司的半年收入开始站上十亿元。收入越接近，拉开差距的反而越藏在利润表下面：<span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">毛利率怎么变，研发和销售投入怎么变，增长最终能留下多少利润？</span></p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><h1 class="pgc-h-forward-slash" style="margin: 20px 0px; padding: 0px; border: 0px; position: relative; width: 659.988px; vertical-align: middle; font-size: 1.056em; line-height: 1.579;">1.优必选开始“摊薄”</h1><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">先看优必选。104.2%的收入增长，不能全部归因于人形机器人。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">今年3月，优必选完成对锋龙电气的收购，4月开始并表。上半年，新增的园林机械、汽车及液压零部件业务贡献1.39亿元收入，占总营收约11%。若简单剔除这部分并表收入，以去年同期总营收为基数计算，优必选其余业务收入同比增幅约82%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">但另一方面，人形机器人本身确实开始从较小的收入基数放量。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">优必选中报披露，全尺寸具身智能人形机器人产品及服务收入从去年同期的3821万元增长至5.90亿元，占总收入比例由6.1%升至46.5%；销量则从去年同期约45台增至921台。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;"><span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">仅这一项业务，就比去年同期增加了约5.52亿元收入。</span></p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">这一结构变化拉高了整体毛利率。优必选上半年整体毛利率由去年同期的35.0%提升至44.7%，提高9.7个百分点。优必选在中报中解释，主要原因是收入结构发生变化，毛利率相对较高的全尺寸具身智能人形机器人产品及服务收入占比提升。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">更值得关注的是费用率。上半年，优必选研发费用为3.03亿元，同比增长38.9%；销售费用为2.38亿元，同比增长6.5%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;"><span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">钱并没有少花，但收入增长得更快。</span>研发费用率从去年同期的35.1%降至23.9%，销售费用率从36.0%降至18.8%；管理费用率也由29.8%降至11.8%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;"><span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">过去压在利润表上的高费用，开始随着收入规模扩大被摊薄。</span>优必选的亏损明显收窄：营业亏损从去年同期的4.39亿元降至2.79亿元，收窄36.4%；净亏损收窄23%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">不过，在交付规模扩大的同时，优必选的营运资金占用也在增加。截至6月末，优必选应收账款净额由去年底的13.02亿元增加至16.80亿元；存货由5.77亿元增加至9.85亿元，半年增长约71%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">此外，客户集中度也在上升，最大单一客户贡献了3.09亿元收入，占总营收的24%。这可能与优必选主要服务工业和B端大客户、项目结算周期较长，有一定相关性。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><h1 class="pgc-h-forward-slash" style="margin: 20px 0px; padding: 0px; border: 0px; position: relative; width: 659.988px; vertical-align: middle; font-size: 1.056em; line-height: 1.579;">2.宇树开始加码</h1><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">如果说优必选上半年的变化是收入增长快于费用，宇树的变化则发生在另一端：研发和销售投入明显增加。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">上半年宇树营收11.52亿元，同比增长48.54%；归母净利润2.74亿元。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">不过，归母净利润并不是观察宇树今年经营变化最合适的数字。去年同期，宇树曾确认了3.49亿元非经常性股份支付费用，主要来自上市前员工持股相关安排，导致当时归母净利润呈现亏损状态。扣除非经常性损益后，今年上半年宇树扣非归母净利润为2.44亿元，同比下降了19.34%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">宇树在上市公告书中的解释是，<span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">主要是研发费用、销售费用等期间费用同比增幅较大。</span></p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;"><span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">「甲子光年」根据公开财务数据计算，今年上半年宇树研发和销售费用合计约3亿元，去年同期约1.01亿元，接近三倍，分开来看，变化更加明显：</span></p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">研发侧，宇树上半年研发费用为1.36亿元，同比增长约152%，研发费用率由去年的6.9%提升至11.8%。新增资金主要用于机器人本体结构、具身智能大模型、运动控制算法及研发团队扩充。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">销售端，宇树上半年销售费用为1.64亿元，同比增长约250%，销售费用率由<span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">去年同期约6.0%提升至14.2%。宇树在上市公告书中解释，这主要源于央视春晚等平台的品牌推广以及销售人员数量增加</span>。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">与此同时，<span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">宇树的毛利率曲线出现了回落</span>。上半年综合毛利率为56.0%，虽然仍明显高于优必选的44.7%，但较去年同期的60.2%下降了约4.2个百分点。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">放长一点看，2023年至2025年，宇树综合毛利率逐年提升，分别为44.75%、57.22%和60.44%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">宇树在IPO审核回复中将此前毛利率提升归因于两方面：一是机器人整机及核心部组件全栈自研、自主装配，以及规模扩大后工艺改进、采购议价和成本优化；二是产品构成不同。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">今年上半年，相比去年同期，毛利率有所回落，研发费用率和销售费用率则同时上升。这也解释了为什么宇树上半年收入增长近五成，扣非净利润却同比下降19.34%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><h1 class="pgc-h-forward-slash" style="margin: 20px 0px; padding: 0px; border: 0px; position: relative; width: 659.988px; vertical-align: middle; font-size: 1.056em; line-height: 1.579;">3.两条方向相反的曲线</h1><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">把两家公司放在一起看，收入规模虽然已经相近，但几项核心经营指标的变化方向恰好相反。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">但绝对值仍然相差很大。宇树毛利率仍比优必选高出11个百分点以上，优必选研发费用率也仍接近宇树的两倍。区别在于，与去年同期相比，优必选的费用率正在下降，而宇树的研发和销售投入则明显增加。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">一年前，宇树毛利率超过60%，研发和销售费用率仅有个位数；优必选毛利率约35%，两项费用率则均超过30%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">到了今年上半年，优必选开始体现规模效应，收入增速跑赢费用增速，两项费用率被显著摊薄；宇树则在保持盈利的前提下，大幅加大了研发和市场推广投入。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;"><span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">资产负债表上，两家公司倒有一个共同变化，存货和应收都在增加。</span></p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">截至6月底，优必选存货为9.85亿元，较去年底增加71%；宇树存货为6.71亿元，较去年底增长约82%。宇树的应收账款也由去年底5873万元增加至1.20亿元；同期优必选应收账款则由13.02亿元增至16.80亿元。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">优必选和宇树的产品结构、客户类型和结算方式差异很大。更值得观察的，是这些库存能否顺利转化为交付和收入，以及应收账款能否及时转化为现金。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">当机器人公司的收入进入十亿元量级，财报里的观察坐标也开始变多。过去讨论机器人，更多比较产品、参数、运动能力和Demo；现在，毛利率、研发费用率、销售费用率、库存和应收，也开始进入视野。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">资本市场给出的价格差距比收入更大。但但A股与港股的估值环境、流动性和投资者结构不同，两者并不能简单按市值倍数比较。宇树又刚刚上市，上市初期无限售流通股仅占总股本约7.44%。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">下一份财报更值得看的，是优必选的费用率能否继续下降，应收和库存能否顺利转成现金；也是宇树在研发和销售投入增加之后，能否守住高毛利与盈利的护城河。</p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;"><span style="margin: 0px; padding: 0px; border: 0px; font-weight: 700;">机器人卖到十亿元以后，利润表里的差别，开始比收入本身更有意思。</span></p><p class="syl-page-br" style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; height: 0px; line-height: 1.75;"><br/></p><p style="margin-top: 20px; margin-bottom: 20px; padding: 0px; border: 0px; line-height: 1.75;">（封面来源：AI生成）</p></article></p><p></p><p><br/></p></div>
+                <!-- <div class="article-from" th:text="${article.contentSource}">文章来源：https://www.lieyunwang.com/archives/475440</div> -->
+                <ul class="article-data-box">
+                    <li>
+                        <img src="statics/image/icon-view.png" alt="">
+                        <div>36799</div>
+                    </li>
+                    <li id="collectBlock">
+                        <img src="statics/image/icon-collect.png" alt="" id="imgCol">
+                        <div class="count">497</div>
+                    </li>
+                    <li class="zanBlock">
+                        <img src="statics/image/icon-zan.png" alt="" id="imgZan">
+                        <div class="count">219</div>
+                    </li>
+                    <li onclick="moveToComment()">
+                        <img src="statics/image/icon-msg.png" alt="">
+                        <div>0</div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="article-comment" id="articleComment">
+                <div class="title">评论</div>
+                <div class="textarea-box">
+                    <textarea name="" id="commentTextarea" cols="30" rows="10" placeholder="谈谈你的看法"></textarea>
+                    <div class="textarea-footer">
+                        <span class="count">0/140</span>
+                        <span class="submit-btn" onclick="submitComment()">提交</span>
+                    </div>
+                </div>
+               <div class="comment-list">
+                   
+               </div>
+           </div>
+       </div>
+    </section>
+
+    <!--底部-->
+    
+    <footer class="home-footer">
+        <div class="footer-content">
+            <a href="./index.html"><img class="footer-logo" src="statics/image/logo2.png" alt=""></a>
+            <ul class="footer-line">
+                <li class="title"><a href="./article_list.html?type=1">文章</a></li>
+                <li><a href="./article_list.html?type=1">甲小姐对话</a></li>
+                <li><a href="./article_list.html?type=2">洞见</a></li>
+                <li><a href="./article_list.html?type=3">破局者</a></li>
+                <li><a href="./article_list.html?type=4">7x24h</a></li>
+                <li><a href="./article_list.html?type=5">甲子视频</a></li>
+                <li><a href="./article_list.html?type=6">不止IPO</a></li>
+                
+            </ul>
+            <ul class="footer-line">
+                <li class="title"><a href="./study_list.html">研究</a></li>
+                <li><a href="./study_list.html">报告阅览</a></li>
+                <li><a href="./member_benefits.html">会员订阅</a></li>
+                <li><a href="./study_customization.html">定制研究</a></li>
+                
+            </ul>
+            <ul class="footer-line">
+                <li class="title"><a href="./government_service.html">政府服务</a></li>
+                
+                
+            </ul>
+            <ul class="footer-line">
+                <li class="title"><a href="./activity_list.html">活动</a></li>
+                
+                
+            </ul>
+            <ul class="footer-line">
+                <li class="title"><a href="./jiazi_rank.html">榜单</a></li>
+                
+                
+            </ul>
+            <ul class="footer-line">
+                <li class="title"><a href="./aboutus.html">关于我们</a></li>
+                
+                
+                    <li><a href="./aboutus.html?tabIdx=1">大事纪</a></li>
+                    <li><a href="./aboutus.html?tabIdx=2">荣誉墙</a></li>
+                    <li><a href="./aboutus.html?tabIdx=3">文化价值观</a></li>
+                    <li><a href="./aboutus.html?tabIdx=4">招贤纳士</a></li>
+                    <li><a href="./aboutus.html?tabIdx=5">联系我们</a></li>
+                    <li><a href="./aboutus.html?tabIdx=6">合作伙伴</a></li>
+                
+            </ul>
+            <ul class="footer-line attention-us">
+                <li class="title">关注我们</li>
+                <li class="qrcode" style="margin-right: 20px;">
+                    <img src="statics/image/qrcode-dyh.png" alt="">
+                    <div>扫码关注甲子光年微信公众号</div>
+                </li>
+                <li class="qrcode">
+                    <img src="statics/image/服务号@3x.png" alt="">
+                    <div>扫码咨询合作事宜</div>
+                </li>
+            </ul>
+            <div class="company-info">
+                <div class="company-line">
+                    <img src="statics/image/icon-phone.png" alt="">
+                    <span>010-85762670</span>
+                </div>
+                <div class="company-line">
+                    <img src="statics/image/icon-emal.png" alt="">
+                    <a href="mailto:public@jazzyear.com">public@jazzyear.com</a>
+                </div>
+                <div class="company-line">
+                    <img src="statics/image/icon-ads2.png" alt="">
+                    <span>北京市朝阳区十里堡甲3号院甲1号楼万科时代中心·十里 三层 3F05</span>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-company">
+            <div>北京甲子光年科技服务有限公司版权所有<a target="_bank" href="https://beian.miit.gov.cn/#/Integrated/index">京ICP备17073735号-1</a></div>
+            <div>增值电信业务经营许可证：京B2-20211517</div>
+            <div style="width:300px;margin:0 auto;">
+                <a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010502047691" style="display:inline-block;text-decoration:none;height:20px;line-height:20px;">
+                    <img src="statics/image/icon-gongan.png" style="float:left;"/>
+                    <p style="float:left;height:20px;line-height:20px;margin: 0px 0px 0px 5px; color:#939393;">京公网安备 11010502047691号</p>
+                </a>
+            </div>
+        </div>
+        <input type="hidden" value="https://www.sinmore.com.cn/">
+        <input type="hidden" value="https://www.buge.vip/">
+        <input type="hidden" value="https://www.sinmore.cn/">
+    </footer>
+
+    <!-- 右侧分享浮层 -->
+    <div class="share-option-box">
+        <div class="item wx">
+            <div class="qrcode"><img src="statics/image/weixin-qecode.png" alt=""></div>
+        </div>
+        <div class="item wb">
+            <div class="qrcode"><img src="statics/image/weibo-qrcode.png" alt=""></div>
+        </div>
+        <a href="./link_us.html">
+            <div class="item msg"></div>
+        </a>
+        <div class="item top" onclick="toPageTop()"></div>
+    </div>
+
+    
+    <script src="https://res.wx.qq.com/open/js/jweixin-1.4.0.js"></script>
+    <script src="statics/js/jquery-3.4.1.min.js"></script>
+    <script src="statics/js/jquery.cookie.min.js"></script>
+    <script src="statics/js/qrcode.min.js"></script>
+    <script src="statics/js/common.js"></script>
+
+    <script>
+        $(document).ready(function(){
+            var height = $('.other-article-box').outerHeight()
+            $('.article-content').css('min-height', height+'px')
+            if(getDeviceType()=='pc'){
+                $('.pc-points').show()
+                $('.pc-points')[0].play()
+                $('.mo-points')[0].pause()
+            }else{
+                $('.mo-points').show();
+                $('.mo-points')[0].play()
+                $('.pc-points')[0].pause()
+            }
+        })
+        // 文章id
+        var article_id = getQueryString('id')
+        function submitComment(){
+            if(!isLogin()) return;
+            var content = $('#commentTextarea').val();
+            if(!content) return Toast('请输入评论内容！')
+            var params = {
+                article_id: article_id,
+                content: content,
+            }
+            ajaxJson('/api/comment-manage-add', params, function(res){
+                Toast('提交成功，审核后将自动显示')
+                $('#commentTextarea').val('');
+                $(".textarea-footer .count").text('0/140')
+            })
+        }
+        $('body').on('input', '#commentTextarea', function(e){
+            var value = e.target.value
+            if(value.length <= 140){
+                $(".textarea-footer .count").text((value.length)+'/140')
+            }else{
+                $(this).val(value.slice(0, 139))
+            }
+        })
+        function moveToComment(){
+            var divPosition = $('#articleComment').offset();
+            $('html, body').animate({scrollTop: divPosition.top-150}, 1000);
+        }
+        // 收藏
+        $('body').on('click','#collectBlock', function(){
+            if(!isLogin()) return;
+            var _this = this;
+            var img = $(_this).find('img')
+            var imgSrc = img.attr('src')
+            var count = $(_this).find('div').text();
+            ajaxJson('/api/collect-add', { article_id: article_id }, function(res){
+                if(imgSrc.indexOf('select') > -1){
+                    img.removeClass('plus-select')
+                    img.attr('src', 'statics/image/icon-collect.png')
+                    $(_this).find('div').text(+count-1);
+                }else{
+                    img.addClass('plus-select')
+                    img.attr('src', 'statics/image/icon-collect-select.png')
+                    $(_this).find('div').text(+count+1);
+                }
+            })
+        })
+        // 点赞
+        $('body').on('click','.zanBlock', function(){
+            if(!isLogin()) return;
+            var _this = this;
+            var img = $(_this).find('img')
+            var imgSrc = img.attr('src')
+            var dataId = $(_this).attr('data-id')
+            var count = $(_this).find('.count').text();
+            var params = dataId ? { comment_id: dataId } : { article_id: article_id }
+            ajaxJson('/api/like-record-add', params, function(res){
+                if(imgSrc.indexOf('select') > -1){
+                    count--
+                    $(_this).removeClass('select')
+                    img.removeClass('plus-select')
+                    img.attr('src', 'statics/image/icon-zan.png')
+                }else{
+                    count++
+                    $(_this).addClass('select')
+                    img.addClass('plus-select')
+                    img.attr('src', 'statics/image/icon-zan-select.png')
+                }
+                $(_this).find('.count').text(count)
+            })
+        })
+
+        // 视频点击事件
+        function playVideo(url){
+            $('.pop-video .pop-vide-content').append('<video autoplay controls src="'+url+'"></video>')
+            $('.pop-video').fadeIn()
+        }
+        $('.pop-video .close').click(function(){
+            $('.pop-video video').remove()
+            $('.pop-video').fadeOut()
+        })
+    </script>
+
+    <script type="text/javascript" src="https://v1.cnzz.com/z_stat.php?id=1279978497&web_id=1279978497"></script>
+</body>
+
+</html>
+<style>
+
+    .page-article-info .article-detail .video-item{
+        display: inline-block;margin-right: 24px;width: 100%;cursor: pointer;background: #fff;
+    }
+
+    .page-article-info .article-detail .video-item .cover {
+        position: relative;height: 6.0667rem;overflow: hidden;
+    }
+
+    .page-article-info .article-detail .video-item .cover .icon {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 0.8rem;
+        height: 0.8rem;
+        margin-left: -0.4rem;
+        margin-top: -0.4rem;
+    }
+</style>

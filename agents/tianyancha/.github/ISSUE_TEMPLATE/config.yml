@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 天眼查授权与配额问题
+    url: https://www.tianyancha.com
+    about: 授权失效、额度不足、字段变化属于天眼查账号侧的问题，本项目无法代为解决。
+  - name: 安全漏洞
+    url: https://github.com/HanyuanWang/yanxu-vc-studio/security/advisories/new
+    about: 请走 Private vulnerability report，不要开公开 issue。

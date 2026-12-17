@@ -1,0 +1,27 @@
+# 运行时与依赖
+.venv/
+.local-deps/
+.multimodal-deps/
+node_modules/
+node_modules.*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vendor/
+
+# 本地数据与密钥（不进仓库）
+.env
+.env.*
+!.env.example
+data/
+runtime/
+backups/
+*.log
+
+# 发布产物
+dist/
+release/
+out/
+.next/
+*.zip
+*.sha256

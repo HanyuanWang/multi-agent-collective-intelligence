@@ -1,0 +1,37 @@
+Research service task control (2026-11-12)
+
+Run with the existing Python installation from the research project directory:
+  python scripts/research_service_control.py install
+  python scripts/research_service_control.py resume --reason "explicit request to keep research available"
+  python scripts/research_service_control.py status
+
+install only registers the current-user ResearchTechnologyServiceGuard task.
+resume explicitly persists mode=running and starts the three verified research tasks.
+The guard runs at logon and once per minute. It restores only these exact actions:
+  ResearchTechnologyIntelligenceAgent: service.py
+  ResearchTechnologyTopicDiscovery: run_topic_service.py discovery
+  ResearchTechnologyTopicIndex: run_topic_service.py index
+
+Before intentional maintenance or resource pauses:
+  python scripts/research_service_control.py pause --reason "describe intentional maintenance"
+This first persists mode=maintenance, then disables/stops the three tasks and
+terminates only captured exact project processes (with psutil PID-reuse checks).
+The guard honors maintenance and will not fight the intentional stop.
+Use resume after maintenance. Do not implement maintenance as bare task disabling:
+that conflicts with explicitly persisted running intent and will be recovered.
+
+Missing/invalid desired-state never opts a project into automatic recovery.
+Changing a task's action/executable/directory prevents adoption and records an error.
+Queued or running tasks are not launched again. check/pause/resume share an OS lock.
+
+Evidence is retained under the existing data/service directory (D-drive junction):
+  desired-state.json      explicit operating intent
+  guard-status.json       latest check/error, replaced atomically
+  service-control.jsonl   append-only intent/recovery/error audit
+  guard-evidence/*.xml    original task definitions before each modification
+
+This controller never controls public sharing, PostgreSQL, or other projects.
+It does not change credentials, privilege level, execution policy, or network access.
+It runs while the current Windows user is logged in and the computer is awake.
+If the guard task itself is deliberately disabled, use install to re-enable it;
+no independent Windows service or privileged anti-stop mechanism is installed.

@@ -1,0 +1,199 @@
+name: research-technology-server
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: "5"
+
+x-app-environment: &app-environment
+  TZ: ${RT_DATABASE_TIMEZONE:-Asia/Shanghai}
+  RT_DATABASE_URL: postgresql://research_technology:${RT_POSTGRES_PASSWORD:?Generate deploy/server/.env first}@database:5432/research_technology
+  RT_WORKER: "0"
+  RT_DATA_DIR: /srv/research-runtime/data
+  RT_RAW_DIR: /srv/research-runtime/source-archives/raw
+  RT_WORK_DIR: /srv/research-runtime/work
+  RT_BULK_DIR: /srv/research-runtime/source-archives/bulk-snapshots
+  RT_BULK_SNAPSHOT_DIR: /srv/research-runtime/source-archives/bulk-snapshots
+  RT_STORED_PATH_MAP: '${RT_STORED_PATH_MAP:?Set the preserved Windows-path mapping}'
+  TMPDIR: /srv/research-runtime/work/tmp
+  RT_GITHUB_TOKEN: ${RT_GITHUB_TOKEN:-}
+  RT_ANALYSIS_URL: ${RT_ANALYSIS_URL:-}
+  RT_ANALYSIS_MODEL: ${RT_ANALYSIS_MODEL:-}
+  RT_ANALYSIS_API_KEY: ${RT_ANALYSIS_API_KEY:-}
+
+x-app: &app
+  image: research-technology-server:${RESEARCH_RELEASE:-prepared-local}
+  build:
+    context: ../..
+    dockerfile: deploy/server/Dockerfile
+    args:
+      PYTHON_IMAGE: ${RT_PYTHON_IMAGE:-python:3.12-slim-bookworm}
+  init: true
+  user: "10001:10001"
+  read_only: true
+  tmpfs:
+    - /tmp:rw,nosuid,nodev,size=64m
+  volumes:
+    - ${RT_SERVER_RUNTIME:?Set absolute server runtime path}:/srv/research-runtime
+  environment: *app-environment
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging: *logging
+  restart: unless-stopped
+  stop_grace_period: 120s
+
+x-worker: &worker
+  <<: *app
+  profiles: [workers]
+  networks: [database, outbound]
+  depends_on:
+    api:
+      condition: service_healthy
+  healthcheck:
+    test: [CMD, python, /app/deploy/server/worker_health.py]
+    interval: 30s
+    timeout: 10s
+    start_period: 90s
+    retries: 3
+
+services:
+  database:
+    image: ${RT_POSTGRES_IMAGE:-postgres:18.6-bookworm}
+    environment:
+      POSTGRES_USER: research_technology
+      POSTGRES_PASSWORD: ${RT_POSTGRES_PASSWORD:?Generate deploy/server/.env first}
+      POSTGRES_DB: research_technology
+      TZ: ${RT_DATABASE_TIMEZONE:-Asia/Shanghai}
+      POSTGRES_INITDB_ARGS: --encoding=${RT_DATABASE_ENCODING:-UTF8} --locale=${RT_DATABASE_LOCALE:-C}
+    command: [postgres, -c, max_connections=80, -c, shared_buffers=256MB, -c, "timezone=${RT_DATABASE_TIMEZONE:-Asia/Shanghai}", -c, "datestyle=${RT_DATABASE_DATESTYLE:-ISO, MDY}"]
+    volumes:
+      - ${RT_SERVER_DATABASE:?Set a dedicated empty/new PG directory}:/var/lib/postgresql
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U research_technology -d research_technology]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+    logging: *logging
+
+  api:
+    <<: *app
+    environment:
+      <<: *app-environment
+      RT_BIND_HOST: 0.0.0.0
+      RT_PORT: "18790"
+    expose: ["18790"]
+    networks: [database, api_bridge]
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, /app/deploy/server/http_health.py, "http://127.0.0.1:18790/api/health", database]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+  gateway:
+    <<: *app
+    command: [python, run_share.py]
+    # No DSN/API-key environment is supplied to the public reading gateway.
+    environment:
+      TZ: ${RT_DATABASE_TIMEZONE:-Asia/Shanghai}
+      RT_SHARE_RUNTIME: /srv/research-runtime
+      RT_SHARE_PUBLIC_ORIGIN: https://${RESEARCH_HOST:?Set the fixed DNS hostname}
+      RT_SHARE_UPSTREAM: http://api:18790
+      RT_SHARE_BIND_HOST: 0.0.0.0
+      RT_SHARE_FORWARDED_ALLOW_IPS: ${RT_CADDY_PROXY_IP:-172.29.90.2}/32
+      TMPDIR: /tmp
+    volumes:
+      - ${RT_SERVER_RUNTIME:?Set absolute server runtime path}:/srv/research-runtime:ro
+    expose: ["18791"]
+    networks:
+      api_bridge: {}
+      viewer:
+        ipv4_address: ${RT_GATEWAY_IP:-172.29.90.3}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, /app/deploy/server/http_health.py, "http://127.0.0.1:18791/login", page]
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
+
+  caddy:
+    image: ${RT_CADDY_IMAGE:-caddy:2-alpine}
+    profiles: [public]
+    environment:
+      RESEARCH_HOST: ${RESEARCH_HOST:?Set fixed hostname}
+      RESEARCH_EMAIL: ${RESEARCH_EMAIL:?Set certificate contact email}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      viewer:
+        ipv4_address: ${RT_CADDY_PROXY_IP:-172.29.90.2}
+      outbound: {}
+    depends_on:
+      gateway:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *logging
+
+  historical:
+    <<: *worker
+    environment: {<<: *app-environment, RT_WORKER_ROLE: historical}
+    command: [python, stage_worker.py, --role, historical]
+  normalization:
+    <<: *worker
+    environment: {<<: *app-environment, RT_WORKER_ROLE: normalization}
+    command: [python, stage_worker.py, --role, normalization]
+  fulltext:
+    <<: *worker
+    environment: {<<: *app-environment, RT_WORKER_ROLE: fulltext}
+    command: [python, stage_worker.py, --role, fulltext]
+  github:
+    <<: *worker
+    environment: {<<: *app-environment, RT_WORKER_ROLE: github}
+    command: [python, stage_worker.py, --role, github]
+  linking:
+    <<: *worker
+    environment: {<<: *app-environment, RT_WORKER_ROLE: linking}
+    command: [python, stage_worker.py, --role, linking]
+  incremental:
+    <<: *worker
+    environment: {<<: *app-environment, RT_WORKER_ROLE: incremental}
+    command: [python, stage_worker.py, --role, incremental]
+
+  viewer-init:
+    <<: *app
+    profiles: [maintenance]
+    command: [python, scripts/provision_share_viewer.py, --runtime, /srv/research-runtime]
+    environment:
+      TZ: ${RT_DATABASE_TIMEZONE:-Asia/Shanghai}
+      RT_SHARE_RUNTIME: /srv/research-runtime
+      RT_SHARE_PUBLIC_ORIGIN: https://${RESEARCH_HOST:?Set fixed hostname}
+    networks: [api_bridge]
+    restart: "no"
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  database:
+    internal: true
+  api_bridge:
+    internal: true
+  viewer:
+    internal: true
+    ipam:
+      config:
+        - subnet: ${RT_VIEWER_SUBNET:-172.29.90.0/28}
+  outbound: {}

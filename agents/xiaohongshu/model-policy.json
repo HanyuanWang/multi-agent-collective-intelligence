@@ -1,0 +1,20 @@
+{
+  "provider": "existing_account",
+  "enabled": true,
+  "daily_call_limit": 93,
+  "batch_size": 2,
+  "max_body_characters": 12000,
+  "review_version": "venture-v3",
+  "categories": [
+    "ai_venture_event",
+    "ai_investment_view",
+    "ai_industry_background",
+    "tutorial",
+    "generic_finance",
+    "unrelated",
+    "uncertain"
+  ],
+  "screen_batch_size": 24,
+  "screen_body_characters": 6000,
+  "extract_timeout_seconds": 180
+}

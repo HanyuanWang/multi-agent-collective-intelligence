@@ -1,0 +1,35 @@
+{
+  "at": "2026-11-10 17:56:18.912888+08:00",
+  "url": "http://127.0.0.1:18777/#image-research",
+  "counts": {
+    "raw_notes": 13055,
+    "bodies": 837,
+    "images": 8,
+    "ocr_blocks": 142
+  },
+  "tests": {
+    "original_workspace_http_200": true,
+    "theme_search": true,
+    "empty_search": true,
+    "eight_images_in_original_order": true,
+    "image_binary_readable": true,
+    "invalid_id_400": true,
+    "missing_image_404": true,
+    "ocr_click_draws_svg_polygon": true,
+    "claim_click_draws_svg_polygon": true,
+    "source_link_visible": true,
+    "report_support_not_verified": true,
+    "old_navigation_restores_original_view": true
+  },
+  "browser_observation": {
+    "image_natural_width": 1080,
+    "selected_image_ocr_blocks": 7,
+    "highlight_polygons": 1,
+    "claim_status": "未核实"
+  },
+  "limitations": [
+    "当前只有1篇已保存图文、8张原图；检索不自动采集新图片。",
+    "截图复查工具发生超时；交互验收依据浏览器DOM及API实测。"
+  ],
+  "preservation": "Existing page and API backed up under runtime/image-ui-backup-20261110-174729; added read-only routes; no user data deleted or migrated."
+}

@@ -1,0 +1,17 @@
+BEGIN;
+SET LOCAL search_path=xhs_venture;
+ALTER TABLE note_analysis ADD COLUMN IF NOT EXISTS category text NOT NULL DEFAULT 'unreviewed';
+ALTER TABLE note_analysis ADD COLUMN IF NOT EXISTS value_score int;
+ALTER TABLE note_analysis ADD COLUMN IF NOT EXISTS review_reason text;
+ALTER TABLE note_analysis ADD COLUMN IF NOT EXISTS review_version text;
+ALTER TABLE note_analysis ADD COLUMN IF NOT EXISTS model_name text;
+ALTER TABLE source_accounts ADD COLUMN IF NOT EXISTS research_status text NOT NULL DEFAULT 'unreviewed';
+ALTER TABLE source_accounts ADD COLUMN IF NOT EXISTS research_score numeric;
+ALTER TABLE source_accounts ADD COLUMN IF NOT EXISTS selection_reason text;
+ALTER TABLE source_accounts ADD COLUMN IF NOT EXISTS reviewed_notes int NOT NULL DEFAULT 0;
+CREATE TABLE IF NOT EXISTS model_calls(id uuid PRIMARY KEY,provider text NOT NULL,model text,started_at timestamptz NOT NULL DEFAULT now(),finished_at timestamptz,status text NOT NULL,note_ids jsonb NOT NULL,error text);
+CREATE TABLE IF NOT EXISTS structured_claims(id uuid PRIMARY KEY,claim_key text UNIQUE NOT NULL,note_id text NOT NULL REFERENCES raw_notes,company_id uuid REFERENCES companies,kind text NOT NULL,fields jsonb NOT NULL,quote text NOT NULL,evidence_id uuid NOT NULL REFERENCES evidence_records,model_call_id uuid REFERENCES model_calls,verification_status text NOT NULL DEFAULT 'unverified');
+CREATE TABLE IF NOT EXISTS publication_evidence(id uuid PRIMARY KEY,note_id text NOT NULL REFERENCES raw_notes,raw_value text NOT NULL,locator text NOT NULL,published_at timestamptz,precision text NOT NULL,source_url text NOT NULL,collected_at timestamptz NOT NULL DEFAULT now(),UNIQUE(note_id,locator,raw_value));
+CREATE TABLE IF NOT EXISTS note_scope(note_id text PRIMARY KEY REFERENCES raw_notes,status text NOT NULL,reason text NOT NULL);
+INSERT INTO schema_migrations(name) VALUES('006_relevance') ON CONFLICT DO NOTHING;
+COMMIT;

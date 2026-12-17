@@ -1,0 +1,364 @@
+{
+  "source": "user_explicit_whitelist_20261113",
+  "start_date": "2025-01-01",
+  "entries": [
+    {
+      "whitelist_id": "alpha-bf2e0de4ab7d390e",
+      "account_name": "机器之心",
+      "account_type": "A",
+      "priority": "P0",
+      "stage": 1,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-8ed19a583f73981b",
+      "account_name": "量子位",
+      "account_type": "A",
+      "priority": "P0",
+      "stage": 1,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-87c2166a3c91ffc6",
+      "account_name": "新智元",
+      "account_type": "A",
+      "priority": "P0",
+      "stage": 1,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-2becc9c87cf53a08",
+      "account_name": "Founder Park",
+      "account_type": "A",
+      "priority": "P0",
+      "stage": 1,
+      "identity_status": "MATCHED"
+    },
+    {
+      "whitelist_id": "alpha-bc176a12f108f6eb",
+      "account_name": "晚点 LatePost",
+      "account_type": "A",
+      "priority": "P0",
+      "stage": 1,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-5b31b1a5624d050b",
+      "account_name": "红杉中国（HongShan）",
+      "account_type": "B",
+      "priority": "P0",
+      "stage": 2,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-dfeb9038f1686cae",
+      "account_name": "启明创投",
+      "account_type": "B",
+      "priority": "P0",
+      "stage": 2,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-6dbd7931c002a14e",
+      "account_name": "源码资本",
+      "account_type": "B",
+      "priority": "P0",
+      "stage": 2,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-a9823db154a2d56e",
+      "account_name": "真格基金",
+      "account_type": "B",
+      "priority": "P0",
+      "stage": 2,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-ff14b30688586d35",
+      "account_name": "峰瑞资本",
+      "account_type": "B",
+      "priority": "P0",
+      "stage": 2,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-bac38ed0d78cabd8",
+      "account_name": "绿洲资本",
+      "account_type": "B",
+      "priority": "P0",
+      "stage": 2,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-df0cc85fbfd20816",
+      "account_name": "锦秋基金",
+      "account_type": "B",
+      "priority": "P0",
+      "stage": 2,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-80eb63bf30d532a1",
+      "account_name": "百度风投",
+      "account_type": "B",
+      "priority": "P0",
+      "stage": 2,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-690c20a7a3b8b384",
+      "account_name": "极客公园",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-10e7d109985caed7",
+      "account_name": "智东西",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-89b4ac2d7ee4507e",
+      "account_name": "甲子光年",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-4a1b09122cb55e1c",
+      "account_name": "AI科技评论",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-e662f850397708f2",
+      "account_name": "InfoQ AI",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-9d526760358c1a95",
+      "account_name": "36氪 AI",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "MATCHED",
+      "target_account_name": "36氪",
+      "user_evidence": "D:\\YanXu\\investment-agent\\wechat-intelligence\\deliveries\\whitelist-additions-20261116-160001\\user-evidence.json"
+    },
+    {
+      "whitelist_id": "alpha-5a82ad7e90adf8ba",
+      "account_name": "WaytoAGI",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-47c98d37bfc64e93",
+      "account_name": "数字生命卡兹克",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-b0a0e65b8e2423e1",
+      "account_name": "歸藏的AI工具箱",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-79387586eda3a5ee",
+      "account_name": "夕小瑶科技说",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-8a9f9783a5a3efb1",
+      "account_name": "Turing Post",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-296e5c18cc1267ff",
+      "account_name": "经纬创投",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-044614f5cb72816b",
+      "account_name": "高榕创投",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-9199e54dd8156932",
+      "account_name": "五源资本",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-e60b9256fc9d5fc3",
+      "account_name": "顺为资本",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-bcba2817f0a484c9",
+      "account_name": "金沙江创投 GSR Ventures",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-065271956241d2c6",
+      "account_name": "光速光合",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-7f951a166512d5d6",
+      "account_name": "蓝驰创投",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-f7b9071b76fb24cb",
+      "account_name": "线性资本",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-b52f9fb7dc32bc88",
+      "account_name": "奇绩创坛",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-d36022ff1cb9f6bf",
+      "account_name": "创新工场",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-8bd989ec8a558d7e",
+      "account_name": "北极光创投",
+      "account_type": "B",
+      "priority": "P1",
+      "stage": 4,
+      "identity_status": "IDENTITY_PENDING"
+    },
+    {
+      "whitelist_id": "alpha-61f956d75ca19c9a",
+      "account_name": "投资界",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING",
+      "user_added": true,
+      "user_evidence": "D:\\YanXu\\investment-agent\\wechat-intelligence\\deliveries\\whitelist-additions-20261116-160001\\user-evidence.json"
+    },
+    {
+      "whitelist_id": "alpha-361f6f3229405537",
+      "account_name": "灵机智变",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "IDENTITY_PENDING",
+      "user_added": true,
+      "user_evidence": "D:\\YanXu\\investment-agent\\wechat-intelligence\\deliveries\\whitelist-additions-20261116-160001\\user-evidence.json"
+    },
+    {
+      "whitelist_id": "alpha-75af2124f0b45bc5",
+      "account_name": "腾讯研究所",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "MATCHED",
+      "user_added": true,
+      "user_evidence": "D:\\YanXu\\investment-agent\\wechat-intelligence\\deliveries\\five-account-verification-20261116-180709\\report.json",
+      "target_account_name": "腾讯研究院"
+    },
+    {
+      "whitelist_id": "alpha-2cd4fac5e97cf74e",
+      "account_name": "阿里技术",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "MATCHED",
+      "user_added": true,
+      "user_evidence": "D:\\YanXu\\investment-agent\\wechat-intelligence\\deliveries\\five-account-verification-20261116-180709\\report.json",
+      "target_account_name": "阿里技术"
+    },
+    {
+      "whitelist_id": "alpha-25f86381b889877b",
+      "account_name": "PaperWeekly",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "MATCHED",
+      "user_added": true,
+      "user_evidence": "D:\\YanXu\\investment-agent\\wechat-intelligence\\deliveries\\five-account-verification-20261116-180709\\report.json",
+      "target_account_name": "PaperWeekly"
+    },
+    {
+      "whitelist_id": "alpha-a7c898ace50ad1d6",
+      "account_name": "AI蓝媒汇",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "MATCHED",
+      "user_added": true,
+      "user_evidence": "D:\\YanXu\\investment-agent\\wechat-intelligence\\deliveries\\five-account-verification-20261116-180709\\report.json",
+      "target_account_name": "AI蓝媒汇"
+    },
+    {
+      "whitelist_id": "alpha-627a83b09cfafbbb",
+      "account_name": "智猩猩AI",
+      "account_type": "A",
+      "priority": "P1",
+      "stage": 3,
+      "identity_status": "MATCHED",
+      "user_added": true,
+      "user_evidence": "D:\\YanXu\\investment-agent\\wechat-intelligence\\deliveries\\five-account-verification-20261116-180709\\report.json",
+      "target_account_name": "智猩猩AI"
+    }
+  ],
+  "identity_policy": "NAME_ONLY"
+}

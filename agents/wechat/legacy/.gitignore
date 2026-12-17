@@ -1,0 +1,9 @@
+.env
+__pycache__/
+uploads/
+logs/
+runs/
+backups/
+runtime/
+weread-login.png
+logs-weread*.log

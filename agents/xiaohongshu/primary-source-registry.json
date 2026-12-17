@@ -1,0 +1,30 @@
+{
+  "亿格云": [
+    {
+      "url": "https://www.mtrlab.com.hk/sc/news/eagle-cloud-raises-series-b-plus-backed-by-mtr-lab/",
+      "role": "participating_investor_statement",
+      "reviewed_on": "2026-11-04",
+      "identity_basis": "MTR Lab official corporate investment announcement"
+    }
+  ],
+  "斑头雁": [
+    {
+      "url": "https://www.betteryeah.com/report",
+      "role": "company_statement",
+      "reviewed_on": "2026-11-04",
+      "subject_aliases": [
+        {
+          "name": "BetterYeah",
+          "evidence_source_id": "a392ccac-c2bc-4a80-a044-10d65b2777ef"
+        }
+      ]
+    }
+  ],
+  "模思智能": [
+    {
+      "url": "https://www.moss.cn/news/moss-ai-1b-pre-a-funding-all-modal-realtime-interaction-base",
+      "role": "company_statement",
+      "reviewed_on": "2026-11-04"
+    }
+  ]
+}

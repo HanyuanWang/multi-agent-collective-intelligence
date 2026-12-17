@@ -1,0 +1,13 @@
+{
+  "at": "2026-11-10 17:38:21.541103+08:00",
+  "candidate_claims": {
+    "candidates": 2,
+    "verified": 0
+  },
+  "actual_web_queries": 2,
+  "media_supported_only": 2,
+  "verified_facts": 0,
+  "low_confidence_ocr_review_examples": [],
+  "confirmed_ocr_error_count": null,
+  "joint_semantic_review_complete": false
+}

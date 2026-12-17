@@ -1,0 +1,1490 @@
+{
+  "provenance": {
+    "sha256": "bab97951f58b382fa2e32ca87223c06bba43f148644fcf32dabc532deb261b71",
+    "archive": "bab97951f58b382fa2e32ca87223c06bba43f148644fcf32dabc532deb261b71.html",
+    "version": "1.4",
+    "date": "2026-08-26"
+  },
+  "sources": [
+    {
+      "name": "What's Next｜科技早知道",
+      "description": "全球科技、AI产业与商业格局；优先读取 shownotes，再转写候选单集。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/5e74b52c418a84a046ecaceb",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "晚点聊 LateTalk",
+      "description": "中国科技公司、AI Lab、创业者和一线从业者访谈。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/61933ace1b4320461e91fd55",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "硅谷101",
+      "description": "硅谷科技、AI基础设施、产品商业化及华人创业者深访。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/5e5c52c9418a84a04625e6cc",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "十字路口 Crossing",
+      "description": "AI创业、产品、投资与组织变化；同时关注其文字版和视频版。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/60502e253c92d4f62c2a9577",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "此话当真",
+      "description": "真格基金出品；创业者、投资团队和产业领军人物观点。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/646f194853a5e5ea1408d97c",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "张小珺Jùn｜商业访谈录",
+      "description": "超长科技商业访谈；重点提取创始人、模型公司和投资机构的一手表述。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/626b46ea9cbbf0451cf5a962",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "42章经",
+      "description": "AI创业、模型、Agent和一级市场非共识观点。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/648b0b641c48983391a63f98",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "高能量",
+      "description": "李翔、李丰主持；产业观察与投资视角，筛选其中 AI 主题。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/62c6ae08c4eaa82b112b9c84",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "海外独角兽",
+      "description": "拾象旗下；硅谷 AI 前沿、一级市场和全球软件/硬件研究。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/6410266f5384961ba7e08c7d",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "elsewhere 别处发生",
+      "description": "商业与科技一线对话；只筛 AI、组织与产品相关内容。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/68ff657d9c745a6e69da8fcf",
+      "priority": "P1",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "信号与噪声",
+      "description": "绿洲资本出品；创业者、技术趋势和投资判断。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/6819d5a7e37664602a344e0e",
+      "priority": "P0",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "跨国串门儿计划",
+      "description": "海外优质播客中文转译线索源；最终判断必须回到原始英文节目。",
+      "url": "https://www.xiaoyuzhoufm.com/podcast/670f3da40d2f24f28978736f",
+      "priority": "P1",
+      "access": "open",
+      "user_added": true,
+      "category": "01｜中文播客与深度访谈（用户指定）",
+      "category_description": "截图中的 12 个节目/账号全部纳入。每天检查新单集；只对 AI 相关候选做完整转写和观点提炼。"
+    },
+    {
+      "name": "Dwarkesh Podcast",
+      "description": "前沿研究者、AI Lab负责人和宏观科技长访谈。",
+      "url": "https://www.dwarkesh.com/podcast",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Lex Fridman Podcast",
+      "description": "技术创始人、研究者和政策人物长访谈；只筛 AI 高相关单集。",
+      "url": "https://lexfridman.com/podcast/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Latent Space",
+      "description": "Agent、模型、Infra、AI工程和 AI for Science。",
+      "url": "https://www.latent.space/podcast",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "No Priors",
+      "description": "Sarah Guo 与 Elad Gil 对谈 AI 研究者、工程师和创始人；链接为节目官方 Apple Podcasts 页。",
+      "url": "https://podcasts.apple.com/us/podcast/no-priors-artificial-intelligence-technology-startups/id1668002688",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "The Cognitive Revolution",
+      "description": "AI创新者深访、政策、安全与技术路线。",
+      "url": "https://www.cognitiverevolution.ai/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Lenny's Podcast",
+      "description": "AI产品、增长、组织和创业者实操。",
+      "url": "https://www.lennysnewsletter.com/podcast",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Hard Fork",
+      "description": "纽约时报科技播客；AI公司、产品和监管动态。",
+      "url": "https://www.nytimes.com/column/hard-fork",
+      "priority": "P1",
+      "access": "limited",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "The MAD Podcast",
+      "description": "FirstMark 合伙人 Matt Turck 主持，聚焦 AI、ML 与数据。",
+      "url": "https://podcasts.apple.com/us/podcast/the-mad-podcast-with-matt-turck/id1686238724",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Practical AI",
+      "description": "开源、工程实践、模型部署与开发者生态；链接为迁移后的节目官网。",
+      "url": "https://practicalai.show/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "20VC",
+      "description": "AI创始人和投资人访谈；用于融资、商业化与市场共识。",
+      "url": "https://www.thetwentyminutevc.com/podcast",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Acquired",
+      "description": "头部科技公司商业史与战略长节目；仅筛 AI 相关公司。",
+      "url": "https://www.acquired.fm/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "BG2 Pod",
+      "description": "Bill Gurley 与 Brad Gerstner 的科技、资本市场与 AI 判断。",
+      "url": "https://www.bg2pod.com/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "The Neuron Podcast",
+      "description": "AI创业者与产品应用访谈；官方页目前是节目归档，需复核嘉宾的公司自述数据。",
+      "url": "https://www.theneuron.ai/the-neuron-ai-explained-podcast/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "a16z Podcasts",
+      "description": "技术、AI产业、创始人与投资主题。",
+      "url": "https://a16z.com/podcasts/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Sequoia Podcasts",
+      "description": "Training Data 等节目；创业者与投资框架。",
+      "url": "https://sequoiacap.com/podcasts",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Y Combinator YouTube",
+      "description": "创业者、AI产品和初创公司方法论。",
+      "url": "https://www.youtube.com/@ycombinator",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Invest Like the Best",
+      "description": "Patrick O’Shaughnessy 主持的长期访谈节目；逐期跟踪 AI 创始人、技术领袖、投资人及产业判断，Sam Altman 访谈作为重点样本。",
+      "url": "https://colossus.com/series/invest-like-the-best/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "02｜海外播客与 YouTube",
+      "category_description": "优先完整文字稿、官方字幕和 RSS；没有文本时再做语音转写，并保留关键观点时间戳。"
+    },
+    {
+      "name": "Sequoia Capital",
+      "description": "AI产业判断、公司构建与技术路线；官网首页持续呈现最新 Perspective。",
+      "url": "https://sequoiacap.com/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Andreessen Horowitz (a16z)",
+      "description": "AI应用、基础设施、消费、开源和市场地图。",
+      "url": "https://a16z.com/category/ai/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Bessemer Venture Partners",
+      "description": "State of AI、Vertical AI、Cloud 与商业化基准。",
+      "url": "https://www.bvp.com/ai",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Menlo Ventures",
+      "description": "企业生成式 AI 支出、医疗 AI 和市场调研。",
+      "url": "https://menlovc.com/perspective/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Lightspeed Venture Partners",
+      "description": "AI创始人、企业软件和基础设施观点。",
+      "url": "https://lsvp.com/stories/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Index Ventures",
+      "description": "AI创业、全球化和企业软件研究。",
+      "url": "https://www.indexventures.com/perspectives/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Greylock",
+      "description": "AI、企业软件、产品与创始人观点；直达 Greymatter 内容栏目。",
+      "url": "https://greylock.com/blog/greymatter/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Accel",
+      "description": "AI原生软件、开发者工具和公司构建。",
+      "url": "https://www.accel.com/noteworthy",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "General Catalyst",
+      "description": "Applied AI、医疗和产业转型。",
+      "url": "https://www.generalcatalyst.com/stories",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "FirstMark",
+      "description": "Data & AI、MAD Landscape 和创始人访谈。",
+      "url": "https://firstmark.com/insights/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Coatue",
+      "description": "AI市场、公开市场与成长投资研究。",
+      "url": "https://www.coatue.com/insights",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Insight Partners",
+      "description": "企业软件、AI采用和 ScaleUp 研究。",
+      "url": "https://www.insightpartners.com/ideas/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Khosla Ventures",
+      "description": "前沿技术、AI社会影响和高风险创新。",
+      "url": "https://www.khoslaventures.com/insights",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "NFX",
+      "description": "网络效应、AI创业策略和市场判断。",
+      "url": "https://www.nfx.com/post",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Radical Ventures",
+      "description": "AI-native 投资研究和技术趋势；直达官方 Perspectives。",
+      "url": "https://radical.vc/perspectives/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Air Street Capital / State of AI",
+      "description": "年度 State of AI 报告及研究趋势。",
+      "url": "https://www.stateof.ai/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Lux Capital",
+      "description": "AI、科学、硬科技和深技术投资观点。",
+      "url": "https://www.luxcapital.com/content",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Redpoint Ventures",
+      "description": "AI应用、开发者工具、云和创业方法。",
+      "url": "https://www.redpoint.com/ideas/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Blackstone Insights",
+      "description": "PE视角下的企业 AI、数据中心和资本开支。",
+      "url": "https://www.blackstone.com/insights/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "KKR Insights",
+      "description": "企业采用、全球宏观和 AI 投资主题。",
+      "url": "https://www.kkr.com/insights",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "EQT ThinQ",
+      "description": "PE/成长投资、数字化与 AI 转型。",
+      "url": "https://eqtgroup.com/thinq",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "General Atlantic Insights",
+      "description": "成长投资、企业软件和数字化研究。",
+      "url": "https://www.generalatlantic.com/insights/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "Carlyle Insights",
+      "description": "全球产业、基础设施和企业 AI 采用。",
+      "url": "https://www.carlyle.com/insights",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "03｜海外 VC / PE 官方研究",
+      "category_description": "固定检查 Research、Insights、Perspectives、Blog 和 Podcast；交易公告与研究观点分开归类。"
+    },
+    {
+      "name": "红杉中国（HongShan）",
+      "description": "AI大家说、the prompt、成员企业和投资研究。",
+      "url": "https://www.hongshan.com/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "启明创投",
+      "description": "生成式 AI 研究、投资人观点和被投企业动态。",
+      "url": "https://www.qimingvc.com/cn/newsroom",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "IDG Capital",
+      "description": "AI投资、产业洞察与合伙人观点；中文官网入口。",
+      "url": "https://idgcapital.com/cn/home-cn/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "经纬创投",
+      "description": "中国科技创业、投资人访谈和公司动态。",
+      "url": "https://www.mpc.vc/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "高榕创投",
+      "description": "新科技、AI创业与榕汇内容。",
+      "url": "https://www.gaorongvc.com/cn/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "源码资本",
+      "description": "码荟观点、AI与企业构建研究。",
+      "url": "https://sourcecodecap.com/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "五源资本",
+      "description": "投资观点、被投企业和合伙人访谈。",
+      "url": "https://www.5ycap.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "真格基金",
+      "description": "投资人专栏、此话当真、AI创业与被投企业。",
+      "url": "https://www.zhenfund.com/news",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "顺为资本",
+      "description": "顺为 Insights、分享、融资和产业判断；直达官方动态栏目。",
+      "url": "https://shunwei.com/news",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "峰瑞资本",
+      "description": "研究驱动的 AI、硬科技和产业观察。",
+      "url": "https://www.freesvc.com/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "绿洲资本",
+      "description": "主题驱动投资、信号与噪声及一线创业者访谈。",
+      "url": "https://www.vitalbridge.com/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "锦秋基金",
+      "description": "AI原生创业、锦供参考与 Jinqiu Select；直达官方精选内容库。",
+      "url": "https://www.jinqiucapital.com/library/jinqiu-select",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "金沙江创投 GSR Ventures",
+      "description": "AI、企业软件和早期科技投资动态；直达金沙江创投中国官方新闻页。",
+      "url": "https://gsrventureschina.com/news",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "光速光合 / Lightspeed China",
+      "description": "中国早期科技与 AI 创业；直达官方 Stories。",
+      "url": "https://luminousvc.com/cn/stories",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "蓝驰创投",
+      "description": "早期科技、AI应用和创始人内容。",
+      "url": "https://www.lanchivc.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "线性资本",
+      "description": "数据智能、企业软件和前沿技术；直达官方中文动态。",
+      "url": "https://www.linear.vc/news-cn",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "百度风投",
+      "description": "AI-native 与前沿科技投资；链接为百度风投当前官方站。",
+      "url": "https://www.baidu-ventures.com/home/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "奇绩创坛",
+      "description": "早期 AI 创业、路演和创始人实践；直达官方新闻站。",
+      "url": "https://news.miracleplus.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "创新工场",
+      "description": "AI技术、产业化和投资人观点；直达官方新闻栏目。",
+      "url": "https://www.sinovationventures.com/news",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "北极光创投",
+      "description": "早期科技与 AI 创业动态。",
+      "url": "https://nlvc.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "04｜国内 VC / 投资机构官网与访谈",
+      "category_description": "官网动态、研究栏目、公众号和机构播客合并巡检。若当天没有新观点，底稿仍记录“已检查、无合格更新”。"
+    },
+    {
+      "name": "机器之心",
+      "description": "论文、模型、产业和技术解读；直达文章库，必须区分原创与品牌稿。",
+      "url": "https://www.jiqizhixin.com/articles",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "量子位",
+      "description": "AI快讯、产品、公司和研究解读。",
+      "url": "https://www.qbitai.com/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "新智元",
+      "description": "AI产业和学术热点；标题情绪与事实层分开处理。",
+      "url": "https://aiera.com.cn/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "Founder Park",
+      "description": "AI创业者、产品和一线访谈。",
+      "url": "https://www.founderpark.net/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "极客公园",
+      "description": "科技公司、AI产品、商业化和人物访谈。",
+      "url": "https://www.geekpark.net/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "晚点 LatePost",
+      "description": "中国科技公司深度报道和组织变化。",
+      "url": "https://www.latepost.com/",
+      "priority": "P0",
+      "access": "limited",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "智东西",
+      "description": "AI芯片、终端、产业和公司动态。",
+      "url": "https://zhidx.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "甲子光年",
+      "description": "AI产业、企业服务和商业化研究。",
+      "url": "https://www.jazzyear.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "AI科技评论",
+      "description": "技术研究、论文和产业观察。",
+      "url": "https://www.leiphone.com/category/ai",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "InfoQ AI",
+      "description": "开发者、企业落地和技术架构。",
+      "url": "https://www.infoq.cn/topic/AI",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "36氪 AI",
+      "description": "融资、公司和产品动态；只作为发现层并回溯原文。",
+      "url": "https://36kr.com/information/AI/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "WaytoAGI",
+      "description": "AI工具、Agent工作流与中文社区实践。",
+      "url": "https://www.waytoagi.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "宝玉xp",
+      "description": "海外 AI 原文翻译、开发实践和工具使用；优先其个人站。",
+      "url": "https://baoyu.io/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "数字生命卡兹克",
+      "description": "AI产品、工作流、行业观察和中文深度内容。",
+      "url": "https://x.com/Khazix0918",
+      "priority": "P1",
+      "access": "limited",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "歸藏的AI工具箱",
+      "description": "AI工具、视觉工作流和产品实测。",
+      "url": "https://x.com/op7418",
+      "priority": "P1",
+      "access": "limited",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "夕小瑶科技说",
+      "description": "官方网页为历史文章归档；当前内容已转至公众号，需在已登录微信环境补扫。",
+      "url": "https://xixiaoyao.github.io/",
+      "priority": "P1",
+      "access": "limited",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "张咋啦 Zara",
+      "description": "AI Builder、产品、内容、组织和工作方式；含视频号/小红书。",
+      "url": "https://m.okjike.com/users/C5B08B4D-C726-4443-821F-9A282CCD4BD6",
+      "priority": "P0",
+      "access": "limited",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "Turing Post",
+      "description": "英文 AI 研究、人物和技术路线解释，可用于补充全球视角。",
+      "url": "https://www.turingpost.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "05｜公众号、视频号、小红书与中文专业媒体",
+      "category_description": "官网用于自动扫描；平台账号用于人工补漏。社交平台转载只能发现线索，重要事实必须回到原始来源。"
+    },
+    {
+      "name": "Goldman Sachs Insights",
+      "description": "全球 AI 投资、生产率、资本开支和行业影响；官方 Insights 总入口内持续筛 AI。",
+      "url": "https://www.goldmansachs.com/insights",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "06｜海外券商与投行研究",
+      "category_description": "仅保留海外券商与投行的公开 AI 研究、专题和观点入口。完整报告、公开摘要和媒体转述分级标注，不绕过付费墙。"
+    },
+    {
+      "name": "Morgan Stanley Insights",
+      "description": "AI主题、企业采用、半导体和资本市场；直达官方 AI 主题页。",
+      "url": "https://www.morganstanley.com/insights/topics/artificial-intelligence",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "06｜海外券商与投行研究",
+      "category_description": "仅保留海外券商与投行的公开 AI 研究、专题和观点入口。完整报告、公开摘要和媒体转述分级标注，不绕过付费墙。"
+    },
+    {
+      "name": "J.P. Morgan Global Research",
+      "description": "AI投资、经济影响、数据中心和行业应用。",
+      "url": "https://www.jpmorgan.com/insights/global-research/artificial-intelligence",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "06｜海外券商与投行研究",
+      "category_description": "仅保留海外券商与投行的公开 AI 研究、专题和观点入口。完整报告、公开摘要和媒体转述分级标注，不绕过付费墙。"
+    },
+    {
+      "name": "UBS Research & Insights",
+      "description": "全球科技、半导体、中国 AI 与资产配置；直达 UBS 官方 AI 专题。",
+      "url": "https://www.ubs.com/global/en/wealthmanagement/insights/artificial-intelligence.html",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "06｜海外券商与投行研究",
+      "category_description": "仅保留海外券商与投行的公开 AI 研究、专题和观点入口。完整报告、公开摘要和媒体转述分级标注，不绕过付费墙。"
+    },
+    {
+      "name": "Bank of America Institute",
+      "description": "AI生产率、劳动力、资本开支和主题研究。",
+      "url": "https://institute.bankofamerica.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "06｜海外券商与投行研究",
+      "category_description": "仅保留海外券商与投行的公开 AI 研究、专题和观点入口。完整报告、公开摘要和媒体转述分级标注，不绕过付费墙。"
+    },
+    {
+      "name": "Barclays Insights",
+      "description": "全球宏观、科技与 AI 产业研究。",
+      "url": "https://www.ib.barclays/our-insights.html",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "06｜海外券商与投行研究",
+      "category_description": "仅保留海外券商与投行的公开 AI 研究、专题和观点入口。完整报告、公开摘要和媒体转述分级标注，不绕过付费墙。"
+    },
+    {
+      "name": "OpenAI",
+      "description": "Research、News、Safety、API与企业产品更新。",
+      "url": "https://openai.com/news/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Anthropic",
+      "description": "Research、Engineering、Policy、Claude与企业应用。",
+      "url": "https://www.anthropic.com/research",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Google DeepMind",
+      "description": "模型、AI for Science、安全与前沿研究；链接为迁移后的官方博客。",
+      "url": "https://deepmind.google/blog/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Google AI",
+      "description": "Gemini、Search、Cloud 和产品更新；直达 Google 官方 AI 栏目。",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Microsoft Research",
+      "description": "基础研究、Agent、系统与 AI for Science。",
+      "url": "https://www.microsoft.com/en-us/research/blog/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Meta AI",
+      "description": "Llama、开源模型、多模态和研究。",
+      "url": "https://ai.meta.com/blog/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "NVIDIA AI Blog",
+      "description": "GPU、模型、推理、数据中心与企业 AI。",
+      "url": "https://blogs.nvidia.com/blog/category/deep-learning/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "AWS Machine Learning Blog",
+      "description": "Agent、Bedrock、企业落地和工程实践。",
+      "url": "https://aws.amazon.com/blogs/machine-learning/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Apple Machine Learning Research",
+      "description": "端侧模型、多模态、隐私与基础研究。",
+      "url": "https://machinelearning.apple.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Mistral AI",
+      "description": "开源/商业模型、产品与研究更新。",
+      "url": "https://mistral.ai/news",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Cohere",
+      "description": "企业大模型、检索、多语言和研究。",
+      "url": "https://cohere.com/research",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Hugging Face",
+      "description": "开源模型、数据集、工具和研究生态。",
+      "url": "https://huggingface.co/blog",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Qwen",
+      "description": "通义千问开源模型、技术报告和生态；直达当前官方 Research。",
+      "url": "https://qwen.ai/research",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "DeepSeek",
+      "description": "模型、API、技术更新和开源发布；直达官方研究与更新页。",
+      "url": "https://www.deepseek.com/news/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "智谱 AI",
+      "description": "GLM模型、产品、开源与公司新闻。",
+      "url": "https://www.zhipuai.cn/news",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "MiniMax",
+      "description": "模型、Agent、视频/语音和产品更新。",
+      "url": "https://www.minimaxi.com/news",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "百度 AI 开放平台",
+      "description": "百度模型、AI产品和生态动态；原百度研究院站维护中，改扫当前官方新闻入口。",
+      "url": "https://ai.baidu.com/support/news",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "腾讯 AI Lab",
+      "description": "机器学习、NLP、多模态和研究论文；链接为当前官方站。",
+      "url": "https://ailab.tencent.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "字节跳动 Seed",
+      "description": "基础模型、多模态、视频和研究成果。",
+      "url": "https://seed.bytedance.com/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "上海人工智能实验室",
+      "description": "书生模型、评测、开源和基础研究；直达官方信息栏目。",
+      "url": "https://www.shlab.org.cn/info",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "ModelScope 魔搭社区",
+      "description": "中国开源模型、数据集和开发者生态。",
+      "url": "https://modelscope.cn/headlines",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "阶跃星辰",
+      "description": "基础模型、多模态和产品发布。",
+      "url": "https://www.stepfun.com/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "07｜AI 公司与研究机构官方源",
+      "category_description": "模型发布、研究论文、API/产品更新、安全报告、企业采用和财务数据的一手来源。"
+    },
+    {
+      "name": "Stanford HAI",
+      "description": "基础模型、社会影响、政策和跨学科 AI。",
+      "url": "https://hai.stanford.edu/research",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "Stanford CRFM",
+      "description": "Foundation Model、评测、透明度与系统。",
+      "url": "https://crfm.stanford.edu/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "UC Berkeley BAIR",
+      "description": "机器学习、Agent、系统、生成模型与基础研究。",
+      "url": "https://bair.berkeley.edu/blog/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "MIT CSAIL",
+      "description": "AI系统、算法、语言、视觉和科学计算。",
+      "url": "https://www.csail.mit.edu/research",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "CMU Machine Learning",
+      "description": "机器学习理论、系统、NLP和人机协作。",
+      "url": "https://www.ml.cmu.edu/research/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "Princeton NLP",
+      "description": "语言模型、推理、Agent和评测。",
+      "url": "https://princeton-nlp.github.io/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "Harvard Kempner Institute",
+      "description": "自然与人工智能基础研究；直达当前研究项目页。",
+      "url": "https://kempnerinstitute.harvard.edu/research/our-research/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "Allen Institute for AI (Ai2)",
+      "description": "开源模型、科学 AI、NLP 和评测。",
+      "url": "https://allenai.org/papers",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "Mila",
+      "description": "深度学习、生成模型、强化学习与 AI 安全。",
+      "url": "https://mila.quebec/en/research",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "清华 THUNLP",
+      "description": "中文 NLP、大模型、知识与评测；以实验室代码与发布仓库作为稳定入口。",
+      "url": "https://github.com/thunlp",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "清华 KEG",
+      "description": "知识工程、大模型、Agent和科学智能。",
+      "url": "https://keg.cs.tsinghua.edu.cn/",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "NUS NLP",
+      "description": "语言模型、多语言、推理和生成。",
+      "url": "https://nlp.comp.nus.edu.sg/",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "08｜arXiv：机构白名单",
+      "category_description": "机构白名单不是排他名单。每日先扫描这些机构的新论文，同时保留“非白名单但证据强/代码采用快/重大评测突破”的例外通道。"
+    },
+    {
+      "name": "Percy Liang",
+      "description": "基础模型、评测、透明度与社会影响。",
+      "url": "https://arxiv.org/search/?query=Percy+Liang&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Christopher Manning",
+      "description": "NLP、语言模型和知识表示。",
+      "url": "https://arxiv.org/search/?query=Christopher+Manning&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Fei-Fei Li",
+      "description": "视觉、空间智能和以人为本的 AI。",
+      "url": "https://arxiv.org/search/?query=Fei-Fei+Li&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Danqi Chen",
+      "description": "NLP、检索、知识和语言模型。",
+      "url": "https://arxiv.org/search/?query=Danqi+Chen&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Yejin Choi",
+      "description": "常识、语言模型、评测和 AI 安全。",
+      "url": "https://arxiv.org/search/?query=Yejin+Choi&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Dawn Song",
+      "description": "AI安全、隐私、Agent与系统。",
+      "url": "https://arxiv.org/search/?query=Dawn+Song&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Ion Stoica",
+      "description": "分布式系统、AI基础设施和 Agent 平台。",
+      "url": "https://arxiv.org/search/?query=Ion+Stoica&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Matei Zaharia",
+      "description": "数据系统、ML系统和大模型工程。",
+      "url": "https://arxiv.org/search/?query=Matei+Zaharia&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Alexander Rush",
+      "description": "NLP、开源模型和高效训练。",
+      "url": "https://arxiv.org/search/?query=Alexander+Rush&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Yann LeCun",
+      "description": "自监督学习、世界模型和下一代架构。",
+      "url": "https://arxiv.org/search/?query=Yann+LeCun&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Yoshua Bengio",
+      "description": "深度学习、AI安全和科学发现。",
+      "url": "https://arxiv.org/search/?query=Yoshua+Bengio&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "Richard Sutton",
+      "description": "强化学习、持续学习和智能体。",
+      "url": "https://arxiv.org/search/?query=Richard+Sutton&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "唐杰 Jie Tang",
+      "description": "知识图谱、大模型、Agent和 AI for Science。",
+      "url": "https://arxiv.org/search/?query=Jie+Tang&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "刘知远 Zhiyuan Liu",
+      "description": "中文 NLP、大模型、知识和安全。",
+      "url": "https://arxiv.org/search/?query=Zhiyuan+Liu&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "周志华 Zhi-Hua Zhou",
+      "description": "机器学习理论、集成学习和开放环境学习。",
+      "url": "https://arxiv.org/search/?query=Zhi-Hua+Zhou&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P0",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "朱军 Jun Zhu",
+      "description": "生成模型、贝叶斯学习和基础模型。",
+      "url": "https://arxiv.org/search/?query=Jun+Zhu&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "黄民烈 Minlie Huang",
+      "description": "对话系统、大模型、价值观与安全。",
+      "url": "https://arxiv.org/search/?query=Minlie+Huang&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    },
+    {
+      "name": "刘群 Qun Liu",
+      "description": "机器翻译、语言模型和多语言 NLP。",
+      "url": "https://arxiv.org/search/?query=Qun+Liu&searchtype=all&source=header&order=-announced_date_first&size=50",
+      "priority": "P1",
+      "access": "open",
+      "user_added": false,
+      "category": "09｜arXiv：个人白名单",
+      "category_description": "每位作者直接链接到 arXiv 全字段检索，并按最新提交时间排序。重名或同名缩写仍需结合作者机构核验，入选依然要看论文证据，而不是只看名气。"
+    }
+  ]
+}

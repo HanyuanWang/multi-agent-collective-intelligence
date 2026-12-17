@@ -1,0 +1,28 @@
+{
+  "historical_start": "2024-11-03T00:00:00+08:00",
+  "historical_end_exclusive": "2026-11-03T00:00:00+08:00",
+  "incremental_start": "2026-11-03T00:00:00+08:00",
+  "timezone": "Asia/Shanghai",
+  "incremental_interval_hours": 12,
+  "incremental_overlap_days": 14,
+  "historical_recheck_days": 7,
+  "daily_public_request_budget": 600,
+  "paid_requests_authorized": false,
+  "included_tracks": [
+    "startup",
+    "industry"
+  ],
+  "included_topics": [],
+  "exclusion_rules": [],
+  "irrelevant_requires_fulltext": true,
+  "automated_extraction_is_independent_review": false,
+  "daily_channel_budgets": {
+    "2026-11-03": {
+      "official_articles": 1200,
+      "article_body": 600
+    },
+    "2026-11-04": {
+      "article_body": 1000
+    }
+  }
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AI 模型设置 · 科研技术 Agent</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+/* 全部限定在 #main-content，避免与主站全局 label / .notice / .badge 规则互相污染 */
+#main-content{max-width:1040px}
+#main-content .lede{color:#4a5a64;line-height:1.75;margin:0 0 22px;max-width:780px;font-size:13px}
+#main-content .card{background:#fff;border:1px solid var(--border);border-radius:9px;padding:22px 24px;margin:0 0 16px}
+#main-content h2{font-size:15px;font-weight:650;margin:0 0 16px}
+#main-content .presets{display:flex;flex-wrap:wrap;gap:8px}
+#main-content .preset{border:1px solid var(--border);background:#fff;border-radius:6px;padding:7px 12px;font-size:12px;color:var(--ink);cursor:pointer}
+#main-content .preset.on{border-color:var(--teal);background:var(--teal-light);color:var(--teal);font-weight:600}
+#main-content label{display:block;font-size:11px;letter-spacing:0;color:var(--muted);margin:0 0 13px}
+#main-content input,#main-content select{display:block;width:100%;margin-top:6px;padding:9px 11px;border:1px solid var(--border);border-radius:6px;background:#fff;color:var(--ink);font-size:13px}
+#main-content .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#main-content .key-wrap{display:flex;gap:8px;align-items:flex-end}
+#main-content .key-wrap input{flex:1}
+#main-content .key-wrap button{white-space:nowrap}
+#main-content .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#main-content button{border:1px solid var(--border);background:#fff;border-radius:6px;padding:8px 14px;font-size:12px;color:var(--ink);cursor:pointer}
+#main-content button.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:550}
+#main-content button:disabled{opacity:.55;cursor:default}
+#main-content .ms-notice{margin-top:12px;font-size:12px;line-height:1.7;min-height:1.2em;color:var(--muted);overflow-wrap:anywhere}
+#main-content .ms-notice.ok{color:#1d7a4f}
+#main-content .ms-notice.bad{color:#b23b2e}
+#main-content .ms-badge{display:inline-flex;align-items:center;font-size:11px;padding:5px 11px;border-radius:20px;background:#eef1ee;color:#666;white-space:nowrap;flex-shrink:0}
+#main-content .ms-badge.ok{background:#e4f3ea;color:#1d7a4f}
+#main-content .ms-badge.bad{background:#fbe9e6;color:#b23b2e}
+#main-content .auto-state{background:var(--teal-light);border-radius:6px;padding:12px 14px;line-height:1.8;font-size:13px}
+#main-content .switch-label{display:flex;align-items:center;gap:8px;color:var(--ink);margin:0;font-size:12px;letter-spacing:0}
+#main-content .switch-label input{width:auto;margin:0}
+#main-content .hint{color:var(--muted);font-size:11px;line-height:1.7;margin:10px 0 0}
+@media(max-width:760px){#main-content .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="科研技术 Agent 首页">
+      <span class="brand-mark" aria-hidden="true">R<span>·</span></span>
+      <span>科研技术 Agent<small>Research intelligence</small></span>
+    </a>
+    <div class="nav-label">研究空间</div>
+    <nav class="navigation" aria-label="主导航">
+      <a class="nav-item" href="/#workbench">研究工作台</a>
+      <a class="nav-item" href="/#library">科研技术库</a>
+      <a class="nav-item" href="/authors?ui=20261119c">科研作者与团队</a>
+      <a class="nav-item" href="/research-startups?ui=20261119c">科研创业公司库</a>
+      <a class="nav-item active" aria-current="page" href="/static/model-settings.html">AI 模型设置</a>
+    </nav>
+    <div class="sidebar-note">
+      <span class="eyebrow">独立研究服务</span>
+      <p>模型密钥只加密保存在本机，不随研究数据外传。</p>
+      <span class="local-address">本机 · 127.0.0.1:18790</span>
+    </div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="breadcrumb">科研技术情报 <span>/</span> <span>AI 模型设置</span></div>
+      <div class="connection"><span id="ready" class="ms-badge">检查中</span></div>
+    </header>
+    <main id="main-content">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">MODEL SETTINGS</div>
+          <h1>AI 模型设置</h1>
+          <p>填写你自己的模型 API Key，按内嵌规则从内容中抽取企业与赛道。</p>
+        </div>
+      </div>
+      <p class="lede">密钥经 Windows DPAPI 加密后只保存在本机，不上传、不回显；识别结果必须命中正文原文才入库。</p>
+      <section class="card">
+        <h2>1 · 选择服务商</h2>
+        <div class="presets" id="presets"></div>
+      </section>
+      <section class="card">
+        <h2>2 · 填写密钥与模型</h2>
+        <form id="form" autocomplete="off">
+          <label>API Key<div class="key-wrap"><input name="api_key" type="password" placeholder="sk-..."><button type="button" id="toggle">显示</button></div></label>
+          <div class="row">
+            <label>接口地址 Base URL<input name="base_url" required placeholder="https://api.deepseek.com/v1"></label>
+            <label>模型名称<input name="model" required placeholder="deepseek-chat"></label>
+          </div>
+          <div class="row">
+            <label>请求协议<select name="protocol"><option value="openai-chat-json">OpenAI 兼容 · JSON 模式（推荐）</option><option value="openai-chat">OpenAI 兼容 · 提示词约束 JSON</option><option value="openai-responses">OpenAI Responses</option></select></label>
+            <label>服务商标识<input name="provider" value="openai-compatible"></label>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary">保存配置</button>
+            <button type="button" id="test">测试连接</button>
+            <a href="/">返回工作台</a>
+          </div>
+          <div id="message" class="ms-notice"></div>
+        </form>
+      </section>
+      <section class="card">
+        <h2>3 · 自动提取</h2>
+        <div class="auto-state" id="auto-state">读取中…</div>
+        <div class="actions" style="margin-top:12px">
+          <label class="switch-label"><input type="checkbox" id="auto-enabled"> 启用自动提取</label>
+          <label class="switch-label">每轮篇数<input id="auto-batch" type="number" min="1" max="20" value="5" style="width:80px;margin:0 0 0 4px"></label>
+          <button type="button" class="primary" id="auto-save">保存自动设置</button>
+        </div>
+        <p class="hint">开启后后台每 60 秒检查新内容，按每日调用上限与失败熔断保护额度；同一份正文版本不会重复计费。</p>
+      </section>
+      <footer class="page-footer">
+        <span>科研技术 Agent · 独立数据与任务</span>
+        <span>模型凭据仅存本机</span>
+      </footer>
+    </main>
+  </div>
+</div>
+<script src="/static/navigation-clean.js?v=20261119c" defer></script>
+<script>
+const API='/api/rt',HOME='/';
+const PRESETS=[['DeepSeek','https://api.deepseek.com/v1','deepseek-chat','deepseek'],['千问 DashScope','https://dashscope.aliyuncs.com/compatible-mode/v1','qwen-plus','dashscope'],['Kimi','https://api.moonshot.cn/v1','moonshot-v1-8k','moonshot'],['智谱','https://open.bigmodel.cn/api/paas/v4','glm-4','zhipu'],['硅基流动','https://api.siliconflow.cn/v1','Qwen/Qwen2.5-7B-Instruct','siliconflow'],['OpenAI','https://api.openai.com/v1','gpt-4o-mini','openai']];
+const $=s=>document.querySelector(s),form=$('#form'),msg=$('#message');
+function say(t,k){msg.textContent=t;msg.className='ms-notice'+(k?' '+k:'')}
+async function req(path,opts){const o=Object.assign({},opts);o.headers=Object.assign({'X-Local-Request':'1'},(opts&&opts.headers)||{});const r=await fetch(API+path,o);let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:'请求失败 '+r.status);return d}
+function presets(){$('#presets').innerHTML=PRESETS.map((p,i)=>'<button type="button" class="preset" data-i="'+i+'">'+p[0]+'</button>').join('');}
+$('#presets').onclick=e=>{const b=e.target.closest('.preset');if(!b)return;const p=PRESETS[+b.dataset.i];form.base_url.value=p[1];form.model.value=p[2];form.provider.value=p[3];document.querySelectorAll('.preset').forEach(x=>x.classList.toggle('on',x===b));};
+$('#toggle').onclick=()=>{form.api_key.type=form.api_key.type==='password'?'text':'password';$('#toggle').textContent=form.api_key.type==='password'?'显示':'隐藏';};
+async function ready(){try{const c=await req('/model-settings');form.base_url.value=c.base_url||'';form.model.value=c.model||'';form.provider.value=c.provider||'';form.protocol.value=c.protocol||'openai-chat-json';$('#ready').textContent=c.api_key_configured?'模型已配置':'未配置 API Key';$('#ready').className='ms-badge '+(c.api_key_configured?'ok':'bad');return c}catch(e){say(e.message,'bad');return null}}
+form.onsubmit=async e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form));if(!data.api_key)delete data.api_key;say('保存中…');try{await req('/model-settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});say('配置已保存，密钥已加密。','ok');ready();}catch(x){say(x.message,'bad')}};
+$('#test').onclick=async()=>{say('正在调用模型…');try{const r=await req('/ai-extract/test',{method:'POST'});say('连接成功：'+JSON.stringify(r.result),'ok');ready();}catch(x){say(x.message,'bad')}};
+async function autoState(){try{const [s,a]=await Promise.all([req('/ai-extract/status'),req('/ai-extract/auto')]);$('#auto-state').innerHTML='<b>'+(a.enabled?'自动提取已开启':'自动提取未开启')+'</b> · 待提取 '+(s.pending_articles||0)+' 条 · 今日已调用 '+(s.today?.calls||0)+' / '+(s.daily_call_limit||0)+' 次'+(a.last_error?'<br>上轮错误：'+a.last_error:'');$('#auto-enabled').checked=!!a.enabled;$('#auto-batch').value=a.batch||5;}catch(x){$('#auto-state').textContent=x.message}}
+$('#auto-save').onclick=async()=>{try{const r=await req('/ai-extract/auto',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:$('#auto-enabled').checked,batch:+$('#auto-batch').value})});say('自动设置已保存：'+(r.enabled?'已开启':'已关闭'),'ok');autoState();}catch(x){say(x.message,'bad')}};
+presets();ready().then(autoState);
+</script>
+</body>
+</html>

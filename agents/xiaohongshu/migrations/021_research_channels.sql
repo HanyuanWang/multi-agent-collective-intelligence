@@ -1,0 +1,15 @@
+BEGIN;
+SET LOCAL search_path=xhs_venture;
+CREATE TABLE IF NOT EXISTS research_articles(note_id text PRIMARY KEY REFERENCES raw_notes,body_hash text NOT NULL,classification text NOT NULL,topics jsonb NOT NULL DEFAULT '[]',method text NOT NULL,model_status text NOT NULL DEFAULT 'pending',model_result jsonb,error text,updated_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS research_topics(id bigserial PRIMARY KEY,name text UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS research_evidence(id text PRIMARY KEY,note_id text NOT NULL REFERENCES raw_notes,body_hash text NOT NULL,quote text NOT NULL,char_start int NOT NULL,char_end int NOT NULL,source_url text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS research_claims(id text PRIMARY KEY,note_id text NOT NULL REFERENCES raw_notes,kind text NOT NULL,topic text,statement text NOT NULL,epistemic_type text NOT NULL,status text NOT NULL DEFAULT 'UNVERIFIED',evidence_id text NOT NULL REFERENCES research_evidence,origin text NOT NULL,version text NOT NULL,created_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS technology_routes(id text PRIMARY KEY,claim_id text NOT NULL UNIQUE REFERENCES research_claims,name text NOT NULL,advantages text,limitations text);
+CREATE TABLE IF NOT EXISTS market_data_points(id text PRIMARY KEY,claim_id text NOT NULL UNIQUE REFERENCES research_claims,raw_value text NOT NULL,unit text,period text,population text,geography text,methodology text,scope_status text NOT NULL DEFAULT 'unspecified');
+CREATE TABLE IF NOT EXISTS industry_companies(note_id text REFERENCES raw_notes,company_id uuid REFERENCES companies,PRIMARY KEY(note_id,company_id));
+CREATE TABLE IF NOT EXISTS research_jobs(note_id text NOT NULL REFERENCES raw_notes,body_hash text NOT NULL,status text NOT NULL DEFAULT 'queued',attempts int NOT NULL DEFAULT 0,error text,started_at timestamptz,finished_at timestamptz,lease_until timestamptz,PRIMARY KEY(note_id,body_hash));
+CREATE TABLE IF NOT EXISTS research_field_checks(id bigserial PRIMARY KEY,claim_id text NOT NULL REFERENCES research_claims,source_id uuid REFERENCES verification_sources,search_query text NOT NULL,source_url text NOT NULL,quote text NOT NULL,status text NOT NULL,reason text NOT NULL,checked_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS financing_assessments(event_id uuid PRIMARY KEY REFERENCES investment_events,existence_status text NOT NULL,field_statuses jsonb NOT NULL,completeness numeric NOT NULL,all_fields_verified boolean NOT NULL,source_ids jsonb NOT NULL,method text NOT NULL,checked_at timestamptz NOT NULL DEFAULT now());
+CREATE TABLE IF NOT EXISTS research_runs(id text PRIMARY KEY,started_at timestamptz NOT NULL DEFAULT now(),baseline jsonb NOT NULL,cohort jsonb NOT NULL);
+INSERT INTO schema_migrations(name) VALUES('021_research_channels') ON CONFLICT DO NOTHING;
+COMMIT;

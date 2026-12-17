@@ -1,0 +1,27 @@
+# Dockerfile-specific build context: never send the DB, credentials or backups.
+**
+!requirements.txt
+!run.py
+!run_share.py
+!stage_worker.py
+!import_registry.py
+!rt_agent/
+!rt_agent/**/*.py
+!web/
+!web/**
+!config/
+!config/**
+!migrations/
+!migrations/*.sql
+!scripts/
+!scripts/provision_share_viewer.py
+!scripts/audit_server_storage_paths.py
+!deploy/
+!deploy/server/
+!deploy/server/**
+**/.env
+**/*.env
+**/*credentials*
+**/private/**
+**/__pycache__/**
+**/*.pyc

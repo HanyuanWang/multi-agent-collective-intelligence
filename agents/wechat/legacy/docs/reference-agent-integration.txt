@@ -1,0 +1,134 @@
+研序 Reference Retrieval：独立 Agent 接入说明
+
+一、部署边界
+主数据仍为研序 PostgreSQL。reference_client.py 只访问 HTTP；reference_mcp.py 使用官方 MCP Python SDK 1.27.2，提供 stdio MCP，不连接数据库、不访问文章本地文件、不直接执行公众号 CLI。调用方不需要安装公众号 Skills。
+服务器 API 负责认证、权限、额度、审计及受限渠道暂停。MCP 工具不会替调用方绕过这些规则，不自动重试失败的 search/refresh 请求。
+
+本机现有 Python 3.11 可导入 mcp 1.27.2，本次只读复用现有依赖，未下载模型或新增 C 盘数据。另一台机器运行包装层需要 Python >=3.11，按 reference-mcp-requirements.txt 安装 SDK 到调用方自有环境；直接 HTTP 客户端只用 Python 标准库。
+官方SDK固定版本说明：https://github.com/modelcontextprotocol/python-sdk/blob/v1.27.2/README.md
+
+二、API 凭证
+由服务器管理员调用 reference_admin.py issue-key 签发；调用方仅取得该主体的 API key，不取得数据库连接串或公众号 Cookie。
+本机已由管理员创建 research-agent 凭证文件（只列路径，不展示密钥）：
+D:\YanXu\investment-agent\wechat-intelligence\runtime\reference-service\tokens\research-agent.key
+凭证文件应仅当前用户可读。不要把 key 放在命令行、报告、MCP配置明文或代码仓库中。
+客户端读取环境变量 WI_REFERENCE_API_KEY，或 WI_REFERENCE_TOKEN_FILE 指向的绝对文件路径。文件支持纯 key 或包含 api_key/token/key 的 JSON。环境变量 key 优先。
+
+PowerShell（只设置路径，不显示密钥）：
+$env:WI_REFERENCE_TOKEN_FILE='D:\YanXu\investment-agent\wechat-intelligence\runtime\reference-service\tokens\research-agent.key'
+$env:WI_REFERENCE_API_BASE='http://127.0.0.1:18780'
+python -B reference_client.py search 'RSI递归自我改进的技术路线与验证器' --search-mode local --limit 20
+python -B reference_client.py topics
+python -B reference_client.py article <搜索返回的article_id> --mode evidence
+python -B reference_client.py evidence <搜索返回的evidence_id>
+python -B reference_client.py refresh '具身智能机器人数据与VLA模型'
+python -B reference_client.py job <刷新返回的job_id>
+
+全文：article --mode full 只有拥有全文scope且该具体文章允许分发时才可能返回。403意味着未获权限，不能降级为摘要后伪称全文成功。
+远端API默认禁用。只有显式设置 WI_REFERENCE_ALLOW_REMOTE=1 且地址为 HTTPS 才允许客户端连接；生产部署还需服务器独立的TLS与访问控制，不代表现有18780已公开到外网。客户端禁止HTTP重定向和环境代理，避免Bearer凭证跨站泄漏。
+
+三、通用 MCP 主机配置
+配置示例（路径使用正斜杠；无密钥字面值）：
+{
+  "mcpServers": {
+    "yanxu-wechat-reference": {
+      "command": "D:/Program Files/python/python.exe",
+      "args": ["-B", "D:/YanXu/investment-agent/wechat-intelligence/reference_mcp.py"],
+      "env": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "WI_REFERENCE_API_BASE": "http://127.0.0.1:18780",
+        "WI_REFERENCE_TOKEN_FILE": "D:/YanXu/investment-agent/wechat-intelligence/runtime/reference-service/tokens/research-agent.key"
+      }
+    }
+  }
+}
+这是通用MCP配置，不会自动覆盖任何现有Agent配置。主机按标准initialize协商，然后调用tools/list和tools/call。
+
+四、工具与结构化结果
+wechat_research_search：query必填；默认hybrid/evidence/20，limit上限20，offset上限200，可设置topics、start_date/end_date、source_accounts、source_tiers、article_types、identity_verified_only、require_original、min_evidence_level、offset、sort_by与idempotency_key。
+wechat_research_get_article：article_id；mode默认evidence，可compact/full。
+wechat_research_get_evidence：evidence_id。
+wechat_research_refresh_topic：研究query（最多500字）、topics、start_date、end_date、limit与idempotency_key。创建任务不代表成功发现或获取正文。
+wechat_research_get_job：job_id，仅读取执行状态。
+wechat_research_topics：空参数。
+
+成功结果同时包含 MCP structuredContent 和紧凑JSON text content；失败 isError=true，结构化error包含code、message、http_status、retry_after、request_id（服务可提供时）。认证缺失/拒绝、429限额、服务不可用、非法JSON和响应过大都有明确状态。SDK还验证工具JSON参数。
+
+search只返回紧凑参考资料与已取得原文支持的证据，不生成完整报告。公众号身份可信不意味着具体事实通过独立核验。无全文记录只能作为元数据线索。严格已核实来源筛选可能返回0条；0不代表没有相关文章。
+
+五、验证
+python -B -m unittest discover -s tests -p test_reference_mcp.py -v
+已执行13项边界测试，含官方SDK真实独立stdio进程的initialize、tools/list、参数错误及认证缺失返回。测试数据仅隔离边界fixture，不写生产数据库，不构成真实文章验收。
+
+实际数据跨Agent验收使用：
+python -B acceptance/reference-retrieval-20261108/mcp-v1/verify_live_mcp.py --token-file <已签发凭证文件绝对路径> --output <D盘新的验收输出目录>
+该脚本从独立MCP子进程调用HTTP，对RSI、具身智能、AIforScience、融资、严格身份来源执行local检索，并按真实返回ID取文章与证据。输出保留真实结果与缺口，不会添加虚构资料。
+
+六、持久刷新任务
+API 创建 reference_refresh 到原 jobs 队列，并用 reference_jobs 绑定调用方；其他 key 的 job_id 返回404。每个调用方最多3个未结束刷新任务，同一小时相同参数复用任务；指定 idempotency_key 可跨小时复用，同键不同参数返回409。只有真正新建刷新任务才扣 refresh_daily_limit，额度与队列写入在同一数据库事务完成。普通请求仍按 API 分钟/日预算计数。
+
+服务器既有独立 worker 负责 reference_refresh 与 reference_read，最大重试2次；人工验证与访问限制沿用既有通道状态，不重置授权/限额。搜索回执、原始CLI返回、索引入库进度均进入数据库 checkpoint；搜索后进程中断，可使用原回执哈希重新解析，避免再次请求外部搜索。D盘 runtime/article-search 保留真实搜索原始证据。
+
+刷新每次最多20个搜索结果；只有有效公众号原始URL候选才排最多2个正文读取任务，搜狗发现页不会冒充公众号原文。数据库URL匹配使用与文章表一致的规范化及别名。已完整正文复用，不再次抓取。Kit返回的正文片段保留 PARTIAL_CONTENT，new_complete_bodies=0，直到完整性另行核对；不得因工具读取成功就升为全文。文章标题、摘要、原链候选与已取得正文分别记录。
+
+搜索参数超过500字时本地检索仍使用完整问题；hybrid外部搜索当前只执行前500字，任务结果以actual_query/query_truncated明示。来源身份、权威等级等筛选在本地检索生效，全球发现队列不承诺搜索引擎已执行这些条件。结果的external_filter_scope明确这一边界。
+
+新增 tests/test_reference_refresh.py 验证事务、幂等、跨调用方隔离、断点恢复、URL规范化及真实上游HTML片段结构。与MCP边界测试合计33项通过，均为隔离测试；真实API结果另见验收目录，不将单元测试充作真实新增文章。
+
+七、2026-11-08 部署口径
+新增代码、接入文档、运行数据和验收回执均位于 D:\YanXu\investment-agent\wechat-intelligence；MCP SDK 复用本机既有安装，不将新证据写入 C 盘。API 当前为 http://127.0.0.1:18780/api/research/wechat，仅本机接入。本说明未部署或承诺远程公开 API；远端配置需要单独的 HTTPS、网络和访问控制部署。
+
+当前具备完整稳定身份核验证据的受信公众号来源为0，严格身份或A/B权威来源筛选返回0是实际覆盖缺口，不能改写为“没有相关文章”。已获得的官网资料、公开转载、未核对原链线索仍可分别作为研究参考，来源身份与文章事实核验严格分开。服务不声称已完成微信公众号历史全量覆盖或原文整篇核验。
+
+排队后撤销客户端授权：每次发出新外部搜索或正文读取前，worker重新检查客户端active、expires_at及refresh scope。授权失效会阻止新联网且不自动重试；已经保存的真实回执仍可继续幂等入库，避免丢失已取得资料。该错误不重置其他调用方或平台通道的额度与状态。
+
+八、已授权订阅来源同步
+HTTP: POST /api/research/wechat/feeds/{source_id}/sync（Bearer refresh权限）
+只接受主库已登记的source_id，不接受调用方随意提交RSS URL。来源必须是rss或authorized_api，且capabilities.feed_verified=true、subscription_authorized=true；缓存正文同样需要sources.store_content=true、capabilities.content_storage_authorized=true及非空content_storage_rights_basis。未验证订阅或缺正文存储许可时，不启动上游同步请求。
+
+成功受理返回持久任务ID，通过GET /api/research/wechat/jobs/{job_id}查看本人任务、cursor与实际入库结果。创建任务不等于已获得文章。当前未登记具备这些条件的可用订阅来源，不能宣称订阅同步已恢复采集能力；也不得根据公众号名称推测RSS地址。六个基础MCP工具目前不包含订阅管理；该管理入口使用明确的HTTP API及既有来源登记。
+
+本轮一次真实外部刷新尝试被Sogou robots访问策略拒绝，尝试1次后终止，CLI查询未启动，实际新增文章0、完整正文0。受限通道继续保持原状态。本地参考检索能力与外部新增采集能力分别验收，不能以成功创建刷新任务替代采集恢复证据。
+
+九、正文出处与原链字段
+provider与acquisition_method说明实际获取通道；source_type区分公众号原站、已授权阅读器、官网或转载。body_source_url只在保留了实际正文出处时填写；未保存历史读取页地址时为null，并由basis解释，不能用猜测的地址补齐。
+
+例如微信读书授权读取获得了正文，但历史记录没有公众号原站HTTP回执时，应为WECHAT_AUTHENTICATED_READER；公开披露的mp链接只保留为candidate_original_url，original_url仍可为null。这表示公众号原站获取证据不足，不等同于没有已取得正文。fulltext的分发权限仍须客户端full scope加逐篇许可。
+
+分类字段article_type只返回code、label、provisional，不能携带旧分类记录的原文quote。可引用研究片段统一从evidence_items读取，结合版本、段落位置、哈希和verification_status核查；分类标签、主题命中和已保存正文都不能替代事实核验。
+
+十、上游原始Skills与平台调用边界
+原上游Skills内容及SHA-256已保留在D盘上游安装/验收记录中。平台生产调用只经本机API与wi_wechat_agent_kit适配器；不直接执行上游npx联网示例，以保留跨通道访问门禁、robots策略、授权与请求预算。调用方无需安装公众号Skills，也不需要公众号Cookie或主库连接。
+
+本轮原始链接连通性复验记录在 acceptance/reference-retrieval-20261108/http-live/source-link-reachability.json：两篇非mp来源实际HTTP200，各3处返回片段与网页内容匹配。该结果仅证明对应公开来源可访问及片段匹配，不能算作公众号原站整篇核验；微信读书取得正文的原站证据不足时仍按上一节标识。
+
+已取得回执的本地续跑：worker在通道门禁前调用prepare_local_resume，仅当可信reference_jobs记录含成功search_response/read_response/sync_response或FINISHED结果，且任务已领取、未手动暂停、owner匹配时，将该次执行路由到local_processing。没有真实回执仍走原外网门禁；不重置受限通道、不解除paused/blocked状态，也不靠请求参数自称local_only跳过检查。
+
+十一、明确启动方式
+先启动本机API服务（PowerShell）：
+Set-Location -LiteralPath 'D:\YanXu\investment-agent\wechat-intelligence'
+& 'D:\Program Files\python\python.exe' -B ensure_running.py --agent-only
+
+该命令使用现有guard启动独立后台服务，worker随服务运行，不需要Codex会话长驻；通过 http://127.0.0.1:18780/health 检查服务与worker状态。它不会自动解除受限通道或手动暂停的任务。
+
+MCP是另一个stdio进程，由第三节的MCP主机配置启动reference_mcp.py。API服务与MCP包装层职责独立：只启动MCP不会替代后台API/worker，关闭当前Codex会话不应等同于关闭已由guard启动的API服务。
+
+十二、最终真实跨Agent验收
+最终回执：acceptance/reference-retrieval-20261108/mcp-live-final/summary.json 与 reviewed-validation.json。独立MCP进程经已认证HTTP完成RSI、具身智能、AI for Science、2025年以来融资及严格身份来源五组检索；协议协商2025-11-25，六个工具正常列出。
+
+四个普通主题合计返回40行、跨查询去重39篇；其中完整正文28行、去重27篇；67个唯一证据ID。严格已核验公众号来源为0条。按真实ID回读文章和证据成功；未获full scope的全文请求返回403。结构、版本、证据SHA、定位长度、日期筛选及所有嵌套引用旁路检查错误数为0。以上均为已有库实际检索结果，不代表新增39篇文章或新增27篇正文，更不代表67个事实已经独立核验。
+
+首次真实MCP回执保留于mcp-live-01；该轮发现分类字段夹带旧正文片段，reviewed-validation.json明确记录失败。最终版本已移除该旁路，并将引擎版本加入缓存键；不能用旧的较窄校验记录代替最终增强验收。
+
+十三、字段级核验结果（2026-11-10）
+search 的 evidence_items 与 get_evidence 可返回可选字段 field_reviews、field_review_scope、field_reviews_verify_composite、has_field_conflicts；旧客户端仍可按原 required 字段读取。正式结构见 reference-response.schema.json 的 evidence / fieldReview 定义。
+
+field_review_scope 与每条 field_scope 均为 FIELD_ONLY，field_reviews_verify_composite 恒为 false。局部 PRIMARY_DISCLOSURE_CONFIRMED 或 CONFLICT 不会把整段 verification_status 或整篇文章升级；has_field_conflicts 只表示当前返回的局部记录存在冲突。field_reviews 为空不代表原文事实已正确或没有潜在冲突。
+
+每条记录保留 review_id、evidence_id、field_name、original_value（原值）、reviewed_value（复核值或 null）、original_evidence 与 original_location，并给出 outcome、conclusion、uncovered_scope、reviewed_at。读取数值时同时读取币种、单位、时间、轮次、Benchmark、实验/临床方案等范围；范围可能在结构化值中，也可能在 conclusion / uncovered_scope 中。reviewed_value 为 null 表示仍缺少可用结论，不能自动补齐。不同时间、地域或实验口径的数据不得自动合并。
+
+external_sources 提供实际来源 url、title、source_type、relation、access_status、短 quote 与 location。原始回执路径和完整来源文本不对客户端返回。PRIMARY_DISCLOSURE_CONFIRMED 只确认企业/机构确实作出该披露，不等于独立审计；INDEPENDENTLY_CORROBORATED 与原始披露分开。FORECAST_SOURCE_CONFIRMED 只确认预测出处及条件，OPINION_ATTRIBUTED 只确认观点归属，二者都不能作为已经实现的客观事实。UNVERIFIED / ACCESS_FAILED 不得解释为核验成功。
+
+服务按 review_key 读取最近一次字段审阅，并复查当前可用文章版本、原文精确子串、位置、内容哈希及质量状态。历史文章/来源锚点失效时，旧字段审阅不附到新版本；旧 evidence_id 也可能被拒绝。应先重新检索获得当前引用，再核对具体字段，不能通过复用旧 ID 或忽略 404 绕过版本门禁。历史记录与原始证据仍保留供审计。
+
+字段审阅追加会改变检索缓存水位。搜索结果仍受候选数量、相关性排序与每篇最多三处引用限制：未显示某字段不代表数据库中没有审阅；已有准确 evidence_id 时可调用 get_evidence 回读。精确片段检索成功也不能替代宽泛主题检索召回率或历史全量覆盖的验收。

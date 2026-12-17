@@ -1,0 +1,7 @@
+
+CREATE TABLE IF NOT EXISTS ama_runs(id uuid PRIMARY KEY,label text,status text default 'running',created_at timestamptz default now(),updated_at timestamptz default now(),scope jsonb,baseline jsonb,error text);
+CREATE TABLE IF NOT EXISTS ama_tasks(id uuid PRIMARY KEY,run_id uuid REFERENCES ama_runs,kind text,target text,status text default 'queued',priority int default 0,attempts int default 0,cursor jsonb default '{}',metrics jsonb default '{}',next_run timestamptz default now(),lease_until timestamptz,started_at timestamptz,finished_at timestamptz,error text,UNIQUE(run_id,kind,target));
+CREATE TABLE IF NOT EXISTS ama_notes(run_id uuid REFERENCES ama_runs,note_id text REFERENCES raw_notes,was_new boolean default false,origin text,classification text default 'PENDING',body_reused boolean default false,comment_coverage text default 'NOT_FETCHED',image_coverage text default 'UNKNOWN',created_at timestamptz default now(),PRIMARY KEY(run_id,note_id));
+CREATE TABLE IF NOT EXISTS ama_comments(note_id text REFERENCES raw_notes,comment_key text,platform_comment_id text,author_id text,author_name text,is_note_author boolean default false,content text,date_display text,source_url text,observed_at timestamptz default now(),metadata jsonb,PRIMARY KEY(note_id,comment_key));
+CREATE TABLE IF NOT EXISTS ama_steps(id bigserial PRIMARY KEY,task_id uuid REFERENCES ama_tasks,at timestamptz default now(),status text,metrics jsonb,error text);
+ALTER TABLE ama_tasks ADD COLUMN IF NOT EXISTS retry_failures int default 0;
